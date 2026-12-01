@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bond Journal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,400..700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: terse, confident, a little dry — a title sequence, not a control room.
+   IDEA: the rifled barrel and the title card. Every film is a black card with a coloured iris.
+   PICTURE: a huge rifled gun-barrel iris opening the archive; each film's card carries its own tint.
+   COLOUR and TYPE: black field, bone white, one blood red. Archivo condensed 900 for titles, Archivo for text.
+   LAYOUT: phone first — hero, search, poster wall; dossier with sticky tabs; bottom tab bar on phones. */
+:root{color-scheme:dark;--bg:#0a0a0b;--bg2:#131213;--panel:#1a1819;--line:#2c292a;--ink:#f3efe8;--mute:#a49d95;--dim:#6f6963;--red:#d7192a;--red2:#8f0f1a;--ok:#e9e3d8;
+--disp:"Archivo","Arial Narrow",Impact,sans-serif;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Archivo",system-ui,sans-serif;font-stretch:100%;overflow-x:clip;padding-bottom:calc(72px + var(--safe-b))}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.disp{font-family:var(--disp);font-weight:900;font-stretch:68%;line-height:.92;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.mute{color:var(--mute)}.small{font-size:13px}
+.hide{display:none!important}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:rgba(10,10,11,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:var(--safe-t)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--disp);font-weight:900;font-stretch:72%;font-size:22px;text-transform:uppercase;letter-spacing:.01em}
+.brand i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,var(--red) 0 30%,transparent 31%),repeating-radial-gradient(circle,#000 0 2px,#3a3637 2px 3px);border:1px solid #4a4546;flex:none}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{text-decoration:none;padding:8px 12px;border-radius:2px;color:var(--mute);font-weight:600;font-size:15px}
+.nav a:hover{color:var(--ink)}.nav a[aria-current=page]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--red)}
+.tabbar{display:none}
+@media(max-width:760px){
+ .nav{display:none}
+ .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(12,11,12,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:var(--safe-b)}
+ .tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 8px;text-decoration:none;color:var(--mute);font-size:12px;font-weight:600}
+ .tabbar a svg{width:22px;height:22px}
+ .tabbar a[aria-current=page]{color:var(--ink)}.tabbar a[aria-current=page] svg{color:var(--red)}
+}
+@media(min-width:761px){body{padding-bottom:0}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:#000;border-bottom:6px solid var(--red)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:end;gap:24px;min-height:min(78vh,640px);padding-top:40px;padding-bottom:40px}
+.barrel{position:absolute;inset:0;pointer-events:none}
+.barrel svg{position:absolute;right:-8%;top:50%;width:min(920px,95vw);height:auto;transform:translateY(-50%)}
+.hero-copy{position:relative;z-index:2}
+.hero h1{font-size:clamp(76px,15vw,184px)}
+.hero h1 span{display:block;color:var(--red)}
+.lede{font-size:clamp(17px,1.6vw,20px);max-width:30ch;margin:18px 0 22px;color:#d9d3ca}
+.search{display:flex;gap:8px;max-width:460px}
+.search input{flex:1;height:52px;border:1px solid #3b3738;background:rgba(18,17,18,.85);border-radius:2px;padding:0 16px;font-size:17px}
+.search input::placeholder{color:#857e77}
+.hero-side{position:relative;z-index:2;align-self:end;justify-self:end;text-align:right}
+.stat-row{display:flex;gap:28px;justify-content:flex-end;flex-wrap:wrap}
+.stat b{display:block;font-family:var(--disp);font-weight:900;font-stretch:70%;font-size:44px;line-height:1}
+.stat span{font-size:13px;color:var(--mute)}
+.continue{display:inline-flex;margin-top:18px;gap:10px;align-items:center;text-decoration:none;font-weight:700;border-bottom:2px solid var(--red);padding-bottom:3px}
+@media(max-width:760px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:min(50vw,230px);padding-bottom:24px}
+ .hero h1{font-size:clamp(64px,21vw,110px)}.lede{margin:14px 0 18px}
+ .d-hero::before{background:radial-gradient(circle at 92% 14%,var(--t) 0 15%,transparent 15.4%),repeating-radial-gradient(circle at 92% 14%,transparent 0 18px,color-mix(in srgb,var(--t) 30%,transparent) 18px 20px);mask-image:radial-gradient(circle at 92% 14%,#000 25%,transparent 60%);-webkit-mask-image:radial-gradient(circle at 92% 14%,#000 25%,transparent 60%)}
+ .barrel svg{right:auto;left:50%;top:-24%;width:140vw;transform:translateX(-50%)}
+ .hero-side{justify-self:start;text-align:left}.stat-row{justify-content:flex-start;gap:22px}.stat b{font-size:34px}
+}
+
+/* filters + grid */
+.filters{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:22px 0 8px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:40px;padding:0 14px;border-radius:2px;border:1px solid var(--line);background:var(--bg2);color:#d6d0c7;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:#0a0a0b;border-color:var(--ink)}
+.sel{height:40px;border:1px solid var(--line);background:var(--bg2);border-radius:2px;padding:0 34px 0 12px;font-size:16px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 17px) 17px,calc(100% - 12px) 17px;background-size:5px 5px;background-repeat:no-repeat}
+.count{margin-left:auto;font-size:14px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px;padding:12px 0 56px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.filters{gap:10px}.count{margin-left:0;width:100%}}
+.tile{position:relative;aspect-ratio:2/3;container-type:inline-size;display:flex;flex-direction:column;justify-content:space-between;padding:10cqi 9cqi 9cqi;text-decoration:none;background:#0e0d0e;overflow:hidden;isolation:isolate;border:1px solid #1f1d1e;transition:transform .25s ease,border-color .25s}
+.tile::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at var(--x) var(--yy),var(--t) 0 19%,transparent 19.4%),repeating-radial-gradient(circle at var(--x) var(--yy),transparent 0 9cqi,color-mix(in srgb,var(--t) 34%,transparent) 9cqi 9.8cqi);mask-image:linear-gradient(#000 40%,transparent 86%);-webkit-mask-image:linear-gradient(#000 40%,transparent 86%)}
+.tile:hover{transform:translateY(-3px);border-color:#3a3637}
+.tile-year{font-weight:700;font-size:max(13px,8.5cqi);color:#e8e2d9;text-shadow:0 1px 8px #000}
+.tile-title{font-family:var(--disp);font-weight:900;font-stretch:66%;text-transform:uppercase;line-height:.9;font-size:17cqi;text-wrap:balance;margin-top:auto}
+.tile-title.l{font-size:13.5cqi}.tile-title.xl{font-size:11.5cqi}
+.tile-foot{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6cqi;font-size:max(12px,7.4cqi);color:var(--mute)}
+.pill{flex:none;font-weight:800;font-size:max(12px,7.6cqi);padding:2px 7px;border-radius:2px;background:var(--red);color:#fff}
+.pill.part{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px #4a4546}
+.watched-dot{position:absolute;top:9cqi;right:9cqi;width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.empty{padding:48px 0;text-align:center;color:var(--mute)}
+.empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:2px;border:1px solid #3c3839;background:var(--bg2);font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:#5a5455}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}.btn.red:hover{background:#e52536}
+.btn.ghost{background:transparent}
+.btn.danger{border-color:var(--red2);color:#ff8a92;background:transparent}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.link{background:none;border:0;padding:0;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:14px;min-height:32px}
+.link:hover{color:var(--ink)}
+
+/* dossier */
+.d-hero{position:relative;overflow:hidden;background:#000;border-bottom:6px solid var(--t)}
+.d-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 82% 40%,var(--t) 0 13%,transparent 13.3%),repeating-radial-gradient(circle at 82% 40%,transparent 0 26px,color-mix(in srgb,var(--t) 30%,transparent) 26px 28px);mask-image:radial-gradient(circle at 82% 40%,#000 30%,transparent 62%);-webkit-mask-image:radial-gradient(circle at 82% 40%,#000 30%,transparent 62%)}
+.d-hero .wrap{position:relative;padding-top:22px;padding-bottom:28px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:40px;text-decoration:none;color:var(--mute);font-weight:600;font-size:15px}
+.back:hover{color:var(--ink)}
+.d-kicker{margin:clamp(40px,9vw,110px) 0 8px;font-weight:600;color:#ddd6cc}
+.d-hero h1{font-size:clamp(46px,10vw,124px);max-width:13ch}
+.d-hero h1.l{font-size:clamp(40px,7.6vw,100px);max-width:15ch}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:26px 0 18px;max-width:900px}
+.facts div{background:rgba(10,10,11,.9);padding:12px 14px}
+.facts dt{font-size:13px;color:var(--mute)}.facts dd{margin:2px 0 0;font-weight:700;font-size:17px;line-height:1.25}
+.facts dd.big{font-family:var(--disp);font-stretch:72%;font-weight:900;font-size:30px;line-height:1}
+.facts dd small{font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:600;color:var(--mute);font-size:15px}
+@media(max-width:600px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.d-kicker{margin-top:56px}}
+.d-actions{display:flex;gap:10px;flex-wrap:wrap}
+.tabs{position:sticky;top:calc(56px + var(--safe-t));z-index:20;background:rgba(10,10,11,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:0}
+.tab{flex:0 1 auto;min-height:52px;padding:0 18px;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);font-weight:700;font-size:16px;cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--t,var(--red))}
+@media(max-width:600px){.tab{flex:1;padding:0 6px;font-size:15px}}
+.panel{padding:26px 0 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 44px;align-items:start}
+.panel.one{grid-template-columns:minmax(0,1fr);max-width:860px}
+@media(max-width:860px){.panel{grid-template-columns:minmax(0,1fr)}}
+h2.sec{font-family:var(--disp);font-weight:900;font-stretch:72%;font-size:clamp(30px,4vw,40px);text-transform:uppercase;line-height:1;margin:0 0 14px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2.sec .sub{font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:600;text-transform:none;font-size:15px;color:var(--mute)}
+.field{margin-bottom:22px}
+.field label,.flabel{display:block;font-weight:700;margin-bottom:8px}
+.daterow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=date],input[type=text],input[type=search],textarea{background:var(--bg2);border:1px solid #3b3738;border-radius:2px;font-size:16px}
+input[type=date]{height:46px;padding:0 12px;min-width:170px}
+input[type=text]{height:46px;padding:0 12px;width:100%}
+textarea{width:100%;min-height:190px;padding:14px;line-height:1.55;resize:vertical}
+.savestat{font-size:13px;color:var(--mute);min-height:20px;display:flex;align-items:center;gap:6px}
+.savestat::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--dim)}
+.savestat.saving::before{background:#d9b44a}.savestat.saved::before{background:#7fbf7f}.savestat.err::before{background:var(--red)}
+.rate{padding:14px 0;border-top:1px solid var(--line)}
+.rate-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.rate-h b{font-size:17px}.rate-h .val{font-family:var(--disp);font-weight:900;font-stretch:72%;font-size:28px;line-height:1}
+.rate p{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.scale button{height:44px;border:1px solid #343031;background:var(--bg2);border-radius:2px;font-weight:700;font-size:15px;cursor:pointer;padding:0}
+.scale button.on{background:var(--ink);color:#000;border-color:var(--ink)}
+.scale button.in{background:#2a2627;border-color:#3e393a}
+.scorebox{display:flex;align-items:center;gap:18px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);margin-bottom:6px}
+.scorebox .num{font-family:var(--disp);font-weight:900;font-stretch:70%;font-size:64px;line-height:.9}
+.scorebox .num.pend{color:var(--dim)}
+.meter{height:6px;background:#2a2627;border-radius:3px;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;background:var(--red)}
+/* checklist */
+.hm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.hm span{font-size:16px}
+.seg{display:inline-grid;grid-template-columns:repeat(3,auto);border:1px solid #3b3738;border-radius:2px;overflow:hidden}
+.seg button{min-width:52px;height:44px;border:0;background:var(--bg2);font-weight:700;font-size:14px;cursor:pointer;color:var(--mute)}
+.seg button+button{border-left:1px solid #3b3738}
+.seg button.on.y{background:var(--red);color:#fff}.seg button.on.n{background:var(--ink);color:#000}.seg button.on.u{background:#2a2627;color:var(--ink)}
+@media(max-width:420px){.hm{grid-template-columns:minmax(0,1fr)}.seg{justify-self:start}}
+details.manage{margin-top:22px;border:1px solid var(--line);background:var(--bg2)}
+details.manage summary{cursor:pointer;padding:14px 16px;font-weight:700;min-height:48px}
+details.manage .in{padding:4px 16px 16px}
+.mrow{display:flex;gap:8px;align-items:center;margin:8px 0}
+.mrow input{flex:1}
+/* facts tab */
+.kv{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:0;border-top:1px solid var(--line);margin:0}
+.kv dt,.kv dd{padding:11px 0;border-bottom:1px solid var(--line);margin:0}
+.kv dt{color:var(--mute);font-size:14px;padding-right:12px}.kv dd{font-weight:600}
+.syn{font-size:19px;line-height:1.5;margin:0 0 24px;max-width:60ch}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.note{background:var(--panel);border-left:3px solid var(--t,var(--red));padding:16px 18px;margin:24px 0}
+.note p{margin:0 0 8px}
+.attr{font-size:13px;color:var(--mute);margin-top:22px}
+.pager{display:flex;justify-content:space-between;gap:12px;padding:8px 0 48px;border-top:1px solid var(--line)}
+.pager a{text-decoration:none;padding-top:14px;display:block;max-width:48%}
+.pager small{display:block;color:var(--mute);font-size:13px}
+.pager b{font-family:var(--disp);font-stretch:72%;font-weight:900;text-transform:uppercase;font-size:22px;line-height:1}
+
+/* page heads */
+.phead{background:#000;border-bottom:6px solid var(--red);position:relative;overflow:hidden}
+.phead::after{content:"";position:absolute;right:-120px;top:-160px;width:460px;height:460px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 22px,#2b2728 22px 24px);opacity:.8}
+.phead .wrap{position:relative;z-index:1;padding-top:44px;padding-bottom:26px}
+.phead h1{font-size:clamp(56px,10vw,120px)}
+.phead p{margin:12px 0 0;max-width:52ch;color:#d9d3ca}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:20px 0 6px}
+.toolbar .chips{flex:1 1 100%}
+/* ranking list */
+.rank{list-style:none;margin:10px 0 0;padding:0;counter-reset:r}
+.rank li{display:grid;grid-template-columns:3.2em minmax(0,1fr) minmax(70px,30%) 4.2em;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.rank .n{font-family:var(--disp);font-weight:900;font-stretch:70%;font-size:30px;color:var(--dim);line-height:1;text-align:right}
+.rank li:first-child .n{color:var(--red)}
+.rank a{text-decoration:none;font-weight:700;font-size:17px;line-height:1.25}
+.rank a small,.rank .who small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.rank .bar{height:8px;background:#221f20}.rank .bar i{display:block;height:100%;background:var(--t,var(--red))}
+.rank .v{text-align:right;font-family:var(--disp);font-weight:900;font-stretch:72%;font-size:26px;line-height:1;white-space:nowrap}
+@media(max-width:600px){.rank li{grid-template-columns:2.2em minmax(0,1fr) 3.6em;gap:10px}.rank .bar{display:none}.rank .n{font-size:24px}}
+.pending{margin-top:28px}
+.pending h3,.subh{font-size:15px;color:var(--mute);font-weight:700;margin:0 0 8px}
+.pending ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.pending a{display:inline-flex;gap:8px;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);text-decoration:none;font-size:14px;background:var(--bg2)}
+.pending a span{color:var(--mute)}
+
+/* matchups */
+.arena{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:stretch;margin-top:20px}
+.vs{align-self:center;font-family:var(--disp);font-weight:900;font-stretch:70%;font-size:34px;color:var(--red)}
+.fighter{display:flex;flex-direction:column}
+.pick{position:relative;flex:1;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;padding:20px;border:1px solid #2e2a2b;background:#0e0d0e;cursor:pointer;overflow:hidden;isolation:isolate;border-radius:2px;transition:border-color .2s,transform .2s}
+.pick::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 78% 26%,var(--t) 0 15%,transparent 15.4%),repeating-radial-gradient(circle at 78% 26%,transparent 0 18px,color-mix(in srgb,var(--t) 30%,transparent) 18px 20px);mask-image:linear-gradient(#000 30%,transparent 80%);-webkit-mask-image:linear-gradient(#000 30%,transparent 80%)}
+.pick:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pick .nm{font-family:var(--disp);font-weight:900;font-stretch:68%;text-transform:uppercase;font-size:clamp(28px,4.4vw,52px);line-height:.92;text-wrap:balance}
+.pick .nm.l{font-size:clamp(22px,3.4vw,40px)}
+.pick .cta{margin-top:14px;font-weight:700;font-size:14px;color:#fff;background:var(--red);align-self:flex-start;padding:6px 12px;border-radius:2px}
+.fighter .src{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;padding:10px 2px 0;font-size:14px;color:var(--mute)}
+.fighter .src a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+.mctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px 0 6px}
+@media(max-width:600px){.arena{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.vs{display:none}.pick{min-height:190px;padding:14px}.pick .nm{font-size:25px}.pick .nm.l{font-size:20px}.mctl .btn{flex:1 1 30%;padding:0 10px}}
+.choose{margin:12px 0 8px;border:1px solid var(--line);background:var(--bg2)}
+.choose summary{cursor:pointer;padding:12px 16px;font-weight:700;min-height:46px}
+.choose .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;padding:0 16px 16px}
+.choose .sel{width:100%;height:46px}
+@media(max-width:600px){.choose .in{grid-template-columns:minmax(0,1fr)}}
+.callout{border:1px solid var(--red);background:linear-gradient(var(--red2),var(--red2)) left/4px 100% no-repeat,#170c0e;padding:14px 16px 14px 20px;margin:16px 0}
+.callout p{margin:0 0 6px}.callout a{font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 44px;margin-top:30px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.stand td.r,.stand th.r{text-align:right;padding-right:0;white-space:nowrap}
+.stand td:first-child{color:var(--mute);width:2em}
+.stand td small{display:block;color:var(--mute);font-size:13px}
+.dis li{padding:10px 0;border-bottom:1px solid var(--line);list-style:none}
+.dis{padding:0;margin:0}
+
+/* patterns */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:24px 0 56px}
+@media(max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);padding:20px}
+.card h3{font-size:21px;line-height:1.2;margin:0 0 4px}
+.card .q{color:var(--mute);margin:0 0 16px;font-size:15px}
+.verdict{font-size:17px;font-weight:600;margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.verdict.wait{font-weight:500;color:#cfc8be}
+.grp{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.4em;gap:12px;align-items:center;padding:7px 0}
+.grp .lb{font-weight:600;font-size:15px;line-height:1.2}.grp .lb small{display:block;color:var(--mute);font-weight:500;font-size:13px}
+.grp .bar{height:22px;background:#221f20;position:relative}.grp .bar i{position:absolute;inset:0 auto 0 0;background:var(--red)}
+.grp .bar.none{background:repeating-linear-gradient(90deg,#221f20 0 6px,transparent 6px 10px)}
+.grp .v{text-align:right;font-family:var(--disp);font-weight:900;font-stretch:72%;font-size:24px;line-height:1}
+.grp .v.na{color:var(--dim);font-size:16px;font-family:inherit;font-weight:600}
+.leaders{list-style:none;padding:0;margin:0}
+.leaders li{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.leaders li span{color:var(--mute);font-size:14px}
+.leaders li b small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.prog{display:flex;gap:26px;flex-wrap:wrap;padding-top:16px}
+.prog div b{display:block;font-family:var(--disp);font-weight:900;font-stretch:70%;font-size:40px;line-height:1}
+.prog div span{font-size:13px;color:var(--mute)}
+
+/* data page */
+.stack-sec{padding:26px 0;border-bottom:1px solid var(--line);max-width:820px}
+.stack-sec p{max-width:62ch}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.drop{display:block;border:1px dashed #4a4546;padding:18px;text-align:center;cursor:pointer;background:var(--bg2);color:var(--mute)}
+.drop input{display:block;margin:10px auto 0;max-width:100%}
+.check{padding:16px;border:1px solid var(--line);background:var(--panel);margin-top:14px}
+.check.bad{border-color:var(--red)}
+.check ul{margin:8px 0;padding-left:20px}
+.warn{color:#ffb3b8}
+
+/* overlay, toast */
+.ov{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.75);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+@media(min-width:700px){.ov{align-items:center}}
+.ov .box{width:min(640px,100%);background:var(--panel);border:1px solid #3b3738;padding:20px;max-height:86vh;display:flex;flex-direction:column;gap:12px}
+.ov textarea{min-height:260px;font-size:14px;font-family:ui-monospace,Menlo,monospace}
+.toast{position:fixed;left:50%;bottom:calc(86px + var(--safe-b));transform:translate(-50%,20px);opacity:0;z-index:70;background:var(--ink);color:#000;font-weight:700;padding:12px 16px;border-radius:2px;max-width:min(92vw,520px);transition:.25s;pointer-events:none;font-size:15px}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:761px){.toast{bottom:28px}}
+footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--mute);font-size:13px}
+footer p{margin:4px 0}
+.barrel .dots circle{fill:#f3efe8;opacity:0}
+@media(prefers-reduced-motion:no-preference){.barrel svg .spin{transform-origin:600px 600px;animation:turn 3.2s cubic-bezier(.2,.7,.2,1) both}@keyframes turn{from{transform:rotate(-38deg) scale(.94);opacity:0}to{transform:none;opacity:1}}
+ .intro .barrel svg .spin{animation-delay:1.05s}
+ .intro .barrel .dots circle{animation:dot 1.25s cubic-bezier(.5,0,.5,1) both}
+ @keyframes dot{0%{opacity:1;transform:translateX(0)}88%{opacity:1}100%{opacity:0;transform:translateX(1400px)}}
+ .intro .hero-copy,.intro .hero-side{animation:rise .7s 1.4s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
+/* posters (TMDB, standalone copy only) */
+.tile .tp,.pick .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.tile.hp::before,.pick.hp::before,.d-hero.hp::before{display:none}
+.tile.hp::after,.pick.hp::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(0,0,0,.35),transparent 28%,transparent 48%,rgba(0,0,0,.94) 86%)}
+.tile.hp .tile-title{font-size:11cqi}.tile.hp .tile-title.l,.tile.hp .tile-title.xl{font-size:9.5cqi}
+.tile.hp .tile-foot{color:#d6d0c7}
+.dposter{position:absolute;right:max(4vw,16px);top:26px;width:clamp(116px,24vw,290px);aspect-ratio:2/3;object-fit:cover;border:1px solid #2f2b2c;box-shadow:0 24px 70px rgba(0,0,0,.8);z-index:1}
+.d-hero.hp .dtop{padding-right:calc(clamp(116px,24vw,290px) + 24px);min-height:calc(clamp(116px,24vw,290px) * 1.5 - 40px);display:flex;flex-direction:column;justify-content:flex-end}
+.d-hero.hp .d-kicker{margin-top:24px}
+@media(max-width:600px){.d-hero.hp .dtop{padding-right:132px;min-height:150px}.d-hero.hp h1{font-size:clamp(34px,11vw,56px)}.d-hero.hp h1.l{font-size:clamp(28px,8.6vw,44px)}.dposter{top:64px}}
+@media(max-width:600px){table{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="brand" href="#films"><i></i>Bond Journal</a>
+ <nav class="nav" aria-label="Main">
+  <a href="#films" data-r="films">Films</a><a href="#rankings" data-r="rankings">Rankings</a><a href="#matchups" data-r="matchups">Matchups</a><a href="#patterns" data-r="patterns">Patterns</a><a href="#backup" data-r="backup">Backup</a>
+ </nav>
+</div></header>
+<main id="main"></main>
+<footer><div class="wrap">
+ <p>Your journal, votes and checklist are saved in this browser only, unless you turn on private sync on the Backup page.</p>
+ <p>Film data and optional poster art come from <a href="https://www.themoviedb.org/collection/645-james-bond-collection">The Movie Database (TMDB)</a>. This product uses the TMDB API but is not endorsed or certified by TMDB. Release dates shown are UK releases.</p>
+</div></footer>
+<nav class="tabbar" aria-label="Main">
+ <a href="#films" data-r="films"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="10"/><rect x="14" y="3" width="7" height="10"/><path d="M3 17h7M14 17h7M3 21h7M14 21h7"/></svg>Films</a>
+ <a href="#rankings" data-r="rankings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Rankings</a>
+ <a href="#matchups" data-r="matchups"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="12" r="4"/><circle cx="17" cy="12" r="4"/></svg>Matchups</a>
+ <a href="#patterns" data-r="patterns"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="17" r="2"/><circle cx="12" cy="9" r="2"/><circle cx="18" cy="14" r="2"/><path d="M7.5 15.5 10.5 10.5M13.6 10.2l3 2.6"/></svg>Patterns</a>
+ <a href="#backup" data-r="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Backup</a>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+// Bond Journal catalog. UK release dates (home market). Runtimes are theatrical.
+const W = s => "https://en.wikipedia.org/wiki/" + s;
+const FILMS = [
+{id:"dr-no",t:"Dr. No",y:1962,a:"Sean Connery",rd:"1962-10-05",rt:110,d:"Terence Young",c:"Monty Norman",song:"James Bond Theme",by:"Monty Norman Orchestra (arr. John Barry)",voc:"instrumental",tmdb:646,tint:"#1f8a70",
+syn:"Bond flies to Jamaica to look into a missing station chief and finds a reclusive scientist sabotaging American rocket launches from a private island.",
+ch:[["Villain","Dr. Julius No","Joseph Wiseman"],["Henchman","Professor Dent","Anthony Dawson"],["Bond girl","Honey Ryder","Ursula Andress"],["Ally","Felix Leiter","Jack Lord"],["Ally","Quarrel","John Kitzmiller"]],
+note:"Shot largely on location in Jamaica, near Ian Fleming's own home. Ken Adam's lair sets stretched a small budget into the look the series kept for decades.",src:W("Dr._No_(film)")},
+{id:"from-russia-with-love",t:"From Russia with Love",y:1963,a:"Sean Connery",rd:"1963-10-10",rt:115,d:"Terence Young",c:"John Barry",song:"From Russia with Love",by:"Matt Monro",voc:"male",tmdb:657,tint:"#9b2335",
+syn:"SPECTRE baits Bond with a Soviet cipher machine and a willing defector in Istanbul, setting him up for a killer on the Orient Express.",
+ch:[["Villain","Rosa Klebb","Lotte Lenya"],["Henchman","Donald \"Red\" Grant","Robert Shaw"],["Bond girl","Tatiana Romanova","Daniela Bianchi"],["Ally","Kerim Bey","Pedro Armendáriz"]],
+note:"Fleming's novel got a boost when President Kennedy named it among his favourite books, which helped make it the pick for the second film.",src:W("From_Russia_with_Love_(film)")},
+{id:"goldfinger",t:"Goldfinger",y:1964,a:"Sean Connery",rd:"1964-09-17",rt:110,d:"Guy Hamilton",c:"John Barry",song:"Goldfinger",by:"Shirley Bassey",voc:"female",tmdb:658,tint:"#c9a227",
+syn:"A gold smuggler with a taste for cheating at cards plans an assault on Fort Knox, and Bond ends up his prisoner.",
+ch:[["Villain","Auric Goldfinger","Gert Fröbe"],["Henchman","Oddjob","Harold Sakata"],["Bond girl","Pussy Galore","Honor Blackman"],["Bond girl","Jill Masterson","Shirley Eaton"],["Ally","Felix Leiter","Cec Linder"]],
+note:"Introduced the gadget-laden Aston Martin DB5 and won the series' first Academy Award, for sound effects.",src:W("Goldfinger_(film)")},
+{id:"thunderball",t:"Thunderball",y:1965,a:"Sean Connery",rd:"1965-12-29",rt:130,d:"Terence Young",c:"John Barry",song:"Thunderball",by:"Tom Jones",voc:"male",tmdb:660,tint:"#1f6fa5",
+syn:"SPECTRE hijacks two atomic bombs and holds NATO to ransom. Bond follows the trail to the Bahamas and below the surface.",
+ch:[["Villain","Emilio Largo","Adolfo Celi"],["Henchman","Fiona Volpe","Luciana Paluzzi"],["Bond girl","Domino Derval","Claudine Auger"],["Ally","Felix Leiter","Rik Van Nutter"]],
+note:"Kevin McClory, who shared the story rights, was credited as producer. John Stears won an Oscar for the visual effects, including the underwater battle.",src:W("Thunderball_(film)")},
+{id:"you-only-live-twice",t:"You Only Live Twice",y:1967,a:"Sean Connery",rd:"1967-06-12",rt:117,d:"Lewis Gilbert",c:"John Barry",song:"You Only Live Twice",by:"Nancy Sinatra",voc:"female",tmdb:667,tint:"#c2412d",
+syn:"Spacecraft are vanishing from orbit. Bond fakes his death and goes to Japan, where the trail ends inside a volcano.",
+ch:[["Villain","Ernst Stavro Blofeld","Donald Pleasence"],["Henchman","Helga Brandt","Karin Dor"],["Bond girl","Kissy Suzuki","Mie Hama"],["Bond girl","Aki","Akiko Wakabayashi"],["Ally","Tiger Tanaka","Tetsurō Tamba"]],
+note:"Roald Dahl wrote the screenplay and kept little of Fleming's plot. Ken Adam's volcano crater set at Pinewood was one of the largest ever built in Europe.",src:W("You_Only_Live_Twice_(film)")},
+{id:"on-her-majestys-secret-service",t:"On Her Majesty's Secret Service",y:1969,a:"George Lazenby",rd:"1969-12-18",rt:142,d:"Peter Hunt",c:"John Barry",song:"On Her Majesty's Secret Service",by:"John Barry (instrumental)",voc:"instrumental",tmdb:668,tint:"#8fb3cc",
+syn:"Bond tracks Blofeld to an Alpine clinic, falls for a mobster's daughter, and makes the one promise he can't keep.",
+ch:[["Villain","Ernst Stavro Blofeld","Telly Savalas"],["Henchman","Irma Bunt","Ilse Steppat"],["Bond girl","Tracy di Vicenzo","Diana Rigg"],["Ally","Marc-Ange Draco","Gabriele Ferzetti"]],
+note:"George Lazenby, a model with almost no acting experience, replaced Sean Connery. Editor Peter Hunt made his directing debut. Louis Armstrong sang the love theme, \"We Have All the Time in the World.\"",src:W("On_Her_Majesty%27s_Secret_Service_(film)")},
+{id:"diamonds-are-forever",t:"Diamonds Are Forever",y:1971,a:"Sean Connery",rd:"1971-12-30",rt:120,d:"Guy Hamilton",c:"John Barry",song:"Diamonds Are Forever",by:"Shirley Bassey",voc:"female",tmdb:681,tint:"#a9c6d9",
+syn:"A diamond-smuggling pipeline leads Bond to Las Vegas, a reclusive billionaire's penthouse, and a satellite with a diamond laser.",
+ch:[["Villain","Ernst Stavro Blofeld","Charles Gray"],["Henchman","Mr. Wint & Mr. Kidd","Bruce Glover, Putter Smith"],["Bond girl","Tiffany Case","Jill St. John"],["Bond girl","Plenty O'Toole","Lana Wood"],["Ally","Felix Leiter","Norman Burton"]],
+note:"United Artists brought Connery back with a then-record fee, which he gave to found the Scottish International Education Trust.",src:W("Diamonds_Are_Forever_(film)")},
+{id:"live-and-let-die",t:"Live and Let Die",y:1973,a:"Roger Moore",rd:"1973-07-06",rt:121,d:"Guy Hamilton",c:"George Martin",song:"Live and Let Die",by:"Paul McCartney & Wings",voc:"male",tmdb:253,tint:"#7b3f8c",
+syn:"Three agents die in a day. Bond follows a Caribbean dictator who moonlights as a Harlem heroin kingpin, and his clairvoyant who reads tarot.",
+ch:[["Villain","Dr. Kananga / Mr. Big","Yaphet Kotto"],["Henchman","Tee Hee","Julius Harris"],["Henchman","Baron Samedi","Geoffrey Holder"],["Bond girl","Solitaire","Jane Seymour"],["Ally","Felix Leiter","David Hedison"]],
+note:"Roger Moore's debut. McCartney's song became the first Bond theme nominated for the Academy Award for Best Original Song.",src:W("Live_and_Let_Die_(film)")},
+{id:"the-man-with-the-golden-gun",t:"The Man with the Golden Gun",y:1974,a:"Roger Moore",rd:"1974-12-19",rt:125,d:"Guy Hamilton",c:"John Barry",song:"The Man with the Golden Gun",by:"Lulu",voc:"female",tmdb:682,tint:"#d4a017",
+syn:"A golden bullet engraved 007 arrives at MI6. Bond hunts the world's priciest assassin across Hong Kong and Thailand.",
+ch:[["Villain","Francisco Scaramanga","Christopher Lee"],["Henchman","Nick Nack","Hervé Villechaize"],["Bond girl","Mary Goodnight","Britt Ekland"],["Bond girl","Andrea Anders","Maud Adams"],["Ally","Lieutenant Hip","Soon-Tek Oh"]],
+note:"The corkscrew car jump over a Thai river was plotted by computer modelling and performed in a single take.",src:W("The_Man_with_the_Golden_Gun_(film)")},
+{id:"the-spy-who-loved-me",t:"The Spy Who Loved Me",y:1977,a:"Roger Moore",rd:"1977-07-07",rt:125,d:"Lewis Gilbert",c:"Marvin Hamlisch",song:"Nobody Does It Better",by:"Carly Simon",voc:"female",tmdb:691,tint:"#2b6ca3",
+syn:"British and Soviet submarines disappear. Bond teams up with a KGB rival to find a shipping magnate who wants to start over underwater.",
+ch:[["Villain","Karl Stromberg","Curd Jürgens"],["Henchman","Jaws","Richard Kiel"],["Bond girl","Anya Amasova","Barbara Bach"],["Ally","Commander Carter","Shane Rimmer"]],
+note:"Ken Adam built the 007 Stage at Pinewood, then the largest sound stage in the world, to hold the supertanker interior.",src:W("The_Spy_Who_Loved_Me_(film)")},
+{id:"moonraker",t:"Moonraker",y:1979,a:"Roger Moore",rd:"1979-06-26",rt:126,d:"Lewis Gilbert",c:"John Barry",song:"Moonraker",by:"Shirley Bassey",voc:"female",tmdb:698,tint:"#5b4c8a",
+syn:"A space shuttle is stolen mid-flight. Bond follows its builder from California to Venice and Rio, and finally into orbit.",
+ch:[["Villain","Hugo Drax","Michael Lonsdale"],["Henchman","Jaws","Richard Kiel"],["Bond girl","Holly Goodhead","Lois Chiles"],["Ally","Manuela","Emily Bolton"]],
+note:"Bond went to space in the wake of Star Wars. Shot mostly in French studios, it was the series' top grosser until GoldenEye.",src:W("Moonraker_(film)")},
+{id:"for-your-eyes-only",t:"For Your Eyes Only",y:1981,a:"Roger Moore",rd:"1981-06-24",rt:127,d:"John Glen",c:"Bill Conti",song:"For Your Eyes Only",by:"Sheena Easton",voc:"female",tmdb:699,tint:"#1d7d74",
+syn:"A sunken spy ship's missile command system is up for grabs. Bond races smugglers and assassins across Greece and the Dolomites.",
+ch:[["Villain","Aristotle Kristatos","Julian Glover"],["Henchman","Emile Locque","Michael Gothard"],["Bond girl","Melina Havelock","Carole Bouquet"],["Ally","Milos Columbo","Topol"]],
+note:"Longtime editor John Glen began a five-film run as director with a deliberately grounded story after Moonraker.",src:W("For_Your_Eyes_Only_(film)")},
+{id:"octopussy",t:"Octopussy",y:1983,a:"Roger Moore",rd:"1983-06-06",rt:131,d:"John Glen",c:"John Barry",song:"All Time High",by:"Rita Coolidge",voc:"female",tmdb:700,tint:"#c0612b",
+syn:"A fake Fabergé egg leads Bond to an exiled prince, a circus of women smugglers, and a Soviet general with a nuclear plan.",
+ch:[["Villain","Kamal Khan","Louis Jourdan"],["Villain","General Orlov","Steven Berkoff"],["Henchman","Gobinda","Kabir Bedi"],["Bond girl","Octopussy","Maud Adams"],["Bond girl","Magda","Kristina Wayborn"],["Ally","Vijay","Vijay Amritraj"]],
+note:"Released the same year as Never Say Never Again, the rival non-Eon Thunderball remake with Sean Connery.",src:W("Octopussy")},
+{id:"a-view-to-a-kill",t:"A View to a Kill",y:1985,a:"Roger Moore",rd:"1985-06-13",rt:131,d:"John Glen",c:"John Barry",song:"A View to a Kill",by:"Duran Duran",voc:"male",tmdb:707,tint:"#b3262e",
+syn:"A microchip tycoon bred in a Nazi experiment plans to flood Silicon Valley. Bond climbs the Golden Gate Bridge to stop him.",
+ch:[["Villain","Max Zorin","Christopher Walken"],["Henchman","May Day","Grace Jones"],["Bond girl","Stacey Sutton","Tanya Roberts"],["Ally","Sir Godfrey Tibbett","Patrick Macnee"]],
+note:"Roger Moore's seventh and last film. Duran Duran's theme is the only Bond song to top the US Billboard Hot 100.",src:W("A_View_to_a_Kill")},
+{id:"the-living-daylights",t:"The Living Daylights",y:1987,a:"Timothy Dalton",rd:"1987-06-30",rt:130,d:"John Glen",c:"John Barry",song:"The Living Daylights",by:"a-ha",voc:"male",tmdb:708,tint:"#6b8f3b",
+syn:"A KGB general's defection is a con. Bond follows a cellist from Bratislava to Tangier and Afghanistan to find out who's running it.",
+ch:[["Villain","Brad Whitaker","Joe Don Baker"],["Villain","General Georgi Koskov","Jeroen Krabbé"],["Henchman","Necros","Andreas Wisniewski"],["Bond girl","Kara Milovy","Maryam d'Abo"],["Ally","Kamran Shah","Art Malik"]],
+note:"Timothy Dalton took the role after Pierce Brosnan was held to his Remington Steele contract. It was John Barry's last Bond score.",src:W("The_Living_Daylights")},
+{id:"licence-to-kill",t:"Licence to Kill",y:1989,a:"Timothy Dalton",rd:"1989-06-13",rdNote:"UK premiere",rt:133,d:"John Glen",c:"Michael Kamen",song:"Licence to Kill",by:"Gladys Knight",voc:"female",tmdb:709,tint:"#8b5a2b",
+syn:"After a drug lord maims Felix Leiter, Bond resigns from MI6 and goes after him alone.",
+ch:[["Villain","Franz Sanchez","Robert Davi"],["Henchman","Dario","Benicio del Toro"],["Bond girl","Pam Bouvier","Carey Lowell"],["Bond girl","Lupe Lamora","Talisa Soto"],["Ally","Felix Leiter","David Hedison"]],
+note:"The first Bond title not taken from Fleming. Legal disputes after its release kept Bond off cinema screens for six years.",src:W("Licence_to_Kill")},
+{id:"goldeneye",t:"GoldenEye",y:1995,a:"Pierce Brosnan",rd:"1995-11-24",rt:130,d:"Martin Campbell",c:"Éric Serra",song:"GoldenEye",by:"Tina Turner",voc:"female",tmdb:710,tint:"#a08c3f",
+syn:"A Soviet-era satellite weapon is stolen, and the man behind it is a friend Bond thought had died nine years earlier.",
+ch:[["Villain","Alec Trevelyan","Sean Bean"],["Henchman","Xenia Onatopp","Famke Janssen"],["Bond girl","Natalya Simonova","Izabella Scorupco"],["Ally","Valentin Zukovsky","Robbie Coltrane"],["Ally","Jack Wade","Joe Don Baker"]],
+note:"Judi Dench became the first woman to play M. The opening bungee jump was filmed at Switzerland's Verzasca Dam.",src:W("GoldenEye")},
+{id:"tomorrow-never-dies",t:"Tomorrow Never Dies",y:1997,a:"Pierce Brosnan",rd:"1997-12-12",rt:119,d:"Roger Spottiswoode",c:"David Arnold",song:"Tomorrow Never Dies",by:"Sheryl Crow",voc:"female",tmdb:714,tint:"#3c6e8f",
+syn:"A media baron engineers a war between Britain and China to sell newspapers. Bond pairs up with a Chinese agent to stop him.",
+ch:[["Villain","Elliot Carver","Jonathan Pryce"],["Henchman","Mr. Stamper","Götz Otto"],["Bond girl","Wai Lin","Michelle Yeoh"],["Bond girl","Paris Carver","Teri Hatcher"],["Ally","Jack Wade","Joe Don Baker"]],
+note:"The first Bond film made after producer Albert R. \"Cubby\" Broccoli's death, and dedicated to him.",src:W("Tomorrow_Never_Dies")},
+{id:"the-world-is-not-enough",t:"The World Is Not Enough",y:1999,a:"Pierce Brosnan",rd:"1999-11-26",rt:128,d:"Michael Apted",c:"David Arnold",song:"The World Is Not Enough",by:"Garbage",voc:"female",tmdb:36643,tint:"#7a5c3a",
+syn:"Bond guards an oil heiress from the terrorist who once kidnapped her, and the man can't feel pain.",
+ch:[["Villain","Elektra King","Sophie Marceau"],["Villain","Renard","Robert Carlyle"],["Henchman","Cigar Girl","Maria Grazia Cucinotta"],["Bond girl","Dr. Christmas Jones","Denise Richards"],["Ally","Valentin Zukovsky","Robbie Coltrane"]],
+note:"Desmond Llewelyn's last turn as Q after 17 films, with John Cleese introduced as his successor.",src:W("The_World_Is_Not_Enough")},
+{id:"die-another-day",t:"Die Another Day",y:2002,a:"Pierce Brosnan",rd:"2002-11-20",rt:133,d:"Lee Tamahori",c:"David Arnold",song:"Die Another Day",by:"Madonna",voc:"female",tmdb:36669,tint:"#6fa6c9",
+syn:"Freed after 14 months in a North Korean prison, Bond chases a traitor to Cuba and an ice palace in Iceland.",
+ch:[["Villain","Gustav Graves","Toby Stephens"],["Henchman","Zao","Rick Yune"],["Bond girl","Jinx Johnson","Halle Berry"],["Bond girl","Miranda Frost","Rosamund Pike"],["Ally","Damian Falco","Michael Madsen"]],
+note:"Released in the series' 40th anniversary year and packed with nods to the 19 films before it.",src:W("Die_Another_Day")},
+{id:"casino-royale",t:"Casino Royale",y:2006,a:"Daniel Craig",rd:"2006-11-16",rt:144,d:"Martin Campbell",c:"David Arnold",song:"You Know My Name",by:"Chris Cornell",voc:"male",tmdb:36557,tint:"#2e6b45",
+syn:"Newly licensed to kill, Bond sits down at a Montenegro poker table to bankrupt a terrorist financier.",
+ch:[["Villain","Le Chiffre","Mads Mikkelsen"],["Henchman","Mollaka","Sébastien Foucan"],["Bond girl","Vesper Lynd","Eva Green"],["Ally","René Mathis","Giancarlo Giannini"],["Ally","Felix Leiter","Jeffrey Wright"]],
+note:"After the rights to Fleming's first novel came to MGM and Eon in 1999, the series rebooted with Daniel Craig.",src:W("Casino_Royale_(2006_film)")},
+{id:"quantum-of-solace",t:"Quantum of Solace",y:2008,a:"Daniel Craig",rd:"2008-10-31",rt:106,d:"Marc Forster",c:"David Arnold",song:"Another Way to Die",by:"Jack White & Alicia Keys",voc:"mixed",tmdb:10764,tint:"#b07a3c",
+syn:"Picking up minutes after Casino Royale, Bond follows the people behind Vesper to an eco-businessman cornering Bolivia's water.",
+ch:[["Villain","Dominic Greene","Mathieu Amalric"],["Henchman","Elvis","Anatole Taubman"],["Bond girl","Camille Montes","Olga Kurylenko"],["Bond girl","Strawberry Fields","Gemma Arterton"],["Ally","René Mathis","Giancarlo Giannini"]],
+note:"Filmed during the 2007–08 writers' strike, with Craig and Forster rewriting scenes themselves. The series' first direct sequel.",src:W("Quantum_of_Solace")},
+{id:"skyfall",t:"Skyfall",y:2012,a:"Daniel Craig",rd:"2012-10-26",rt:143,d:"Sam Mendes",c:"Thomas Newman",song:"Skyfall",by:"Adele",voc:"female",tmdb:37724,tint:"#c25a1a",
+syn:"A former agent with a grudge against M attacks MI6 itself, and Bond takes the fight home to Scotland.",
+ch:[["Villain","Raoul Silva","Javier Bardem"],["Henchman","Patrice","Ola Rapace"],["Bond girl","Sévérine","Bérénice Marlohe"],["Ally","Eve Moneypenny","Naomie Harris"],["Ally","Kincade","Albert Finney"],["Ally","Q","Ben Whishaw"]],
+note:"Released for the series' 50th anniversary, it became the first Bond film to gross over $1 billion. Adele's song won the Oscar for Best Original Song.",src:W("Skyfall")},
+{id:"spectre",t:"Spectre",y:2015,a:"Daniel Craig",rd:"2015-10-26",rt:148,d:"Sam Mendes",c:"Thomas Newman",song:"Writing's on the Wall",by:"Sam Smith",voc:"male",tmdb:206647,tint:"#8a8580",
+syn:"A message from the late M sends Bond to Mexico City and Rome, and into the organisation behind every villain he's faced.",
+ch:[["Villain","Ernst Stavro Blofeld","Christoph Waltz"],["Henchman","Mr. Hinx","Dave Bautista"],["Bond girl","Madeleine Swann","Léa Seydoux"],["Bond girl","Lucia Sciarra","Monica Bellucci"],["Ally","Q","Ben Whishaw"]],
+note:"Eon regained the use of Blofeld and SPECTRE in 2013 after settling with Kevin McClory's estate.",src:W("Spectre_(2015_film)")},
+{id:"no-time-to-die",t:"No Time to Die",y:2021,a:"Daniel Craig",rd:"2021-09-30",rt:163,d:"Cary Joji Fukunaga",c:"Hans Zimmer",song:"No Time to Die",by:"Billie Eilish",voc:"female",tmdb:370172,tint:"#2f7a73",
+syn:"Retired in Jamaica, Bond is pulled back by Felix Leiter to find a kidnapped scientist and a bioweapon that targets DNA.",
+ch:[["Villain","Lyutsifer Safin","Rami Malek"],["Henchman","Primo","Dali Benssalah"],["Bond girl","Madeleine Swann","Léa Seydoux"],["Bond girl","Paloma","Ana de Armas"],["Ally","Nomi","Lashana Lynch"],["Ally","Felix Leiter","Jeffrey Wright"]],
+note:"The COVID-19 pandemic pushed its release back more than once, from April 2020 to September 2021. Billie Eilish's theme won the Oscar.",src:W("No_Time_to_Die")}
+];
+
+const HALLMARKS = [
+["bjb","He says \"Bond, James Bond.\""],["martini","He orders a martini shaken, not stirred."],["two-girls","An early love interest dies and a second takes the lead."],
+["gunbarrel","There's a gun-barrel sequence."],["titles","There's a stylized title sequence."],["m","M briefs Bond."],["q","Q gives Bond a gadget."],
+["car","There's an Aston Martin or another tricked-out ride."],["casino","There's a casino or high-stakes gambling scene."],["lair","The villain has a distinctive lair."],
+["quip","Bond delivers a quip after a kill or escape."],["tux","Bond wears a tuxedo."]
+];
+
+// Matchup contenders: [name, filmId]
+const CATS = {
+film:{label:"Favorite film",short:"Films"},
+villain:{label:"Best villain",short:"Villains",list:[["Dr. Julius No","dr-no"],["Rosa Klebb","from-russia-with-love"],["Auric Goldfinger","goldfinger"],["Emilio Largo","thunderball"],["Blofeld (Donald Pleasence)","you-only-live-twice"],["Blofeld (Telly Savalas)","on-her-majestys-secret-service"],["Blofeld (Charles Gray)","diamonds-are-forever"],["Dr. Kananga / Mr. Big","live-and-let-die"],["Francisco Scaramanga","the-man-with-the-golden-gun"],["Karl Stromberg","the-spy-who-loved-me"],["Hugo Drax","moonraker"],["Aristotle Kristatos","for-your-eyes-only"],["Kamal Khan","octopussy"],["Max Zorin","a-view-to-a-kill"],["Brad Whitaker","the-living-daylights"],["Franz Sanchez","licence-to-kill"],["Alec Trevelyan","goldeneye"],["Elliot Carver","tomorrow-never-dies"],["Elektra King","the-world-is-not-enough"],["Renard","the-world-is-not-enough"],["Gustav Graves","die-another-day"],["Le Chiffre","casino-royale"],["Dominic Greene","quantum-of-solace"],["Raoul Silva","skyfall"],["Blofeld (Christoph Waltz)","spectre"],["Lyutsifer Safin","no-time-to-die"]]},
+henchman:{label:"Best henchman",short:"Henchmen",list:[["Professor Dent","dr-no"],["Red Grant","from-russia-with-love"],["Oddjob","goldfinger"],["Fiona Volpe","thunderball"],["Helga Brandt","you-only-live-twice"],["Irma Bunt","on-her-majestys-secret-service"],["Mr. Wint & Mr. Kidd","diamonds-are-forever"],["Tee Hee","live-and-let-die"],["Baron Samedi","live-and-let-die"],["Nick Nack","the-man-with-the-golden-gun"],["Jaws","the-spy-who-loved-me"],["Naomi","the-spy-who-loved-me"],["Emile Locque","for-your-eyes-only"],["Gobinda","octopussy"],["May Day","a-view-to-a-kill"],["Necros","the-living-daylights"],["Dario","licence-to-kill"],["Xenia Onatopp","goldeneye"],["Mr. Stamper","tomorrow-never-dies"],["Zao","die-another-day"],["Mollaka","casino-royale"],["Elvis","quantum-of-solace"],["Patrice","skyfall"],["Mr. Hinx","spectre"],["Primo","no-time-to-die"]]},
+gadget:{label:"Best gadget",short:"Gadgets",list:[["Geiger counter","dr-no"],["Trick attaché case","from-russia-with-love"],["Aston Martin DB5 ejector seat","goldfinger"],["Bell rocket belt jetpack","thunderball"],["Little Nellie autogyro","you-only-live-twice"],["Safecracker-copier","on-her-majestys-secret-service"],["Fake fingerprints","diamonds-are-forever"],["Magnetic Rolex","live-and-let-die"],["AMC Hornet corkscrew jump car","the-man-with-the-golden-gun"],["Lotus Esprit submarine","the-spy-who-loved-me"],["Wrist dart gun","moonraker"],["Lotus Esprit Turbo","for-your-eyes-only"],["Acrostar mini jet","octopussy"],["Crocodile submarine","octopussy"],["Snooper robot","a-view-to-a-kill"],["Key-ring finder","the-living-daylights"],["Aston Martin V8 Vantage","the-living-daylights"],["Signature gun","licence-to-kill"],["Laser Omega watch","goldeneye"],["Grenade pen","goldeneye"],["Remote-control BMW 750iL","tomorrow-never-dies"],["Q-boat","the-world-is-not-enough"],["Invisible Aston Martin Vanquish","die-another-day"],["DBS defibrillator kit","casino-royale"],["Palm-print Walther PPK/S","skyfall"],["Aston Martin DB10","spectre"],["DB5 with miniguns","no-time-to-die"]]},
+song:{label:"Best title song",short:"Songs"},
+girl:{label:"Best Bond girl",short:"Bond girls"},
+gname:{label:"Best Bond girl name",short:"Names",list:[["Honey Ryder","dr-no"],["Tatiana Romanova","from-russia-with-love"],["Pussy Galore","goldfinger"],["Jill Masterson","goldfinger"],["Domino Derval","thunderball"],["Kissy Suzuki","you-only-live-twice"],["Tracy di Vicenzo","on-her-majestys-secret-service"],["Tiffany Case","diamonds-are-forever"],["Plenty O'Toole","diamonds-are-forever"],["Solitaire","live-and-let-die"],["Mary Goodnight","the-man-with-the-golden-gun"],["Anya Amasova","the-spy-who-loved-me"],["Holly Goodhead","moonraker"],["Melina Havelock","for-your-eyes-only"],["Bibi Dahl","for-your-eyes-only"],["Octopussy","octopussy"],["Stacey Sutton","a-view-to-a-kill"],["Kara Milovy","the-living-daylights"],["Pam Bouvier","licence-to-kill"],["Xenia Onatopp","goldeneye"],["Natalya Simonova","goldeneye"],["Wai Lin","tomorrow-never-dies"],["Christmas Jones","the-world-is-not-enough"],["Jinx","die-another-day"],["Vesper Lynd","casino-royale"],["Strawberry Fields","quantum-of-solace"],["Sévérine","skyfall"],["Madeleine Swann","spectre"],["Paloma","no-time-to-die"]]},
+ally:{label:"Best ally",short:"Allies",list:[["Quarrel","dr-no"],["Kerim Bey","from-russia-with-love"],["Q (Desmond Llewelyn)","goldfinger"],["Tiger Tanaka","you-only-live-twice"],["Marc-Ange Draco","on-her-majestys-secret-service"],["Sheriff J.W. Pepper","live-and-let-die"],["Lieutenant Hip","the-man-with-the-golden-gun"],["Milos Columbo","for-your-eyes-only"],["Vijay","octopussy"],["Sir Godfrey Tibbett","a-view-to-a-kill"],["Kamran Shah","the-living-daylights"],["Felix Leiter (David Hedison)","licence-to-kill"],["Valentin Zukovsky","goldeneye"],["Jack Wade","goldeneye"],["M (Judi Dench)","skyfall"],["René Mathis","casino-royale"],["Felix Leiter (Jeffrey Wright)","casino-royale"],["Kincade","skyfall"],["Eve Moneypenny","skyfall"],["Q (Ben Whishaw)","spectre"],["Paloma","no-time-to-die"],["Nomi","no-time-to-die"]]}
+};
+CATS.film.list = FILMS.map(f=>[f.t,f.id]);
+CATS.song.list = FILMS.map(f=>["“"+f.song+"” — "+f.by.replace(/ \(.*\)$/,""),f.id]);
+CATS.girl.list = [];
+FILMS.forEach(f=>f.ch.filter(c=>c[0]==="Bond girl").forEach(c=>CATS.girl.list.push([c[1]+" ("+c[2]+")",f.id])));
+
+</script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const slug = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const fmtDate = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); return m ? `${+m[3]} ${MONTHS[+m[2]-1]} ${m[1]}` : ""; };
+const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+const KEY = "bond-journal";
+const RK = [["bond","Bond as Bond","How well the performance captures James Bond."],["girl","Bond girl appeal","How attractive or magnetic the Bond girl is."],["score","Film score","How good the music is and how well it works in the film."],["villain","Villain","How good the main antagonist is."],["henchman","Henchman","How memorable the villain's right hand is."]];
+const FBY = Object.fromEntries(FILMS.map((f, i) => [f.id, Object.assign(f, {i})]));
+const ACTORS = [...new Set(FILMS.map(f => f.a))];
+const VOC = [["female","Female lead vocal"],["male","Male lead vocal"],["mixed","Mixed duet"],["instrumental","Instrumental"]];
+const CONT = {};
+for (const [k, c] of Object.entries(CATS)) CONT[k] = c.list.map(([name, fid]) => ({id: k === "film" ? fid : slug(name + "-" + fid), name, fid}));
+const cById = (cat, id) => CONT[cat].find(c => c.id === id);
+
+/* ---------- state ---------- */
+const fresh = () => ({app:"bond-journal", v:1, updated:0, films:{}, hallmarks:HALLMARKS.map(([id,label]) => ({id, label, arch:false})), votes:{}, sync:false});
+let S = fresh(), storageOK = true;
+const fe = id => S.films[id] || (S.films[id] = {w:"", n:"", r:{}, h:{}});
+function persist() {
+  S.updated = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(S)); storageOK = true; } catch (e) { storageOK = false; }
+  queueSync();
+  return storageOK;
+}
+const rated = e => RK.filter(([k]) => e && e.r && e.r[k] >= 1).length;
+const score = e => rated(e) === 5 ? RK.reduce((s, [k]) => s + e.r[k], 0) / 5 : null;
+const activeH = () => S.hallmarks.filter(h => !h.arch);
+function chk(e) {
+  const A = activeH(), ans = A.filter(h => e && e.h && e.h[h.id]).length, yes = A.filter(h => e && e.h && e.h[h.id] === "y").length;
+  return {n:A.length, ans, yes, done:A.length > 0 && ans === A.length, pct:A.length ? Math.round(yes / A.length * 100) : 0};
+}
+const f1 = n => (Math.round(n * 10) / 10).toFixed(1);
+const status = id => { const e = S.films[id]; if (!e) return "none"; if (score(e) != null) return "scored"; if (rated(e) || chk(e).ans || e.n || e.w) return "progress"; return "none"; };
+
+/* ---------- normalize / validate (also imports older shapes) ---------- */
+function resolveFilm(k) {
+  if (k == null) return null; const s = String(k);
+  if (FBY[s]) return s;
+  const f = FILMS.find(f => String(f.tmdb) === s || slug(f.t) === slug(s) || slug(f.t + " " + f.y) === slug(s) || slug(f.t.replace(/^the /i, "")) === slug(s));
+  return f ? f.id : null;
+}
+const RALIAS = {bond:["bond","bondAsBond","bond_as_bond","performance"], girl:["girl","bondGirl","bond_girl","bondGirlAppeal","girlAppeal"], score:["score","filmScore","film_score","music"], villain:["villain","antagonist"], henchman:["henchman","henchmen","sidekick"]};
+function entryFrom(e, hids, warn) {
+  const x = {w:"", n:"", r:{}, h:{}};
+  if (!e || typeof e !== "object") return x;
+  const w = e.w ?? e.watched ?? e.watchedDate ?? e.watched_on ?? e.date;
+  if (typeof w === "string" && /^\d{4}-\d{2}-\d{2}/.test(w)) x.w = w.slice(0, 10);
+  const n = e.n ?? e.notes ?? e.note ?? e.review;
+  if (typeof n === "string") x.n = n.slice(0, 20000);
+  const r = e.r ?? e.ratings ?? e.scores ?? e;
+  for (const [k, al] of Object.entries(RALIAS)) for (const a of al) { const v = Number(r && r[a]); if (Number.isInteger(v) && v >= 1 && v <= 10) { x.r[k] = v; break; } }
+  const h = e.h ?? e.checklist ?? e.hallmarks;
+  if (h && typeof h === "object") for (const [hk, hv] of Object.entries(h)) {
+    const v = hv === "y" || hv === "yes" || hv === true ? "y" : hv === "n" || hv === "no" || hv === false ? "n" : null;
+    if (v && hids.has(hk)) x.h[hk] = v; else if (v) warn.unknownH = (warn.unknownH || 0) + 1;
+  }
+  return x;
+}
+function normalize(o) {
+  const warn = {}, errs = [];
+  if (!o || typeof o !== "object") return {ok:false, errs:["This file isn't JSON data from Bond Journal."]};
+  let st = o.app === "bond-journal" && o.state ? o.state : (o.journal && typeof o.journal === "object" && !Array.isArray(o.journal) ? o.journal : o);
+  const out = fresh();
+  if (Array.isArray(st.hallmarks)) {
+    const hs = st.hallmarks.map(h => typeof h === "string" ? {id:slug(h).slice(0,40), label:h} : h).filter(h => h && typeof h.id === "string" && h.id && typeof h.label === "string" && h.label.trim());
+    if (hs.length) out.hallmarks = hs.map(h => ({id:h.id.slice(0,60), label:h.label.slice(0,160), arch:!!(h.arch || h.archived)}));
+  }
+  const hids = new Set(out.hallmarks.map(h => h.id));
+  let entries = [];
+  const films = st.films ?? st.entries ?? (Array.isArray(st) ? st : null);
+  if (Array.isArray(films)) entries = films.map(e => [e && (e.id ?? e.slug ?? e.tmdbId ?? e.tmdb ?? e.title), e]);
+  else if (films && typeof films === "object") entries = Object.entries(films);
+  let skipped = 0;
+  for (const [k, e] of entries) { const id = resolveFilm(k); if (!id) { skipped++; continue; } out.films[id] = entryFrom(e, hids, warn); }
+  if (skipped) warn.films = skipped;
+  if (st.votes && typeof st.votes === "object") {
+    let dropped = 0;
+    for (const [cat, arr] of Object.entries(st.votes)) {
+      if (!CATS[cat] || !Array.isArray(arr)) { dropped += Array.isArray(arr) ? arr.length : 1; continue; }
+      const ids = new Set(CONT[cat].map(c => c.id));
+      const ok = arr.filter(v => v && ids.has(v.a) && ids.has(v.b) && v.a !== v.b && ["a","b","t"].includes(v.r));
+      dropped += arr.length - ok.length;
+      out.votes[cat] = ok.map(v => { const x = {a:v.a, b:v.b, r:v.r, t:Number(v.t) || 0}; if (v.dis && FBY[v.dis.w] && FBY[v.dis.l]) x.dis = {w:v.dis.w, l:v.dis.l, sw:+v.dis.sw, sl:+v.dis.sl}; return x; });
+    }
+    if (dropped) warn.votes = dropped;
+  }
+  out.sync = !!st.sync; out.updated = Number(st.updated) || 0;
+  if (!entries.length && !Object.keys(out.votes).length && !Array.isArray(st.hallmarks)) errs.push("No journal entries, votes or hallmarks were found in this file.");
+  return errs.length ? {ok:false, errs} : {ok:true, state:out, warn};
+}
+const summary = st => {
+  const ents = Object.entries(st.films).filter(([, e]) => e.w || e.n || rated(e) || Object.keys(e.h).length);
+  return {films:ents.length, notes:ents.filter(([, e]) => e.n.trim()).length, scored:ents.filter(([, e]) => score(e) != null).length,
+    votes:Object.values(st.votes).reduce((s, a) => s + a.length, 0), hall:st.hallmarks.filter(h => !h.arch).length};
+};
+
+try { const raw = localStorage.getItem(KEY); if (raw) { const r = normalize(JSON.parse(raw)); if (r.ok) S = r.state; } } catch (e) { storageOK = false; }
+
+/* ---------- private sync (opt-in, uses the page's private per-person store when available) ---------- */
+let DB = null, UID = null, syncAvail = false, syncTimer = 0, syncState = "";
+const syncRef = () => DB.collection("data/users/" + UID).doc("journal");
+const snapData = s => s == null ? null : typeof s.data === "function" ? s.data() : (s.exists === false ? null : (s.data ?? s));
+async function initSync() {
+  try {
+    if (!window.claude || typeof window.claude.use !== "function") return;
+    const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+    if (!db || !user) return;
+    DB = db; UID = await user.id(); if (!UID) return; syncAvail = true;
+    if (S.sync) await pullSync(false);
+    if (route().v === "backup") render();
+  } catch (e) { syncAvail = false; }
+}
+async function readRemote() { const d = snapData(await syncRef().get()); if (!d || typeof d.state !== "string") return null; const r = normalize(JSON.parse(d.state)); return r.ok ? r.state : null; }
+async function pushSync() {
+  if (!syncAvail || !S.sync) return;
+  try { await syncRef().set({state:JSON.stringify(S), updated:S.updated}); syncState = "Synced " + new Date().toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}); }
+  catch (e) { syncState = "Sync failed. Your journal is still saved on this device."; }
+  const el = $("#syncstat"); if (el) el.textContent = syncState;
+}
+function queueSync() { if (!syncAvail || !S.sync) return; clearTimeout(syncTimer); syncTimer = setTimeout(pushSync, 1500); }
+async function pullSync(interactive) {
+  try {
+    const rem = await readRemote();
+    if (rem && rem.updated > S.updated) {
+      if (interactive) return rem;
+      rem.sync = true; S = rem; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+      toast("Loaded your latest synced journal"); render();
+    } else if (!interactive) pushSync();
+    return rem;
+  } catch (e) { syncState = "Couldn't reach private sync."; return null; }
+}
+
+/* ---------- TMDB live data (key lives only in this browser, never in backups or page files) ---------- */
+const TK = "bond-journal-tmdb";
+let TM = {key:"", data:{}, at:0};
+try { const o = JSON.parse(localStorage.getItem(TK) || "null"); if (o && typeof o === "object") TM = {key:String(o.key || ""), data:o.data && typeof o.data === "object" ? o.data : {}, at:+o.at || 0}; } catch (e) {}
+const saveTM = () => { try { localStorage.setItem(TK, JSON.stringify(TM)); } catch (e) {} };
+const poster = (f, size) => { const d = TM.data[f.id]; return d && /^\/[\w.-]+$/.test(d.p || "") ? `https://image.tmdb.org/t/p/${size}${d.p}` : ""; };
+async function tmdbGet(path) {
+  const k = TM.key.trim(), bearer = k.startsWith("eyJ");
+  const url = "https://api.themoviedb.org/3" + path + (bearer ? "" : (path.includes("?") ? "&" : "?") + "api_key=" + encodeURIComponent(k));
+  const r = await fetch(url, {headers:bearer ? {Authorization:"Bearer " + k, accept:"application/json"} : {accept:"application/json"}});
+  if (!r.ok) throw new Error(r.status === 401 ? "auth" : "http " + r.status);
+  return r.json();
+}
+const relDate = (rd, cc) => { const c = (rd && rd.results || []).find(x => x.iso_3166_1 === cc); if (!c) return ""; return (c.release_dates || []).filter(x => x.type === 3 || x.type === 2).map(x => String(x.release_date).slice(0, 10)).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x)).sort()[0] || ""; };
+async function tmdbRefresh(quiet) {
+  if (!TM.key.trim()) return;
+  if (!quiet) { UI.tm = {busy:true, msg:"Connecting to TMDB…"}; render(true); }
+  try { await tmdbGet("/configuration"); }
+  catch (e) { if (!quiet) { UI.tm = {bad:true, msg:e.message === "auth" ? "TMDB didn't accept that key. Check it and try again." : "This page can't reach TMDB. The copy hosted on Claude blocks outside requests, so use the standalone file for live data."}; render(true); } return; }
+  let done = 0, fail = 0; const q = [...FILMS];
+  const work = async () => { while (q.length) { const f = q.shift();
+    try { const j = await tmdbGet(`/movie/${f.tmdb}?append_to_response=release_dates&language=en-US`);
+      TM.data[f.id] = {p:typeof j.poster_path === "string" ? j.poster_path : "", rt:+j.runtime || 0, ov:typeof j.overview === "string" ? j.overview.slice(0, 2000) : "", gb:relDate(j.release_dates, "GB"), us:relDate(j.release_dates, "US")}; }
+    catch (e) { fail++; }
+    done++; const el = $("#tmstat"); if (el) el.textContent = `Fetching ${done} of 25…`; } };
+  await Promise.all([1, 2, 3, 4, 5].map(work));
+  TM.at = Date.now(); saveTM();
+  UI.tm = {bad:!!fail, msg:`Updated ${25 - fail} of 25 films from TMDB${fail ? `; ${fail} kept their built-in data` : ""}.`};
+  render(true);
+}
+document.addEventListener("error", e => { const t = e.target; if (t && t.tagName === "IMG" && t.classList.contains("tp")) { const h = t.closest(".hp"); if (h) h.classList.remove("hp"); t.remove(); } }, true);
+
+/* ---------- copy helpers ---------- */
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2600); }
+function overlay(title, text, note) {
+  const ov = document.createElement("div"); ov.className = "ov";
+  ov.innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-label="${esc(title)}"><b>${esc(title)}</b><p class="small mute" style="margin:0">${esc(note || "Select the text and copy it.")}</p><textarea readonly></textarea><div class="row" style="margin:0"><button class="btn" data-act="selall">Select all</button><button class="btn red" data-act="closeov">Done</button></div></div>`;
+  $("textarea", ov).value = text; document.body.append(ov);
+  ov.addEventListener("click", e => { if (e.target === ov) ov.remove(); });
+  const ta = $("textarea", ov); ta.focus(); ta.select();
+}
+async function copy(text, what) {
+  try { await navigator.clipboard.writeText(text); toast(what + " copied"); }
+  catch (e) { overlay(what, text, "Clipboard access was blocked here. Select the text below and copy it."); }
+}
+function reviewText(f) {
+  const e = S.films[f.id] || {w:"", n:"", r:{}, h:{}}, sc = score(e), c = chk(e), L = [`${f.t} (${f.y})`];
+  if (e.w) L.push(`Watched ${fmtDate(e.w)}`);
+  L.push("");
+  const parts = RK.filter(([k]) => e.r[k]).map(([k, l]) => `${l} ${e.r[k]}`).join(" · ");
+  if (sc != null) L.push(`Bond Journal score: ${f1(sc)}/10`, parts);
+  else if (rated(e)) L.push(`Scorecard so far (${rated(e)} of 5): ${parts}`);
+  if (c.done) L.push(`How Bond is it? ${c.pct}% (${c.yes} of ${c.n} hallmarks)`);
+  else if (c.ans) L.push(`How Bond is it? ${c.ans} of ${c.n} hallmarks checked so far`);
+  if (e.n.trim()) L.push("", e.n.trim());
+  return L.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+
+/* ---------- rankings ---------- */
+const METRICS = [["overall","Overall"], ...RK.map(([k, l]) => [k, l]), ["bondlike","Most Bond-like"]];
+function ranking(m) {
+  const rows = [], pend = [];
+  for (const f of FILMS) {
+    const e = S.films[f.id];
+    if (m === "bondlike") { const c = chk(e); if (c.done) rows.push({f, v:c.pct, lab:c.pct + "%"}); else if (c.ans) pend.push({f, p:`${c.ans} of ${c.n}`}); }
+    else if (m === "overall") { const s = score(e); if (s != null) rows.push({f, v:s, lab:f1(s)}); else if (rated(e)) pend.push({f, p:`${rated(e)} of 5`}); }
+    else if (e && e.r[m]) rows.push({f, v:e.r[m], lab:String(e.r[m])});
+  }
+  rows.sort((a, b) => b.v - a.v || a.f.i - b.f.i);
+  return {rows, pend};
+}
+function standings(cat) {
+  const R = {}; for (const c of CONT[cat]) R[c.id] = {...c, elo:1500, w:0, l:0, t:0, p:0};
+  for (const v of S.votes[cat] || []) {
+    const A = R[v.a], B = R[v.b]; if (!A || !B) continue;
+    const ea = 1 / (1 + 10 ** ((B.elo - A.elo) / 400)), sa = v.r === "a" ? 1 : v.r === "b" ? 0 : .5;
+    A.elo += 32 * (sa - ea); B.elo += 32 * ((1 - sa) - (1 - ea)); A.p++; B.p++;
+    if (sa === 1) { A.w++; B.l++; } else if (sa === 0) { B.w++; A.l++; } else { A.t++; B.t++; }
+  }
+  return Object.values(R).sort((x, y) => y.elo - x.elo || y.w - x.w || FBY[x.fid].i - FBY[y.fid].i);
+}
+const mLabel = m => METRICS.find(x => x[0] === m)[1];
+function rankText(m) {
+  const {rows} = ranking(m); if (!rows.length) return "";
+  return [`Bond Journal — ${m === "overall" ? "Overall score" : mLabel(m)}`, ...rows.map((r, i) => `${i + 1}. ${r.f.t} (${r.f.y}) — ${r.lab}`)].join("\n");
+}
+function eloText(cat) {
+  const st = standings(cat).filter(s => s.p); if (!st.length) return "";
+  return [`Bond Journal — ${CATS[cat].label} (head-to-head Elo)`, ...st.map((s, i) => `${i + 1}. ${s.name}${cat === "film" ? "" : " (" + FBY[s.fid].t + ")"} — ${Math.round(s.elo)} · ${s.w} ${s.w === 1 ? "win" : "wins"} in ${s.p}`)].join("\n");
+}
+function allText() {
+  const parts = [...METRICS.map(([m]) => rankText(m)), ...Object.keys(CATS).map(eloText)].filter(Boolean);
+  return parts.join("\n\n");
+}
+
+/* ---------- art ---------- */
+function barrelSVG() {
+  let s = '<svg viewBox="0 0 1200 1200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="bb" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#57504f"/><stop offset=".3" stop-color="#2d292a"/><stop offset=".75" stop-color="#0c0b0b"/><stop offset="1" stop-color="#000"/></radialGradient><radialGradient id="ir" cx="44%" cy="40%" r="62%"><stop offset="0" stop-color="#e8202f"/><stop offset=".85" stop-color="#d7192a"/><stop offset="1" stop-color="#a5101d"/></radialGradient></defs><g class="spin"><circle cx="600" cy="600" r="596" fill="url(#bb)"/>';
+  for (let i = 0; i < 16; i++) s += `<circle cx="600" cy="600" r="${585 - i * 26}" fill="none" stroke="#000" stroke-opacity="${(.55 - i * .028).toFixed(3)}" stroke-width="2"/>`;
+  for (let k = 0; k < 12; k++) {
+    let d = ""; for (let j = 0; j <= 48; j++) { const t = j / 48, r = 590 - t * 410, a = k / 12 * Math.PI * 2 + t * 1.15; d += (j ? "L" : "M") + (600 + r * Math.cos(a)).toFixed(1) + " " + (600 + r * Math.sin(a)).toFixed(1); }
+    s += `<path d="${d}" fill="none" stroke="#050505" stroke-width="30" stroke-linecap="round" opacity=".6"/><path d="${d}" fill="none" stroke="#a39a9c" stroke-width="2.6" opacity=".6" transform="rotate(2 600 600)"/>`;
+  }
+  return s + '<circle cx="600" cy="600" r="186" fill="#000" opacity=".7"/><circle cx="600" cy="600" r="170" fill="url(#ir)"/></g><g class="dots">' + [0,1,2,3].map(i => `<circle cx="-80" cy="600" r="34" style="animation-delay:${i * .13}s"/>`).join("") + '</g></svg>';
+}
+const tileArt = f => `--t:${f.tint};--x:${62 + (f.i * 37) % 24}%;--yy:${24 + (f.i * 23) % 16}%`;
+const tlen = t => t.length > 22 ? "xl" : t.length > 13 ? "l" : "";
+
+/* ---------- views ---------- */
+let lastSaved = ""; try { lastSaved = localStorage.getItem(KEY + "-last") || ""; } catch (e) {}
+const UI = {lastFilm:FBY[lastSaved] ? lastSaved : "", tm:null, q:"", actor:"", st:"all", tab:"journal", metric:"overall", cat:"film", pair:{}, lastDis:null, restore:null, syncChoice:null, reset:false};
+function route() { const h = decodeURIComponent(location.hash.slice(1)); if (h.startsWith("film-") && FBY[h.slice(5)]) return {v:"film", id:h.slice(5)}; return {v:["rankings","matchups","patterns","backup"].includes(h) ? h : "films"}; }
+
+function filmList() {
+  const q = slug(UI.q);
+  return FILMS.filter(f => (!q || slug(f.t).includes(q) || slug(f.a).includes(q) || String(f.y).includes(UI.q.trim())) && (!UI.actor || f.a === UI.actor) &&
+    (UI.st === "all" || (UI.st === "watched" ? !!(S.films[f.id] && S.films[f.id].w) : UI.st === "unwatched" ? !(S.films[f.id] && S.films[f.id].w) : status(f.id) === UI.st)));
+}
+function gridHTML() {
+  const L = filmList();
+  $("#count") && ($("#count").textContent = L.length === 25 ? "25 films, release order" : `${L.length} of 25 films`);
+  if (!L.length) return `<div class="empty" style="grid-column:1/-1"><b>No films match.</b>Try another title or clear the filters.<br><br><button class="btn" data-act="clearf">Clear filters</button></div>`;
+  return L.map(f => {
+    const e = S.films[f.id], s = score(e), r = rated(e);
+    const badge = s != null ? `<span class="pill">${f1(s)}</span>` : r ? `<span class="pill part">${r}/5</span>` : "";
+    const pu = poster(f, "w342");
+    return `<a class="tile${pu ? " hp" : ""}" href="#film-${f.id}" style="${tileArt(f)}" aria-label="${esc(f.t)}, ${f.y}">${pu ? `<img class="tp" src="${pu}" alt="" loading="lazy">` : ""}${e && e.w ? '<i class="watched-dot" title="Watched"></i>' : ""}<span class="tile-year">${f.y}</span><span class="tile-title ${tlen(f.t)}">${esc(f.t)}</span><span class="tile-foot"><span>${esc(f.a)}</span>${badge}</span></a>`;
+  }).join("");
+}
+function viewFilms() {
+  const sm = summary(S), last = FILMS.find(f => f.id === UI.lastFilm);
+  const watched = Object.values(S.films).filter(e => e.w).length;
+  let intro = false; try { intro = !sessionStorage.getItem("bj-intro"); sessionStorage.setItem("bj-intro", "1"); } catch (e) {}
+  return `<section class="hero${intro ? " intro" : ""}"><div class="barrel">${barrelSVG()}</div><div class="wrap">
+   <div class="hero-copy"><h1 class="disp">Bond<span>Journal</span></h1>
+    <p class="lede">All 25 Eon films, Dr. No to No Time to Die. Rate them, check them against the formula, and settle the arguments head to head.</p>
+    <form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Find a film, actor or year" value="${esc(UI.q)}" aria-label="Search films" autocomplete="off"></form></div>
+   <div class="hero-side"><div class="stat-row"><div class="stat"><b>${watched}</b><span>watched</span></div><div class="stat"><b>${sm.scored}</b><span>fully scored</span></div><div class="stat"><b>${sm.votes}</b><span>matchup votes</span></div></div>
+    ${last ? `<a class="continue" href="#film-${last.id}">Back to ${esc(last.t)} →</a>` : `<a class="continue" href="#film-dr-no">Start with Dr. No →</a>`}</div>
+  </div></section>
+  <div class="wrap"><div class="filters">
+   <div class="chips" role="group" aria-label="Bond actor"><button class="chip" data-act="actor" data-v="" aria-pressed="${!UI.actor}">All Bonds</button>${ACTORS.map(a => `<button class="chip" data-act="actor" data-v="${esc(a)}" aria-pressed="${UI.actor === a}">${esc(a.split(" ").pop())}</button>`).join("")}</div>
+   <select class="sel" id="stf" aria-label="Journal status">${[["all","Any status"],["watched","Watched"],["unwatched","Not watched yet"],["scored","Fully scored"],["progress","In progress"],["none","Not started"]].map(([v, l]) => `<option value="${v}"${UI.st === v ? " selected" : ""}>${l}</option>`).join("")}</select>
+   <span class="count" id="count"></span></div>
+   <div class="grid" id="grid">${gridHTML()}</div></div>`;
+}
+
+function viewFilm(id) {
+  const f = FBY[id], e = S.films[id], s = score(e), r = rated(e);
+  UI.lastFilm = id; try { localStorage.setItem(KEY + "-last", id); } catch (e) {}
+  const prev = FILMS[f.i - 1], next = FILMS[f.i + 1];
+  const pu = poster(f, "w500");
+  return `<article style="--t:${f.tint}"><header class="d-hero${pu ? " hp" : ""}"><div class="wrap">
+   <a class="back" href="#films">← All films</a>${pu ? `<img class="tp dposter" src="${pu}" alt="${esc(f.t)} poster">` : ""}
+   <div class="dtop"><p class="d-kicker">${esc(f.a)} · ${f.y} · Bond film ${f.i + 1} of 25</p>
+   <h1 class="disp ${f.t.length > 16 ? "l" : ""}">${esc(f.t)}</h1></div>
+   <dl class="facts"><div><dt>${f.rdNote ? esc(f.rdNote) : "UK release"}</dt><dd>${fmtDate(f.rd)}</dd></div><div><dt>Runtime</dt><dd>${f.rt} min</dd></div><div><dt>Director</dt><dd>${esc(f.d)}</dd></div>
+    <div><dt>Your score</dt><dd class="big" id="hscore">${s != null ? f1(s) : `<small>${r ? r + " of 5 rated" : "Not rated"}</small>`}</dd></div></dl>
+   <div class="d-actions"><button class="btn red" data-act="review">Copy review</button><a class="btn ghost" href="https://www.themoviedb.org/movie/${f.tmdb}">TMDB page ↗</a></div>
+  </div></header>
+  <nav class="tabs" aria-label="Film sections"><div class="wrap" role="tablist">${[["journal","Journal"],["check","How Bond is it?"],["facts","Facts"]].map(([k, l]) => `<button class="tab" role="tab" data-act="tab" data-v="${k}" aria-selected="${UI.tab === k}">${l}</button>`).join("")}</div></nav>
+  <div class="wrap"><div id="panel">${panelHTML(f)}</div>
+  <nav class="pager" aria-label="Neighbouring films">${prev ? `<a href="#film-${prev.id}"><small>← Previous</small><b>${esc(prev.t)}</b></a>` : "<span></span>"}${next ? `<a href="#film-${next.id}" style="text-align:right"><small>Next →</small><b>${esc(next.t)}</b></a>` : ""}</nav></div></article>`;
+}
+function panelHTML(f) {
+  const e = S.films[f.id] || {w:"", n:"", r:{}, h:{}};
+  if (UI.tab === "check") return checkHTML(f, e);
+  if (UI.tab === "facts") return factsHTML(f);
+  const s = score(e), r = rated(e);
+  return `<div class="panel"><section>
+    <h2 class="sec">Journal</h2>
+    <div class="savestat" id="savestat">${e.n || e.w ? "Saved on this device" : "Changes save automatically"}</div>
+    <div class="field" style="margin-top:12px"><label for="wd">Watched</label><div class="daterow"><input type="date" id="wd" value="${esc(e.w)}" max="${todayISO()}"><button class="btn ghost" data-act="today">Today</button>${e.w ? '<button class="link" data-act="clearw">Clear</button>' : ""}</div></div>
+    <div class="field"><label for="notes">Notes</label><textarea id="notes" placeholder="What stuck with you? Best line, best set piece, what dated badly.">${esc(e.n)}</textarea></div>
+   </section><section>
+    <h2 class="sec">Scorecard <span class="sub">Five ratings, equally weighted</span></h2>
+    <div class="scorebox"><div class="num ${s == null ? "pend" : ""}">${s != null ? f1(s) : "–"}</div><div style="flex:1"><b>${s != null ? "Personal score" : r ? `${r} of 5 rated` : "Not rated yet"}</b><div class="small mute">${s != null ? "Counts in your overall ranking." : `Joins the overall ranking once all five are in.`}</div><div class="meter"><i style="width:${r * 20}%"></i></div></div></div>
+    ${RK.map(([k, l, d]) => { const v = e.r[k]; return `<div class="rate"><div class="rate-h"><b id="rl-${k}">${l}</b><span class="val">${v || "–"}</span></div><p>${d}</p><div class="scale" role="group" aria-labelledby="rl-${k}">${Array.from({length:10}, (_, i) => i + 1).map(n => `<button data-act="rate" data-k="${k}" data-v="${n}" class="${v === n ? "on" : v && n < v ? "in" : ""}" aria-pressed="${v === n}" aria-label="${l} ${n}">${n}</button>`).join("")}</div>${v ? `<button class="link" data-act="clearr" data-k="${k}">Clear ${l.toLowerCase()}</button>` : ""}</div>`; }).join("")}
+   </section></div>`;
+}
+function checkHTML(f, e) {
+  const c = chk(e), A = activeH(), arch = S.hallmarks.filter(h => h.arch);
+  return `<div class="panel one"><section>
+   <h2 class="sec">How Bond is it?</h2>
+   <div class="scorebox"><div class="num ${c.done ? "" : "pend"}">${c.done ? c.pct + "%" : "–"}</div><div style="flex:1"><b>${c.done ? `${c.yes} of ${c.n} hallmarks` : `${c.ans} of ${c.n} answered`}</b><div class="small mute">${c.done ? "Counts toward Most Bond-like. Separate from your enjoyment score." : "The percentage appears when every hallmark is answered."}</div><div class="meter"><i style="width:${c.n ? c.ans / c.n * 100 : 0}%"></i></div></div></div>
+   ${A.length ? A.map(h => { const v = e.h[h.id] || "u"; return `<div class="hm"><span id="hl-${esc(h.id)}">${esc(h.label)}</span><div class="seg" role="group" aria-labelledby="hl-${esc(h.id)}">${[["y","Yes"],["n","No"],["u","—"]].map(([k, l]) => `<button data-act="hm" data-h="${esc(h.id)}" data-v="${k}" class="${k}${v === k ? " on" : ""}" aria-pressed="${v === k}"${k === "u" ? ' aria-label="Unanswered"' : ""}>${l}</button>`).join("")}</div></div>`; }).join("") : `<div class="empty"><b>No active hallmarks.</b>Add one below.</div>`}
+   <details class="manage"${UI.manageOpen ? " open" : ""}><summary>Edit hallmarks</summary><div class="in">
+    <p class="small mute">Changes apply to every film. Archiving a hallmark hides it and removes it from percentages; answers are kept if you restore it.</p>
+    ${A.map(h => `<div class="mrow"><input type="text" data-in="hlabel" data-h="${esc(h.id)}" value="${esc(h.label)}" aria-label="Rename hallmark"><button class="btn ghost" data-act="harch" data-h="${esc(h.id)}">Archive</button></div>`).join("")}
+    <div class="mrow" style="margin-top:14px"><input type="text" id="newh" placeholder="New hallmark, e.g. Bond skis away from danger" aria-label="New hallmark"><button class="btn" data-act="hadd">Add</button></div>
+    ${arch.length ? `<p class="subh" style="margin-top:16px">Archived</p>${arch.map(h => `<div class="mrow"><span style="flex:1" class="mute">${esc(h.label)}</span><button class="btn ghost" data-act="hrest" data-h="${esc(h.id)}">Restore</button></div>`).join("")}` : ""}
+   </div></details></section></div>`;
+}
+function factsHTML(f) {
+  return `<div class="panel"><section>
+   <h2 class="sec">The film</h2><p class="syn">${esc(f.syn)}</p>
+   <dl class="kv"><dt>Bond</dt><dd>${esc(f.a)}</dd><dt>Release date</dt><dd>${fmtDate(f.rd)} <span class="mute small">(${f.rdNote ? esc(f.rdNote) : "UK release"}; dates differ by market)</span></dd><dt>Runtime</dt><dd>${f.rt} minutes</dd><dt>Director</dt><dd>${esc(f.d)}</dd><dt>Composer</dt><dd>${esc(f.c)}</dd><dt>Title song</dt><dd>“${esc(f.song)}”<br><span class="mute">${esc(f.by)}</span></dd><dt>Lead vocal</dt><dd>${VOC.find(v => v[0] === f.voc)[1]}</dd></dl>
+   ${TM.data[f.id] ? (d => `<div class="note"><p><b>Live from TMDB</b> <span class="mute small">refreshed ${fmtDate(new Date(TM.at).toISOString().slice(0, 10))}</span></p>${d.ov ? `<p>${esc(d.ov)}</p>` : ""}<dl class="kv"><dt>UK release</dt><dd>${d.gb ? fmtDate(d.gb) : '<span class="mute">Not listed</span>'}</dd><dt>US release</dt><dd>${d.us ? fmtDate(d.us) : '<span class="mute">Not listed</span>'}</dd><dt>Runtime</dt><dd>${d.rt ? d.rt + " minutes" : '<span class="mute">Not listed</span>'}</dd></dl></div>`)(TM.data[f.id]) : ""}
+   <div class="note"><p><b>Production note.</b> ${esc(f.note)}</p><a class="small" href="${esc(f.src)}">Source: Wikipedia ↗</a></div>
+  </section><section>
+   <h2 class="sec">Key characters</h2>
+   <table><thead><tr><th>Role</th><th>Character</th><th>Played by</th></tr></thead><tbody>${f.ch.map(c => `<tr><td class="mute">${esc(c[0])}</td><td><b>${esc(c[1])}</b></td><td>${esc(c[2])}</td></tr>`).join("")}</tbody></table>
+   <p class="attr">Full cast and artwork on <a href="https://www.themoviedb.org/movie/${f.tmdb}">this film's TMDB page</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+  </section></div>`;
+}
+
+function viewRankings() {
+  const m = UI.metric, {rows, pend} = ranking(m), max = m === "bondlike" ? 100 : 10;
+  const anyElo = Object.keys(CATS).some(c => (S.votes[c] || []).length);
+  return `<section class="phead"><div class="wrap"><h1 class="disp">Rankings</h1><p>Your journal, sorted. Overall needs all five ratings; Most Bond-like needs a finished checklist.</p></div></section>
+  <div class="wrap"><div class="toolbar"><div class="chips" role="group" aria-label="Rank by">${METRICS.map(([k, l]) => `<button class="chip" data-act="metric" data-v="${k}" aria-pressed="${m === k}">${l}</button>`).join("")}</div>
+   <button class="btn" data-act="copyrank"${rows.length ? "" : " disabled"}>Copy this ranking</button><button class="btn ghost" data-act="copyall"${rows.length || anyElo || ranking("overall").rows.length ? "" : " disabled"}>Copy all rankings</button></div>
+   ${rows.length ? `<ol class="rank">${rows.map((r, i) => `<li style="--t:${r.f.tint}"><span class="n">${i + 1}</span><a href="#film-${r.f.id}">${esc(r.f.t)}<small>${r.f.y} · ${esc(r.f.a)}</small></a><span class="bar"><i style="width:${r.v / max * 100}%"></i></span><span class="v">${r.lab}</span></li>`).join("")}</ol>`
+   : `<div class="empty"><b>Nothing ranked yet.</b>${m === "bondlike" ? "Finish a film's How Bond is it? checklist to rank it here." : m === "overall" ? "Give a film all five ratings to rank it here." : "Rate a film in this category to rank it here."}<br><br><a class="btn" href="#film-${(FILMS.find(f => status(f.id) === "progress") || FILMS[0]).id}">Open a film</a></div>`}
+   ${pend.length ? `<div class="pending"><h3>In progress</h3><ul>${pend.map(p => `<li><a href="#film-${p.f.id}">${esc(p.f.t)} <span>${p.p}</span></a></li>`).join("")}</ul></div>` : ""}
+   <p class="small mute" style="margin:28px 0 48px">Head-to-head standings are on <a href="#matchups">Matchups</a>. Copy all includes them.</p></div>`;
+}
+
+function newPair(cat, avoid) {
+  const st = standings(cat), byId = Object.fromEntries(st.map(s => [s.id, s]));
+  const pool = CONT[cat].map(c => ({c, k:byId[c.id].p + Math.random() * 2.5})).sort((x, y) => x.k - y.k);
+  const a = pool[0].c;
+  const others = pool.slice(1).filter(o => !(avoid && avoid.includes(a.id) && avoid.includes(o.c.id)) && o.c.fid !== (cat === "film" ? null : a.fid))
+    .map(o => ({c:o.c, k:o.k + Math.abs(byId[o.c.id].elo - byId[a.id].elo) / 120 + Math.random() * 2}))
+    .sort((x, y) => x.k - y.k);
+  const b = (others[0] || pool[1]).c;
+  return Math.random() < .5 ? [a.id, b.id] : [b.id, a.id];
+}
+function viewMatchups() {
+  const cat = UI.cat, P = UI.pair[cat] || (UI.pair[cat] = newPair(cat)), st = standings(cat), byId = Object.fromEntries(st.map(s => [s.id, s]));
+  const votes = S.votes[cat] || [], last = votes[votes.length - 1];
+  const fighter = (id, side) => { const c = byId[id], f = FBY[c.fid]; const pu = poster(f, "w342"); return `<div class="fighter" style="--t:${f.tint}"><button class="pick${pu ? " hp" : ""}" data-act="vote" data-v="${side}" aria-label="Pick ${esc(c.name)}">${pu ? `<img class="tp pimg" src="${pu}" alt="" loading="lazy">` : ""}<span class="nm ${c.name.length > 22 ? "l" : ""}">${esc(c.name)}</span><span class="cta">Pick</span></button><div class="src"><a href="#film-${f.id}">${esc(f.t)} (${f.y})</a><span>${Math.round(c.elo)} · ${c.w}–${c.l}${c.t ? "–" + c.t : ""}</span></div></div>`; };
+  const played = st.filter(s => s.p);
+  const dis = (S.votes.film || []).filter(v => v.dis).slice().reverse();
+  const opts = sel => CONT[cat].map(c => `<option value="${esc(c.id)}"${c.id === sel ? " selected" : ""}>${esc(c.name)}${cat === "film" ? "" : " — " + esc(FBY[c.fid].t)}</option>`).join("");
+  return `<section class="phead"><div class="wrap"><h1 class="disp">Matchups</h1><p>Two contenders, one pick. Each category keeps its own Elo standings.</p></div></section>
+  <div class="wrap"><div class="toolbar"><div class="chips" role="group" aria-label="Category">${Object.entries(CATS).map(([k, c]) => `<button class="chip" data-act="cat" data-v="${k}" aria-pressed="${cat === k}">${c.short}</button>`).join("")}</div></div>
+   <h2 class="sec" style="margin-top:14px">${CATS[cat].label} <span class="sub">${votes.length} ${votes.length === 1 ? "vote" : "votes"} so far</span></h2>
+   <div class="arena">${fighter(P[0], "a")}<div class="vs">VS</div>${fighter(P[1], "b")}</div>
+   <div class="mctl"><button class="btn" data-act="vote" data-v="t">Tie</button><button class="btn" data-act="skip">New pairing</button><button class="btn ghost" data-act="undo"${last ? "" : " disabled"}>Undo last vote</button></div>
+   ${last ? `<p class="small mute" style="text-align:center;margin:4px 0">Last: ${esc(cById(cat, last.a).name)} vs ${esc(cById(cat, last.b).name)} — ${last.r === "t" ? "tie" : esc(cById(cat, last.r === "a" ? last.a : last.b).name) + " won"}</p>` : ""}
+   ${UI.lastDis && cat === "film" ? disCallout(UI.lastDis, true) : ""}
+   <details class="choose"><summary>Choose both contenders</summary><div class="in"><select class="sel" id="pa" aria-label="First contender">${opts(P[0])}</select><select class="sel" id="pb" aria-label="Second contender">${opts(P[1])}</select><button class="btn" data-act="setpair">Set matchup</button></div></details>
+   <div class="two"><section><h2 class="sec">Standings</h2>${played.length ? `<table class="stand"><thead><tr><th></th><th>Contender</th><th class="r">Elo</th><th class="r">Wins</th><th class="r">Played</th></tr></thead><tbody>${played.map((s, i) => `<tr><td>${i + 1}</td><td><b>${esc(s.name)}</b>${cat === "film" ? "" : `<small>${esc(FBY[s.fid].t)}</small>`}</td><td class="r">${Math.round(s.elo)}</td><td class="r">${s.w}</td><td class="r">${s.p}</td></tr>`).join("")}</tbody></table><p class="small mute">${st.length - played.length} of ${st.length} contenders haven't played yet. Everyone starts at 1500.</p>` : `<div class="empty" style="text-align:left;padding:8px 0"><b>No votes in this category yet.</b>Pick a side above to start the table.</div>`}</section>
+   <section><h2 class="sec">Gut vs. journal</h2>${dis.length ? `<ul class="dis">${dis.map(v => `<li>${disLine(v.dis)}</li>`).join("")}</ul>` : `<p class="mute">When you pick a film in a matchup over one you scored higher in your journal, it's noted here. Both judgments stay as you entered them.</p>`}</section></div>
+   <div style="height:48px"></div></div>`;
+}
+const disLine = d => `<a href="#film-${d.w}">${esc(FBY[d.w].t)}</a> <span class="mute">(${f1(d.sw)})</span> beat <a href="#film-${d.l}">${esc(FBY[d.l].t)}</a> <span class="mute">(${f1(d.sl)})</span>`;
+const disCallout = d => `<div class="callout" role="status"><p><b>Your gut disagrees with your journal.</b></p><p>You picked ${disLine(d)}, though your scorecard rates ${esc(FBY[d.l].t)} higher. Both are kept.</p></div>`;
+
+function avg(a) { return a.length ? a.reduce((s, x) => s + x, 0) / a.length : null; }
+function grpRows(groups) {
+  const mx = 10;
+  return groups.map(g => { const a = avg(g.v); return `<div class="grp"><span class="lb">${esc(g.l)}<small>${g.v.length} ${g.v.length === 1 ? "film" : "films"}${g.of != null ? " of " + g.of : ""}</small></span><span class="bar ${a == null ? "none" : ""}">${a != null ? `<i style="width:${a / mx * 100}%"></i>` : ""}</span><span class="v ${a == null ? "na" : ""}">${a != null ? f1(a) : "—"}</span></div>`; }).join("");
+}
+function compare(a, b, la, lb, need = 3) {
+  if (a.v.length < need || b.v.length < need) {
+    const ma = Math.max(0, need - a.v.length), mb = Math.max(0, need - b.v.length);
+    return `<p class="verdict wait">Needs at least ${need} films on each side to compare. ${[ma ? `${ma} more ${la}` : "", mb ? `${mb} more ${lb}` : ""].filter(Boolean).join(" and ")}.</p>`;
+  }
+  const d = avg(a.v) - avg(b.v);
+  if (Math.abs(d) < .3) return `<p class="verdict">No real difference yet: ${la} and ${lb} land within ${f1(Math.abs(d))} of each other.</p>`;
+  return `<p class="verdict">You score ${d > 0 ? la : lb} ${f1(Math.abs(d))} points higher on average.</p>`;
+}
+function viewPatterns() {
+  const scored = FILMS.filter(f => score(S.films[f.id]) != null), sc = f => score(S.films[f.id]);
+  const both = scored.filter(f => chk(S.films[f.id]).done);
+  const hi = {l:"70% or more Bond", v:both.filter(f => chk(S.films[f.id]).pct >= 70).map(sc)}, lo = {l:"Under 70% Bond", v:both.filter(f => chk(S.films[f.id]).pct < 70).map(sc)};
+  const vg = VOC.map(([k, l]) => ({k, l, v:scored.filter(f => f.voc === k).map(sc), of:FILMS.filter(f => f.voc === k).length}));
+  const ag = ACTORS.map(a => ({l:a, v:scored.filter(f => f.a === a).map(sc), of:FILMS.filter(f => f.a === a).length}));
+  const agR = ag.filter(g => g.v.length);
+  let actorVerdict;
+  if (agR.length < 2) actorVerdict = `<p class="verdict wait">Score films from at least two Bonds to compare them.</p>`;
+  else { const s = agR.slice().sort((x, y) => avg(y.v) - avg(x.v)), top = s[0], bot = s[s.length - 1], thin = agR.some(g => g.v.length < 2);
+    actorVerdict = `<p class="verdict${thin ? " wait" : ""}">${esc(top.l)} leads at ${f1(avg(top.v))}; ${esc(bot.l)} trails at ${f1(avg(bot.v))}.${thin ? " Some Bonds have only one scored film, so treat this as early." : ""}</p>`; }
+  const fem = vg[0], male = vg[1];
+  return `<section class="phead"><div class="wrap"><h1 class="disp">Patterns</h1><p>What your scores say about your taste. Only fully scored films count, and the answers sharpen as you rate more.</p>
+   <div class="prog"><div><b>${scored.length}</b><span>fully scored</span></div><div><b>${FILMS.filter(f => chk(S.films[f.id]).done).length}</b><span>checklists done</span></div><div><b>${both.length}</b><span>with both</span></div></div></div></section>
+  <div class="wrap"><div class="cards">
+   <article class="card"><h3>Do I like the less Bond-like films better?</h3><p class="q">Average personal score, split at 70% of hallmarks. Films need a complete score and a complete checklist.</p>${grpRows([hi, lo])}${compare(hi, lo, "the more Bond-like films", "the less Bond-like films")}</article>
+   <article class="card"><h3>Does the title-song voice matter?</h3><p class="q">Average personal score by who leads the title song.</p>${grpRows(vg)}${compare(fem, male, "films with a female lead vocal", "films with a male lead vocal")}</article>
+   <article class="card"><h3>Which Bond do I actually rate?</h3><p class="q">Average personal score by actor.</p>${grpRows(ag)}${actorVerdict}</article>
+   <article class="card"><h3>Current matchup leaders</h3><p class="q">Top of each head-to-head table.</p><ul class="leaders">${Object.entries(CATS).map(([k, c]) => { const t = standings(k).filter(s => s.p)[0]; return `<li><span>${c.label}</span>${t ? `<b>${esc(t.name)}<small>${k === "film" ? "" : esc(FBY[t.fid].t) + " · "}${Math.round(t.elo)} Elo · ${t.w} of ${t.p} won</small></b>` : `<b class="mute" style="font-weight:500">No votes yet</b>`}</li>`; }).join("")}</ul><p style="margin:14px 0 0"><a class="btn" href="#matchups">Go to matchups</a></p></article>
+  </div></div>`;
+}
+
+function viewBackup() {
+  const sm = summary(S), R = UI.restore;
+  let chkHTML = "";
+  if (R && R.err) chkHTML = `<div class="check bad"><b>This backup can't be restored.</b><ul>${R.err.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
+  else if (R) { const s = summary(R.state), w = R.warn;
+    chkHTML = `<div class="check"><b>Backup looks good.</b><ul><li>${s.films} films with entries, ${s.scored} fully scored, ${s.notes} with notes</li><li>${s.votes} matchup votes</li><li>${s.hall} active hallmarks</li>${w.films ? `<li class="warn">${w.films} entries didn't match a film and will be skipped</li>` : ""}${w.votes ? `<li class="warn">${w.votes} votes didn't match a contender and will be skipped</li>` : ""}${w.unknownH ? `<li class="warn">${w.unknownH} checklist answers point to hallmarks that aren't in the backup and will be skipped</li>` : ""}</ul>
+    <p class="warn"><b>Restoring replaces your current journal in this browser</b>${sm.films || sm.votes ? ` — ${sm.films} films with entries and ${sm.votes} votes. Copy a backup first if you might want them.` : "."}</p>
+    <div class="row"><button class="btn red" data-act="dorestore">Replace my journal</button><button class="btn ghost" data-act="cancelrestore">Cancel</button></div></div>`; }
+  const SC = UI.syncChoice;
+  return `<section class="phead"><div class="wrap"><h1 class="disp">Backup</h1><p>Everything stays in this browser unless you export it or switch on private sync.</p></div></section>
+  <div class="wrap">
+   <section class="stack-sec"><h2 class="sec">Your journal</h2><p>${sm.films} films with entries · ${sm.scored} fully scored · ${sm.notes} with notes · ${sm.votes} matchup votes${!storageOK ? `<br><b class="warn">This browser isn't letting the page store data. Copy a backup before you close it.</b>` : ""}</p>
+    <div class="row"><button class="btn red" data-act="exportcopy">Copy backup</button><button class="btn" data-act="exportdl">Download backup file</button><button class="btn ghost" data-act="exportshow">Show backup text</button></div></section>
+   <section class="stack-sec"><h2 class="sec">Restore</h2><p>Choose a Bond Journal backup file or paste its text. It's checked before anything changes, and older Bond Journal formats are mapped in where the fields match.</p>
+    <label class="drop">Choose a backup file<input type="file" id="rfile" accept=".json,application/json,text/plain"></label>
+    <div class="field" style="margin-top:12px"><label for="rtext">Or paste backup text</label><textarea id="rtext" style="min-height:120px" placeholder='{"app":"bond-journal", ...}'></textarea></div>
+    <button class="btn" data-act="checkpaste">Check pasted backup</button>${chkHTML}</section>
+   <section class="stack-sec"><h2 class="sec">Private sync</h2>
+    ${syncAvail ? `<p>Keeps a copy of your journal in this page's private storage for your account so it follows you between your phone and computer. Nobody else who opens this page can read it. It's off until you turn it on.</p>
+     ${SC ? `<div class="check"><b>A synced journal from another device is newer.</b><p>Synced copy: ${summary(SC).films} films with entries, ${summary(SC).votes} votes. This device: ${sm.films} films, ${sm.votes} votes.</p><div class="row"><button class="btn red" data-act="syncuse">Use the synced journal</button><button class="btn" data-act="synckeep">Keep this device's journal</button></div></div>`
+      : `<div class="row"><button class="btn ${S.sync ? "" : "red"}" data-act="synctoggle">${S.sync ? "Turn off private sync" : "Turn on private sync"}</button><span class="small mute" id="syncstat">${S.sync ? esc(syncState || "On") : "Off"}</span></div>`}`
+    : `<p class="mute">Private sync isn't available in this view (it needs this page opened from your Claude account). Your journal is saved in this browser; use backups to move it between devices.</p>`}</section>
+   <section class="stack-sec"><h2 class="sec">TMDB posters and live data</h2>
+    <p>Add your TMDB API key or API read access token to load poster art and refresh synopses, runtimes and UK and US release dates. The key stays in this browser only. It's never included in backups and isn't part of the page's files.</p>
+    <p class="small mute">The copy of Bond Journal hosted on Claude can't contact outside sites, so live data only works in the standalone file (opened from your own computer or your own web host). Without a key, the built-in catalog is used everywhere.</p>
+    ${TM.key ? `<div class="row"><span>Key saved${TM.at ? ` · last refreshed ${fmtDate(new Date(TM.at).toISOString().slice(0, 10))}, ${Object.keys(TM.data).length} films` : ""}</span></div><div class="row"><button class="btn red" data-act="tmrefresh"${UI.tm && UI.tm.busy ? " disabled" : ""}>Refresh from TMDB</button><button class="btn danger" data-act="tmforget">Forget key and TMDB data</button></div>`
+      : `<div class="mrow"><input type="password" id="tmkey" autocomplete="off" spellcheck="false" placeholder="API key or read access token" aria-label="TMDB API key"><button class="btn red" data-act="tmconnect">Connect</button></div>`}
+    <p class="small ${UI.tm && UI.tm.bad ? "warn" : "mute"}" id="tmstat">${UI.tm ? esc(UI.tm.msg) : ""}</p>
+    <p class="small mute">Built-in facts were compiled from TMDB and Wikipedia; release dates shown on film pages are UK releases. This product uses the TMDB API but is not endorsed or certified by TMDB.</p></section>
+   <section class="stack-sec" style="border:0;padding-bottom:56px"><h2 class="sec">Start over</h2><p>Erase the journal, votes and custom hallmarks in this browser.</p>
+    ${UI.reset ? `<div class="check bad"><b>Erase everything in this browser?</b><p>${sm.films} films with entries and ${sm.votes} votes will be removed. This can't be undone without a backup.</p><div class="row"><button class="btn red" data-act="doreset">Erase my journal</button><button class="btn ghost" data-act="cancelreset">Cancel</button></div></div>` : `<button class="btn danger" data-act="reset">Erase journal…</button>`}</section>
+  </div>`;
+}
+
+/* ---------- render ---------- */
+let curView = "";
+function render(keepScroll) {
+  const r = route(), y = scrollY;
+  const html = r.v === "film" ? viewFilm(r.id) : r.v === "rankings" ? viewRankings() : r.v === "matchups" ? viewMatchups() : r.v === "patterns" ? viewPatterns() : r.v === "backup" ? viewBackup() : viewFilms();
+  $("#main").innerHTML = html;
+  const key = r.v + (r.id || "");
+  for (const a of $$(".nav a,.tabbar a")) { if (a.dataset.r === (r.v === "film" ? "films" : r.v)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
+  document.title = r.v === "film" ? `${FBY[r.id].t} · Bond Journal` : "Bond Journal";
+  if (r.v === "films") $("#count").textContent = filmList().length === 25 ? "25 films, release order" : `${filmList().length} of 25 films`;
+  if (keepScroll || key === curView) scrollTo(0, y); else scrollTo(0, 0);
+  curView = key;
+}
+function rerenderPanel() { const r = route(); if (r.v !== "film") return; const f = FBY[r.id]; $("#panel").innerHTML = panelHTML(f); const e = S.films[f.id], s = score(e), n = rated(e); $("#hscore").innerHTML = s != null ? f1(s) : `<small>${n ? n + " of 5 rated" : "Not rated"}</small>`; }
+
+let saveT = 0;
+function setSave(state, msg) { const el = $("#savestat"); if (!el) return; el.className = "savestat " + state; el.textContent = msg; }
+function savedMsg() { return storageOK ? "Saved " + new Date().toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}) : "Couldn't save in this browser. Copy a backup."; }
+function commit(immediate) {
+  setSave("saving", "Saving…"); clearTimeout(saveT);
+  const go = () => { persist(); setSave(storageOK ? "saved" : "err", savedMsg()); };
+  immediate ? go() : (saveT = setTimeout(go, 450));
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", async ev => {
+  const b = ev.target.closest("[data-act]"); if (!b) return;
+  const act = b.dataset.act, v = b.dataset.v, r = route();
+  const film = r.v === "film" ? FBY[r.id] : null;
+  switch (act) {
+    case "actor": UI.actor = v; $$('[data-act="actor"]').forEach(c => c.setAttribute("aria-pressed", c.dataset.v === v)); $("#grid").innerHTML = gridHTML(); break;
+    case "clearf": UI.q = ""; UI.actor = ""; UI.st = "all"; render(true); break;
+    case "tab": UI.tab = v; $$(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.v === v)); $("#panel").innerHTML = panelHTML(film); break;
+    case "rate": { const e = fe(film.id), n = +v; e.r[b.dataset.k] = n; commit(true); rerenderPanel(); setSave("saved", savedMsg()); break; }
+    case "clearr": { const e = fe(film.id); delete e.r[b.dataset.k]; commit(true); rerenderPanel(); setSave("saved", savedMsg()); break; }
+    case "today": { fe(film.id).w = todayISO(); commit(true); rerenderPanel(); setSave("saved", savedMsg()); break; }
+    case "clearw": { fe(film.id).w = ""; commit(true); rerenderPanel(); setSave("saved", savedMsg()); break; }
+    case "review": copy(reviewText(film), "Review"); break;
+    case "hm": { const e = fe(film.id); if (v === "u") delete e.h[b.dataset.h]; else e.h[b.dataset.h] = v; persist(); rerenderPanel(); break; }
+    case "harch": { const h = S.hallmarks.find(h => h.id === b.dataset.h); h.arch = true; UI.manageOpen = true; persist(); rerenderPanel(); toast("Hallmark archived"); break; }
+    case "hrest": { const h = S.hallmarks.find(h => h.id === b.dataset.h); h.arch = false; UI.manageOpen = true; persist(); rerenderPanel(); break; }
+    case "hadd": { const inp = $("#newh"), label = inp.value.trim(); if (!label) { inp.focus(); break; }
+      let id = slug(label).slice(0, 40) || "h", n = 2; while (S.hallmarks.some(h => h.id === id)) id = slug(label).slice(0, 36) + "-" + n++;
+      S.hallmarks.push({id, label, arch:false}); UI.manageOpen = true; persist(); rerenderPanel(); toast("Hallmark added to every film"); break; }
+    case "metric": UI.metric = v; render(true); break;
+    case "copyrank": copy(rankText(UI.metric), "Ranking"); break;
+    case "copyall": copy(allText() || "No rankings yet.", "All rankings"); break;
+    case "cat": UI.cat = v; UI.lastDis = null; render(true); break;
+    case "vote": { const cat = UI.cat, [a, bb] = UI.pair[cat], vt = {a, b:bb, r:v, t:Date.now()};
+      if (cat === "film" && v !== "t") { const w = v === "a" ? a : bb, l = v === "a" ? bb : a, sw = score(S.films[w]), sl = score(S.films[l]); if (sw != null && sl != null && sl > sw) vt.dis = {w, l, sw, sl}; }
+      (S.votes[cat] || (S.votes[cat] = [])).push(vt); persist(); UI.lastDis = vt.dis || null;
+      UI.pair[cat] = newPair(cat, [a, bb]); render(true);
+      toast(v === "t" ? "Tie recorded" : cById(cat, v === "a" ? a : bb).name + " wins"); break; }
+    case "skip": UI.pair[UI.cat] = newPair(UI.cat, UI.pair[UI.cat]); UI.lastDis = null; render(true); break;
+    case "undo": { const arr = S.votes[UI.cat] || [], last = arr.pop(); if (!last) break; persist(); UI.pair[UI.cat] = [last.a, last.b]; UI.lastDis = null; render(true); toast("Last vote undone"); break; }
+    case "setpair": { const a = $("#pa").value, bb = $("#pb").value; if (a === bb) { toast("Pick two different contenders"); break; } UI.pair[UI.cat] = [a, bb]; UI.lastDis = null; render(true); break; }
+    case "exportcopy": copy(backupText(), "Backup"); break;
+    case "exportshow": overlay("Backup", backupText(), "Copy this text and keep it somewhere safe. Paste it into Restore to bring your journal back."); break;
+    case "exportdl": {
+      try { const d = window.claude && typeof window.claude.use === "function" ? await window.claude.use("downloads") : null;
+        if (!d) throw 0; await d.save({filename:`bond-journal-${todayISO()}.json`, data:backupText()}); toast("Backup saved"); }
+      catch (e) { overlay("Backup", backupText(), "Downloads aren't available here. Copy this text and keep it somewhere safe."); } break; }
+    case "checkpaste": { const t = $("#rtext").value.trim(); if (!t) { toast("Paste a backup first"); break; } checkBackup(t); break; }
+    case "dorestore": { const st = UI.restore.state; st.sync = S.sync; S = st; UI.restore = null; persist(); render(true); toast("Journal restored"); break; }
+    case "cancelrestore": UI.restore = null; render(true); break;
+    case "synctoggle": {
+      if (S.sync) { S.sync = false; persist(); render(true); toast("Private sync is off"); break; }
+      S.sync = true; persist(); const rem = await pullSync(true);
+      if (rem && JSON.stringify([rem.films, rem.votes, rem.hallmarks]) !== JSON.stringify([S.films, S.votes, S.hallmarks])) UI.syncChoice = rem; else await pushSync();
+      render(true); break; }
+    case "syncuse": { const rem = UI.syncChoice; rem.sync = true; S = rem; UI.syncChoice = null; persist(); render(true); toast("Using your synced journal"); break; }
+    case "synckeep": UI.syncChoice = null; await pushSync(); render(true); toast("This device's journal is now synced"); break;
+    case "tmconnect": { const k = $("#tmkey").value.trim(); if (!k) { toast("Paste your TMDB key first"); break; } TM.key = k; saveTM(); await tmdbRefresh(false); if (UI.tm && UI.tm.bad && !Object.keys(TM.data).length) { TM.key = ""; saveTM(); render(true); } break; }
+    case "tmrefresh": await tmdbRefresh(false); break;
+    case "tmforget": TM = {key:"", data:{}, at:0}; try { localStorage.removeItem(TK); } catch (e) {} UI.tm = {msg:"Key and TMDB data removed from this browser."}; render(true); break;
+    case "reset": UI.reset = true; render(true); break;
+    case "cancelreset": UI.reset = false; render(true); break;
+    case "doreset": { const sy = S.sync; S = fresh(); S.sync = sy; UI.reset = false; persist(); render(true); toast("Journal erased"); break; }
+    case "selall": { const ta = b.closest(".box").querySelector("textarea"); ta.focus(); ta.select(); try { await navigator.clipboard.writeText(ta.value); toast("Copied"); } catch (e) {} break; }
+    case "closeov": b.closest(".ov").remove(); break;
+  }
+});
+const backupText = () => JSON.stringify({app:"bond-journal", v:1, exported:new Date().toISOString(), state:S}, null, 2);
+function checkBackup(text) {
+  let o; try { o = JSON.parse(text); } catch (e) { UI.restore = {err:["This isn't valid JSON. Make sure you copied the whole backup."]}; render(true); return; }
+  const r = normalize(o); UI.restore = r.ok ? {state:r.state, warn:r.warn} : {err:r.errs}; render(true);
+}
+document.addEventListener("input", ev => {
+  const t = ev.target, r = route();
+  if (t.id === "q") { UI.q = t.value; $("#grid").innerHTML = gridHTML(); return; }
+  if (r.v !== "film") return;
+  const f = FBY[r.id];
+  if (t.id === "notes") { fe(f.id).n = t.value; commit(false); }
+  if (t.id === "wd") { fe(f.id).w = t.value; commit(true); }
+});
+document.addEventListener("change", ev => {
+  const t = ev.target;
+  if (t.id === "stf") { UI.st = t.value; $("#grid").innerHTML = gridHTML(); }
+  if (t.id === "wd") { rerenderPanel(); setSave("saved", savedMsg()); }
+  if (t.dataset.in === "hlabel") { const h = S.hallmarks.find(h => h.id === t.dataset.h), v = t.value.trim(); if (h && v) { h.label = v; UI.manageOpen = true; persist(); rerenderPanel(); toast("Hallmark renamed"); } else t.value = h.label; }
+  if (t.id === "rfile" && t.files[0]) { const fr = new FileReader(); fr.onload = () => checkBackup(String(fr.result)); fr.readAsText(t.files[0]); }
+});
+document.addEventListener("keydown", ev => {
+  if (ev.key === "Escape") { const ov = $(".ov"); if (ov) ov.remove(); }
+  if (ev.key === "Enter" && ev.target.id === "newh") { ev.preventDefault(); $('[data-act="hadd"]').click(); }
+  if (ev.key === "Enter" && ev.target.id === "q") { ev.preventDefault(); const L = filmList(); if (L.length === 1) location.hash = "film-" + L[0].id; }
+});
+document.addEventListener("toggle", ev => { if (ev.target.classList && ev.target.classList.contains("manage")) UI.manageOpen = ev.target.open; }, true);
+addEventListener("hashchange", () => { const r = route(); if (r.v === "film" && r.id !== UI.lastFilm) { UI.tab = "journal"; UI.manageOpen = false; } render(); });
+addEventListener("storage", ev => { if (ev.key === KEY && ev.newValue) { const r2 = normalize(JSON.parse(ev.newValue)); if (r2.ok) { S = r2.state; render(true); } } });
+render();
+initSync();
+if (TM.key && Date.now() - TM.at > 7 * 864e5) tmdbRefresh(true);
+}
+
+</script>
+</body>
+</html>

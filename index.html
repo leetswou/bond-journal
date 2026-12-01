@@ -285,6 +285,14 @@ footer p{margin:4px 0}
  @keyframes dot{0%{opacity:1;transform:translateX(0)}88%{opacity:1}100%{opacity:0;transform:translateX(1400px)}}
  .intro .hero-copy,.intro .hero-side{animation:rise .7s 1.4s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
 /* posters (TMDB, standalone copy only) */
+.hero .hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.2) brightness(.62);z-index:0}
+.hero.hp .barrel{z-index:1;opacity:.62}
+.hero.hp::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.45) 50%,rgba(0,0,0,.1)),linear-gradient(transparent 55%,rgba(0,0,0,.9))}
+.hero .wrap{z-index:2}
+.hcap{display:block;margin:14px 0 0;font-size:13px;color:#cfc8bd;text-decoration:none}.hcap b{color:var(--ink)}
+@media(max-width:760px){.hero.hp::after{background:linear-gradient(transparent 20%,rgba(0,0,0,.75) 55%,#000 92%)}}
+.d-hero .dbg{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);max-width:none;object-fit:cover;filter:blur(28px) brightness(.36) saturate(1.15);z-index:0}
+.d-hero .wrap{z-index:1}
 .pickbtn,.fname{display:none}
 .pick.hp{aspect-ratio:2/3;min-height:0;flex:none;padding:0;width:min(100%,360px);align-self:center;background:#000}
 .pick.hp::after{display:none}
@@ -723,12 +731,16 @@ function gridHTML() {
 function viewFilms() {
   const sm = summary(S), last = FILMS.find(f => f.id === UI.lastFilm);
   const watched = Object.values(S.films).filter(e => e.w).length;
+  const topR = ranking("overall").rows[0], topE = standings("film").find(x => x.p);
+  const hf = topR ? topR.f : topE ? FBY[topE.fid] : FBY["skyfall"], hpu = poster(hf, "w780");
+  const hlab = topR ? "Your top film" : topE ? "Leading your matchups" : "Featured";
   let intro = false; try { intro = !sessionStorage.getItem("bj-intro"); sessionStorage.setItem("bj-intro", "1"); } catch (e) {}
-  return `<section class="hero${intro ? " intro" : ""}"><div class="barrel">${barrelSVG()}</div><div class="wrap">
+  return `<section class="hero${intro ? " intro" : ""}${hpu ? " hp" : ""}">${hpu ? `<img class="tp hbg" src="${hpu}" alt="">` : ""}<div class="barrel">${barrelSVG()}</div><div class="wrap">
    <div class="hero-copy"><h1 class="disp">Bond<span>Journal</span></h1>
     <p class="lede">All 25 Eon films, Dr. No to No Time to Die. Rate them, check them against the formula, and settle the arguments head to head.</p>
     <form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Find a film, actor or year" value="${esc(UI.q)}" aria-label="Search films" autocomplete="off"></form></div>
    <div class="hero-side"><div class="stat-row"><div class="stat"><b>${watched}</b><span>watched</span></div><div class="stat"><b>${sm.scored}</b><span>fully scored</span></div><div class="stat"><b>${sm.votes}</b><span>matchup votes</span></div></div>
+    ${hpu ? `<a class="hcap" href="#film-${hf.id}">${hlab}: <b>${esc(hf.t)}</b> (${hf.y})</a>` : ""}
     ${last ? `<a class="continue" href="#film-${last.id}">Back to ${esc(last.t)} →</a>` : `<a class="continue" href="#film-dr-no">Start with Dr. No →</a>`}</div>
   </div></section>
   <div class="wrap"><div class="filters">
@@ -743,7 +755,7 @@ function viewFilm(id) {
   UI.lastFilm = id; try { localStorage.setItem(KEY + "-last", id); } catch (e) {}
   const prev = FILMS[f.i - 1], next = FILMS[f.i + 1];
   const pu = poster(f, "w500");
-  return `<article style="--t:${f.tint}"><header class="d-hero${pu ? " hp" : ""}"><div class="wrap">
+  return `<article style="--t:${f.tint}"><header class="d-hero${pu ? " hp" : ""}">${pu ? `<img class="tp dbg" src="${pu}" alt="">` : ""}<div class="wrap">
    <a class="back" href="#films">← All films</a>${pu ? `<img class="tp dposter" src="${pu}" alt="${esc(f.t)} poster">` : ""}
    <div class="dtop"><p class="d-kicker">${esc(f.a)} · ${f.y} · Bond film ${f.i + 1} of 25</p>
    <h1 class="disp ${f.t.length > 16 ? "l" : ""}">${esc(f.t)}</h1></div>

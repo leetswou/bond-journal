@@ -284,6 +284,14 @@ footer p{margin:4px 0}
  @keyframes dot{0%{opacity:1;transform:translateX(0)}88%{opacity:1}100%{opacity:0;transform:translateX(1400px)}}
  .intro .hero-copy,.intro .hero-side{animation:rise .7s 1.4s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
 /* posters (TMDB, standalone copy only) */
+.pickbtn,.fname{display:none}
+.pick.hp{aspect-ratio:2/3;min-height:0;flex:none;padding:0;width:min(100%,360px);align-self:center;background:#000}
+.pick.hp::after{display:none}
+.pick.hp .nm,.pick.hp .cta{display:none}
+.pick.hp .pimg{z-index:0}
+.fighter:has(.pick.hp) .fname{display:block;margin-top:10px;font-weight:800;font-size:17px;line-height:1.2;width:min(100%,360px);align-self:center}
+.fighter:has(.pick.hp) .pickbtn{display:flex;width:min(100%,360px);align-self:center;margin-top:10px}
+.fighter:has(.pick.hp) .src{width:min(100%,360px);align-self:center}
 .tile .tp,.pick .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .tile.hp::before,.pick.hp::before,.d-hero.hp::before{display:none}
 .tile.hp::after,.pick.hp::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(0,0,0,.35),transparent 28%,transparent 48%,rgba(0,0,0,.94) 86%)}
@@ -813,7 +821,7 @@ function newPair(cat, avoid) {
 function viewMatchups() {
   const cat = UI.cat, P = UI.pair[cat] || (UI.pair[cat] = newPair(cat)), st = standings(cat), byId = Object.fromEntries(st.map(s => [s.id, s]));
   const votes = S.votes[cat] || [], last = votes[votes.length - 1];
-  const fighter = (id, side) => { const c = byId[id], f = FBY[c.fid]; const pu = poster(f, "w342"); return `<div class="fighter" style="--t:${f.tint}"><button class="pick${pu ? " hp" : ""}" data-act="vote" data-v="${side}" aria-label="Pick ${esc(c.name)}">${pu ? `<img class="tp pimg" src="${pu}" alt="" loading="lazy">` : ""}<span class="nm ${c.name.length > 22 ? "l" : ""}">${esc(c.name)}</span><span class="cta">Pick</span></button><div class="src"><a href="#film-${f.id}">${esc(f.t)} (${f.y})</a><span>${Math.round(c.elo)} · ${c.w}–${c.l}${c.t ? "–" + c.t : ""}</span></div></div>`; };
+  const fighter = (id, side) => { const c = byId[id], f = FBY[c.fid]; const pu = poster(f, "w342"); return `<div class="fighter" style="--t:${f.tint}"><button class="pick${pu ? " hp" : ""}" data-act="vote" data-v="${side}" aria-label="Pick ${esc(c.name)}">${pu ? `<img class="tp pimg" src="${pu}" alt="" loading="lazy">` : ""}<span class="nm ${c.name.length > 22 ? "l" : ""}">${esc(c.name)}</span><span class="cta">Pick</span></button>${cat === "film" ? "" : `<b class="fname">${esc(c.name)}</b>`}<button class="btn red pickbtn" data-act="vote" data-v="${side}" aria-label="Pick ${esc(c.name)}">Pick</button><div class="src"><a href="#film-${f.id}">${esc(f.t)} (${f.y})</a><span>${Math.round(c.elo)} · ${c.w}–${c.l}${c.t ? "–" + c.t : ""}</span></div></div>`; };
   const played = st.filter(s => s.p);
   const dis = (S.votes.film || []).filter(v => v.dis).slice().reverse();
   const opts = sel => CONT[cat].map(c => `<option value="${esc(c.id)}"${c.id === sel ? " selected" : ""}>${esc(c.name)}${cat === "film" ? "" : " — " + esc(FBY[c.fid].t)}</option>`).join("");

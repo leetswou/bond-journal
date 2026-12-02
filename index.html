@@ -454,6 +454,20 @@ CATS.song.list = FILMS.map(f=>["“"+f.song+"” — "+f.by.replace(/ \(.*\)$/,"
 CATS.girl.list = [];
 FILMS.forEach(f=>f.ch.filter(c=>c[0]==="Bond girl").forEach(c=>CATS.girl.list.push([c[1]+" ("+c[2]+")",f.id])));
 
+Object.assign(CATS, {
+bond:{label:"Best Bond",short:"Bonds",list:[["Sean Connery","dr-no"],["George Lazenby","on-her-majestys-secret-service"],["Roger Moore","live-and-let-die"],["Timothy Dalton","the-living-daylights"],["Pierce Brosnan","goldeneye"],["Daniel Craig","casino-royale"]]},
+score:{label:"Best score",short:"Scores",list:FILMS.map(f=>[f.c,f.id])},
+titles:{label:"Best title sequence",short:"Title sequences",pf:true,list:FILMS.map(f=>[f.t,f.id])},
+opening:{label:"Best opening sequence",short:"Openings",pf:true,list:FILMS.map(f=>[f.t,f.id])},
+car:{label:"Best Bond car",short:"Cars",list:[["Aston Martin DB5","goldfinger"],["Toyota 2000GT","you-only-live-twice"],["Ford Mustang Mach 1","diamonds-are-forever"],["AMC Hornet","the-man-with-the-golden-gun"],["Lotus Esprit S1","the-spy-who-loved-me"],["Citroën 2CV","for-your-eyes-only"],["Aston Martin V8 Vantage","the-living-daylights"],["BMW Z3","goldeneye"],["T-55 tank","goldeneye"],["BMW 750iL","tomorrow-never-dies"],["BMW Z8","the-world-is-not-enough"],["Aston Martin Vanquish","die-another-day"],["Aston Martin DBS V12","casino-royale"],["Aston Martin DB10","spectre"]]},
+stunt:{label:"Best stunt or set piece",short:"Stunts",list:[["Jetpack escape","thunderball"],["Little Nellie dogfight","you-only-live-twice"],["Bobsled chase","on-her-majestys-secret-service"],["Two-wheel Mustang alley escape","diamonds-are-forever"],["Bayou speedboat chase","live-and-let-die"],["Corkscrew car jump","the-man-with-the-golden-gun"],["Union Jack parachute ski jump","the-spy-who-loved-me"],["Cable car fight","moonraker"],["Meteora cliff climb","for-your-eyes-only"],["Acrostar jet through the hangar","octopussy"],["Golden Gate Bridge fight","a-view-to-a-kill"],["Cargo net fight off the plane","the-living-daylights"],["Tanker truck chase","licence-to-kill"],["Dam bungee jump","goldeneye"],["Tank chase through St. Petersburg","goldeneye"],["Thames boat chase","the-world-is-not-enough"],["Iceland ice chase","die-another-day"],["Crane parkour chase","casino-royale"],["Siena rooftop chase","quantum-of-solace"],["Train-top fight","skyfall"],["Mexico City helicopter fight","spectre"],["Matera motorbike jump","no-time-to-die"]]},
+lair:{label:"Best villain lair",short:"Lairs",list:[["Crab Key base","dr-no"],["Volcano rocket base","you-only-live-twice"],["Piz Gloria","on-her-majestys-secret-service"],["Oil rig","diamonds-are-forever"],["Scaramanga's island","the-man-with-the-golden-gun"],["Atlantis","the-spy-who-loved-me"],["Drax's space station","moonraker"],["St. Cyril's monastery","for-your-eyes-only"],["Octopussy's floating palace","octopussy"],["Zorin's mine","a-view-to-a-kill"],["Olimpatec Meditation Institute","licence-to-kill"],["Cuban satellite dish","goldeneye"],["Carver's stealth ship","tomorrow-never-dies"],["Ice palace","die-another-day"],["Silva's dead island","skyfall"],["Desert crater base","spectre"],["Safin's poison garden island","no-time-to-die"]]},
+location:{label:"Best location",short:"Locations",list:[["Jamaica","dr-no"],["Istanbul","from-russia-with-love"],["Japan","you-only-live-twice"],["Swiss Alps","on-her-majestys-secret-service"],["Las Vegas","diamonds-are-forever"],["New Orleans bayou","live-and-let-die"],["Phang Nga Bay","the-man-with-the-golden-gun"],["Egypt","the-spy-who-loved-me"],["Venice","moonraker"],["Meteora","for-your-eyes-only"],["Udaipur","octopussy"],["San Francisco","a-view-to-a-kill"],["Tangier","the-living-daylights"],["Key West","licence-to-kill"],["St. Petersburg","goldeneye"],["Vietnam","tomorrow-never-dies"],["Iceland","die-another-day"],["Montenegro","casino-royale"],["Siena","quantum-of-solace"],["Shanghai","skyfall"],["Mexico City","spectre"],["Matera","no-time-to-die"]]}
+});
+CATS.film.pf = true;
+{ const ORDER = ["film","bond","villain","henchman","girl","gname","ally","gadget","car","song","score","titles","opening","stunt","lair","location"];
+  const o = {}; for (const k of ORDER) o[k] = CATS[k]; for (const k of Object.keys(CATS)) delete CATS[k]; Object.assign(CATS, o); }
+
 </script>
 <script>
 {
@@ -472,6 +486,7 @@ const VOC = [["female","Female lead vocal"],["male","Male lead vocal"],["mixed",
 const CONT = {};
 for (const [k, c] of Object.entries(CATS)) CONT[k] = c.list.map(([name, fid]) => ({id: k === "film" ? fid : slug(name + "-" + fid), name, fid}));
 const cById = (cat, id) => CONT[cat].find(c => c.id === id);
+const cLab = (cat, id) => { const c = cById(cat, id); return CATS[cat].pf ? c.name : `${c.name} (${FBY[c.fid].t})`; };
 
 /* ---------- state ---------- */
 const fresh = () => ({app:"bond-journal", v:1, updated:0, films:{}, hallmarks:HALLMARKS.map(([id,label]) => ({id, label, arch:false})), votes:{}, sync:false});
@@ -679,7 +694,7 @@ function rankText(m) {
 }
 function eloText(cat) {
   const st = standings(cat).filter(s => s.p); if (!st.length) return "";
-  return [`Bond Journal — ${CATS[cat].label} (head-to-head Elo)`, ...st.map((s, i) => `${i + 1}. ${s.name}${cat === "film" ? "" : " (" + FBY[s.fid].t + ")"} — ${Math.round(s.elo)} · ${s.w} ${s.w === 1 ? "win" : "wins"} in ${s.p}`)].join("\n");
+  return [`Bond Journal — ${CATS[cat].label} (head-to-head Elo)`, ...st.map((s, i) => `${i + 1}. ${s.name}${CATS[cat].pf ? "" : " (" + FBY[s.fid].t + ")"} — ${Math.round(s.elo)} · ${s.w} ${s.w === 1 ? "win" : "wins"} in ${s.p}`)].join("\n");
 }
 function allText() {
   const parts = [...METRICS.map(([m]) => rankText(m)), ...Object.keys(CATS).map(eloText)].filter(Boolean);
@@ -822,19 +837,19 @@ function newPair(cat, avoid) {
 function viewMatchups() {
   const cat = UI.cat, P = UI.pair[cat] || (UI.pair[cat] = newPair(cat)), st = standings(cat), byId = Object.fromEntries(st.map(s => [s.id, s]));
   const votes = S.votes[cat] || [], last = votes[votes.length - 1];
-  const fighter = (id, side) => { const c = byId[id], f = FBY[c.fid]; const pu = poster(f, "w342"); return `<div class="fighter" style="--t:${f.tint}"><button class="pick${pu ? " hp" : ""}" data-act="vote" data-v="${side}" aria-label="Pick ${esc(c.name)}">${pu ? `<img class="tp pimg" src="${pu}" alt="" loading="lazy">` : ""}<span class="nm ${c.name.length > 22 ? "l" : ""}">${esc(c.name)}</span><span class="cta">Pick</span></button>${cat === "film" ? "" : `<b class="fname">${esc(c.name)}</b>`}<button class="btn red pickbtn" data-act="vote" data-v="${side}" aria-label="Pick ${esc(c.name)}">Pick</button><div class="src"><a href="#film-${f.id}">${esc(f.t)} (${f.y})</a><span>${Math.round(c.elo)} · ${c.w}–${c.l}${c.t ? "–" + c.t : ""}</span></div></div>`; };
+  const fighter = (id, side) => { const c = byId[id], f = FBY[c.fid]; const pu = poster(f, "w342"); return `<div class="fighter" style="--t:${f.tint}"><button class="pick${pu ? " hp" : ""}" data-act="vote" data-v="${side}" aria-label="Pick ${esc(c.name)}">${pu ? `<img class="tp pimg" src="${pu}" alt="" loading="lazy">` : ""}<span class="nm ${c.name.length > 22 ? "l" : ""}">${esc(c.name)}</span><span class="cta">Pick</span></button>${CATS[cat].pf ? "" : `<b class="fname">${esc(c.name)}</b>`}<button class="btn red pickbtn" data-act="vote" data-v="${side}" aria-label="Pick ${esc(c.name)}">Pick</button><div class="src"><a href="#film-${f.id}">${esc(f.t)} (${f.y})</a><span>${Math.round(c.elo)} · ${c.w}–${c.l}${c.t ? "–" + c.t : ""}</span></div></div>`; };
   const played = st.filter(s => s.p);
   const dis = (S.votes.film || []).filter(v => v.dis).slice().reverse();
-  const opts = sel => CONT[cat].map(c => `<option value="${esc(c.id)}"${c.id === sel ? " selected" : ""}>${esc(c.name)}${cat === "film" ? "" : " — " + esc(FBY[c.fid].t)}</option>`).join("");
+  const opts = sel => CONT[cat].map(c => `<option value="${esc(c.id)}"${c.id === sel ? " selected" : ""}>${esc(c.name)}${CATS[cat].pf ? "" : " — " + esc(FBY[c.fid].t)}</option>`).join("");
   return `<section class="phead"><div class="wrap"><h1 class="disp">Matchups</h1><p>Two contenders, one pick. Each category keeps its own Elo standings.</p></div></section>
   <div class="wrap"><div class="toolbar"><div class="chips" role="group" aria-label="Category">${Object.entries(CATS).map(([k, c]) => `<button class="chip" data-act="cat" data-v="${k}" aria-pressed="${cat === k}">${c.short}</button>`).join("")}</div></div>
    <h2 class="sec" style="margin-top:14px">${CATS[cat].label} <span class="sub">${votes.length} ${votes.length === 1 ? "vote" : "votes"} so far</span></h2>
    <div class="arena">${fighter(P[0], "a")}<div class="vs">VS</div>${fighter(P[1], "b")}</div>
    <div class="mctl"><button class="btn" data-act="vote" data-v="t">Tie</button><button class="btn" data-act="skip">New pairing</button><button class="btn ghost" data-act="undo"${last ? "" : " disabled"}>Undo last vote</button></div>
-   ${last ? `<p class="small mute" style="text-align:center;margin:4px 0">Last: ${esc(cById(cat, last.a).name)} vs ${esc(cById(cat, last.b).name)} — ${last.r === "t" ? "tie" : esc(cById(cat, last.r === "a" ? last.a : last.b).name) + " won"}</p>` : ""}
+   ${last ? `<p class="small mute" style="text-align:center;margin:4px 0">Last: ${esc(cLab(cat, last.a))} vs ${esc(cLab(cat, last.b))} — ${last.r === "t" ? "tie" : esc(cLab(cat, last.r === "a" ? last.a : last.b)) + " won"}</p>` : ""}
    ${UI.lastDis && cat === "film" ? disCallout(UI.lastDis, true) : ""}
    <details class="choose"><summary>Choose both contenders</summary><div class="in"><select class="sel" id="pa" aria-label="First contender">${opts(P[0])}</select><select class="sel" id="pb" aria-label="Second contender">${opts(P[1])}</select><button class="btn" data-act="setpair">Set matchup</button></div></details>
-   <div class="two"><section><h2 class="sec">Standings</h2>${played.length ? `<table class="stand"><thead><tr><th></th><th>Contender</th><th class="r">Elo</th><th class="r">Wins</th><th class="r">Played</th></tr></thead><tbody>${played.map((s, i) => `<tr><td>${i + 1}</td><td><b>${esc(s.name)}</b>${cat === "film" ? "" : `<small>${esc(FBY[s.fid].t)}</small>`}</td><td class="r">${Math.round(s.elo)}</td><td class="r">${s.w}</td><td class="r">${s.p}</td></tr>`).join("")}</tbody></table><p class="small mute">${st.length - played.length} of ${st.length} contenders haven't played yet. Everyone starts at 1500.</p>` : `<div class="empty" style="text-align:left;padding:8px 0"><b>No votes in this category yet.</b>Pick a side above to start the table.</div>`}</section>
+   <div class="two"><section><h2 class="sec">Standings</h2>${played.length ? `<table class="stand"><thead><tr><th></th><th>Contender</th><th class="r">Elo</th><th class="r">Wins</th><th class="r">Played</th></tr></thead><tbody>${played.map((s, i) => `<tr><td>${i + 1}</td><td><b>${esc(s.name)}</b>${CATS[cat].pf ? "" : `<small>${esc(FBY[s.fid].t)}</small>`}</td><td class="r">${Math.round(s.elo)}</td><td class="r">${s.w}</td><td class="r">${s.p}</td></tr>`).join("")}</tbody></table><p class="small mute">${st.length - played.length} of ${st.length} contenders haven't played yet. Everyone starts at 1500.</p>` : `<div class="empty" style="text-align:left;padding:8px 0"><b>No votes in this category yet.</b>Pick a side above to start the table.</div>`}</section>
    <section><h2 class="sec">Gut vs. journal</h2>${dis.length ? `<ul class="dis">${dis.map(v => `<li>${disLine(v.dis)}</li>`).join("")}</ul>` : `<p class="mute">When you pick a film in a matchup over one you scored higher in your journal, it's noted here. Both judgments stay as you entered them.</p>`}</section></div>
    <div style="height:48px"></div></div>`;
 }
@@ -873,7 +888,7 @@ function viewPatterns() {
    <article class="card"><h3>Do I like the less Bond-like films better?</h3><p class="q">Average personal score, split at 70% of hallmarks. Films need a complete score and a complete checklist.</p>${grpRows([hi, lo])}${compare(hi, lo, "the more Bond-like films", "the less Bond-like films")}</article>
    <article class="card"><h3>Does the title-song voice matter?</h3><p class="q">Average personal score by who leads the title song.</p>${grpRows(vg)}${compare(fem, male, "films with a female lead vocal", "films with a male lead vocal")}</article>
    <article class="card"><h3>Which Bond do I actually rate?</h3><p class="q">Average personal score by actor.</p>${grpRows(ag)}${actorVerdict}</article>
-   <article class="card"><h3>Current matchup leaders</h3><p class="q">Top of each head-to-head table.</p><ul class="leaders">${Object.entries(CATS).map(([k, c]) => { const t = standings(k).filter(s => s.p)[0]; return `<li><span>${c.label}</span>${t ? `<b>${esc(t.name)}<small>${k === "film" ? "" : esc(FBY[t.fid].t) + " · "}${Math.round(t.elo)} Elo · ${t.w} of ${t.p} won</small></b>` : `<b class="mute" style="font-weight:500">No votes yet</b>`}</li>`; }).join("")}</ul><p style="margin:14px 0 0"><a class="btn" href="#matchups">Go to matchups</a></p></article>
+   <article class="card"><h3>Current matchup leaders</h3><p class="q">Top of each head-to-head table.</p><ul class="leaders">${Object.entries(CATS).map(([k, c]) => { const t = standings(k).filter(s => s.p)[0]; return `<li><span>${c.label}</span>${t ? `<b>${esc(t.name)}<small>${CATS[k].pf ? "" : esc(FBY[t.fid].t) + " · "}${Math.round(t.elo)} Elo · ${t.w} of ${t.p} won</small></b>` : `<b class="mute" style="font-weight:500">No votes yet</b>`}</li>`; }).join("")}</ul><p style="margin:14px 0 0"><a class="btn" href="#matchups">Go to matchups</a></p></article>
   </div></div>`;
 }
 
@@ -963,7 +978,7 @@ document.addEventListener("click", async ev => {
       if (cat === "film" && v !== "t") { const w = v === "a" ? a : bb, l = v === "a" ? bb : a, sw = score(S.films[w]), sl = score(S.films[l]); if (sw != null && sl != null && sl > sw) vt.dis = {w, l, sw, sl}; }
       (S.votes[cat] || (S.votes[cat] = [])).push(vt); persist(); UI.lastDis = vt.dis || null;
       UI.pair[cat] = newPair(cat, [a, bb]); render(true);
-      toast(v === "t" ? "Tie recorded" : cById(cat, v === "a" ? a : bb).name + " wins"); break; }
+      toast(v === "t" ? "Tie recorded" : cLab(cat, v === "a" ? a : bb) + " wins"); break; }
     case "skip": UI.pair[UI.cat] = newPair(UI.cat, UI.pair[UI.cat]); UI.lastDis = null; render(true); break;
     case "undo": { const arr = S.votes[UI.cat] || [], last = arr.pop(); if (!last) break; persist(); UI.pair[UI.cat] = [last.a, last.b]; UI.lastDis = null; render(true); toast("Last vote undone"); break; }
     case "setpair": { const a = $("#pa").value, bb = $("#pb").value; if (a === bb) { toast("Pick two different contenders"); break; } UI.pair[UI.cat] = [a, bb]; UI.lastDis = null; render(true); break; }

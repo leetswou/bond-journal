@@ -91,7 +91,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .count{margin-left:auto;font-size:14px;color:var(--mute)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px;padding:12px 0 56px}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.filters{gap:10px}.count{margin-left:0;width:100%}}
-.tile{position:relative;aspect-ratio:2/3;container-type:inline-size;display:flex;flex-direction:column;justify-content:space-between;padding:10cqi 9cqi 9cqi;text-decoration:none;background:#0e0d0e;overflow:hidden;isolation:isolate;border:1px solid #1f1d1e;transition:transform .25s ease,border-color .25s}
+.tile{position:relative;aspect-ratio:2/3;container-type:inline-size;display:flex;flex-direction:column;justify-content:space-between;padding:10% 9% 9%;text-decoration:none;background:#0e0d0e;overflow:hidden;isolation:isolate;border:1px solid #1f1d1e;transition:transform .25s ease,border-color .25s}
 .tile::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at var(--x) var(--yy),var(--t) 0 19%,transparent 19.4%),repeating-radial-gradient(circle at var(--x) var(--yy),transparent 0 9cqi,color-mix(in srgb,var(--t) 34%,transparent) 9cqi 9.8cqi);mask-image:linear-gradient(#000 40%,transparent 86%);-webkit-mask-image:linear-gradient(#000 40%,transparent 86%)}
 .tile:hover{transform:translateY(-3px);border-color:#3a3637}
 .tile-year{font-weight:700;font-size:max(13px,8.5cqi);color:#e8e2d9;text-shadow:0 1px 8px #000}
@@ -331,6 +331,7 @@ footer p{margin:4px 0}
 .progress .track i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#e9cf8a)}
 .progress span{display:block;font-size:13px;color:var(--mute);margin-top:6px}
 .nextup{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:18px}
+@media(min-width:761px){.hero-side{background:rgba(8,8,9,.74);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid #2c292a;border-top:2px solid var(--gold);padding:20px 22px 22px;max-width:400px}}
 @media(max-width:760px){.progress{margin-left:0}.nextup{justify-content:flex-start}}
 /* era bands */
 .era{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;padding:18px 0 2px;border-bottom:1px solid var(--line)}

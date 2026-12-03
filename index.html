@@ -1036,9 +1036,9 @@ function viewBackup() {
     <p class="warn"><b>Restoring replaces your current journal in this browser</b>${sm.films || sm.votes ? ` — ${sm.films} films with entries and ${sm.votes} votes. Copy a backup first if you might want them.` : "."}</p>
     <div class="row"><button class="btn red" data-act="dorestore">Replace my journal</button><button class="btn ghost" data-act="cancelrestore">Cancel</button></div></div>`; }
   const SC = UI.syncChoice;
-  return `<section class="phead"><div class="wrap"><h1 class="disp">Backup</h1><p>Everything stays in this browser unless you export it or switch on private sync.</p></div></section>
+  return `<section class="phead"><div class="wrap"><h1 class="disp">Backup</h1><p>Everything stays in this browser${syncAvail ? " unless you export it or switch on private sync" : " unless you export it"}.</p></div></section>
   <div class="wrap">
-   <section class="stack-sec"><h2 class="sec">Your journal</h2><p>${sm.films} films with entries · ${sm.views} ${sm.views === 1 ? "viewing" : "viewings"} logged · ${sm.scored} fully scored · ${sm.notes} with notes · ${sm.votes} matchup votes<br><span class="small mute">${lastBackup() ? `Last backup ${ago(lastBackup())}.` : "No backup made from this browser yet."}</span>${!storageOK ? `<br><b class="warn">This browser isn't letting the page store data. Copy a backup before you close it.</b>` : ""}</p>
+   <section class="stack-sec"><h2 class="sec">Your journal</h2><p>${sm.films} ${sm.films === 1 ? "film" : "films"} with entries · ${sm.views} ${sm.views === 1 ? "viewing" : "viewings"} logged · ${sm.scored} fully scored · ${sm.notes} with notes · ${sm.votes} matchup votes<br><span class="small mute">${lastBackup() ? `Last backup ${ago(lastBackup())}.` : "No backup made from this browser yet."}</span>${!storageOK ? `<br><b class="warn">This browser isn't letting the page store data. Copy a backup before you close it.</b>` : ""}</p>
     <div class="row"><button class="btn red" data-act="exportcopy">Copy backup</button><button class="btn" data-act="exportdl">Download backup file</button><button class="btn ghost" data-act="exportshow">Show backup text</button></div></section>
    <section class="stack-sec"><h2 class="sec">Restore</h2><p>Choose a Bond Journal backup file or paste its text. It's checked before anything changes, and older Bond Journal formats are mapped in where the fields match.</p>
     <label class="drop">Choose a backup file<input type="file" id="rfile" accept=".json,application/json,text/plain"></label>
@@ -1057,7 +1057,7 @@ function viewBackup() {
     <p class="small ${UI.tm && UI.tm.bad ? "warn" : "mute"}" id="tmstat">${UI.tm ? esc(UI.tm.msg) : ""}</p>
     <p class="small mute">Built-in facts were compiled from TMDB and Wikipedia; release dates shown on film pages are UK releases. This product uses the TMDB API but is not endorsed or certified by TMDB.</p></section>
    <section class="stack-sec" style="border:0;padding-bottom:56px"><h2 class="sec">Start over</h2><p>Erase the journal, votes and custom hallmarks in this browser.</p>
-    ${UI.reset ? `<div class="check bad"><b>Erase everything in this browser?</b><p>${sm.films} films with entries and ${sm.votes} votes will be removed. This can't be undone without a backup.</p><div class="row"><button class="btn red" data-act="doreset">Erase my journal</button><button class="btn ghost" data-act="cancelreset">Cancel</button></div></div>` : `<button class="btn danger" data-act="reset">Erase journal…</button>`}</section>
+    ${UI.reset ? `<div class="check bad"><b>Erase everything in this browser?</b><p>${sm.films} ${sm.films === 1 ? "film" : "films"} with entries and ${sm.votes} ${sm.votes === 1 ? "vote" : "votes"} will be removed. This can't be undone without a backup.</p><div class="row"><button class="btn red" data-act="doreset">Erase my journal</button><button class="btn ghost" data-act="cancelreset">Cancel</button></div></div>` : `<button class="btn danger" data-act="reset">Erase journal…</button>`}</section>
   </div>`;
 }
 

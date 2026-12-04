@@ -1050,8 +1050,8 @@ function viewBackup() {
       : `<div class="row"><button class="btn ${S.sync ? "" : "red"}" data-act="synctoggle">${S.sync ? "Turn off private sync" : "Turn on private sync"}</button><span class="small mute" id="syncstat">${S.sync ? esc(syncState || "On") : "Off"}</span></div>`}`
     : `<p class="mute">Your journal is saved in this browser. To move it to your phone or another computer, download a backup here and restore it there.</p>`}</section>
    <section class="stack-sec"><h2 class="sec">TMDB posters and live data</h2>
-    <p>Add your TMDB API key or API read access token to load poster art and refresh synopses, runtimes and UK and US release dates. The key stays in this browser only. It's never included in backups and isn't part of the page's files.</p>
-    <p class="small mute">Each browser needs the key once. Without a key, the built-in catalog is used and films show their colour cards instead of posters.</p>
+    <p>${TM.shared ? "Posters and TMDB details load automatically for everyone. This site refreshes them from TMDB once a week, so there's nothing to set up." : "Posters load automatically once this site's weekly TMDB refresh has run. Until then you can add your own TMDB key below."}</p>
+    <p class="small mute">Optional: add your own TMDB API key or read access token to refresh this browser yourself. It stays in this browser only and is never in backups or the site's files.</p>
     ${TM.key ? `<div class="row"><span>Key saved${TM.at ? ` · last refreshed ${fmtDate(new Date(TM.at).toISOString().slice(0, 10))}, ${Object.keys(TM.data).length} films` : ""}</span></div><div class="row"><button class="btn red" data-act="tmrefresh"${UI.tm && UI.tm.busy ? " disabled" : ""}>Refresh from TMDB</button><button class="btn danger" data-act="tmforget">Forget key and TMDB data</button></div>`
       : `<div class="mrow"><input type="password" id="tmkey" autocomplete="off" spellcheck="false" placeholder="API key or read access token" aria-label="TMDB API key"><button class="btn red" data-act="tmconnect">Connect</button></div>`}
     <p class="small ${UI.tm && UI.tm.bad ? "warn" : "mute"}" id="tmstat">${UI.tm ? esc(UI.tm.msg) : ""}</p>
@@ -1193,6 +1193,19 @@ if (TM.key) { const l = document.createElement("link"); l.rel = "preconnect"; l.
 render();
 initSync();
 if (TM.key && Date.now() - TM.at > 7 * 864e5) tmdbRefresh(true);
+/* Shared TMDB data (posters, dates) refreshed weekly by the site's GitHub job, so nobody needs a key. */
+fetch("tmdb.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).then(j => {
+  if (!j || !j.films || typeof j.films !== "object") return;
+  let changed = false;
+  for (const [id, d] of Object.entries(j.films)) {
+    if (!FBY[id] || !d || typeof d !== "object" || (TM.key && TM.data[id])) continue;
+    const x = {p:typeof d.p === "string" ? d.p : "", rt:+d.rt || 0, ov:typeof d.ov === "string" ? d.ov.slice(0, 2000) : "", gb:typeof d.gb === "string" ? d.gb : "", us:typeof d.us === "string" ? d.us : ""};
+    if (JSON.stringify(x) !== JSON.stringify(TM.data[id])) { TM.data[id] = x; changed = true; }
+  }
+  if (!TM.key) { const t = Date.parse(j.updated); if (t) TM.at = t; }
+  TM.shared = true;
+  if (changed) { saveTM(); render(true); }
+}).catch(() => {});
 if ("serviceWorker" in navigator && location.protocol === "https:" && !window.claude) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 }
 

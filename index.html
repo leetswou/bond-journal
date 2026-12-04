@@ -295,36 +295,6 @@ footer p{margin:4px 0}
  .intro .barrel .dots circle{animation:dot 1.25s cubic-bezier(.5,0,.5,1) both}
  @keyframes dot{0%{opacity:1;transform:translateX(0)}88%{opacity:1}100%{opacity:0;transform:translateX(1400px)}}
  .intro .hero-copy,.intro .hero-side{animation:rise .7s 1.4s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
-/* opening titles, in the spirit of 1960s title designers */
-#titles{position:fixed;inset:0;z-index:100;background:#000;overflow:hidden;cursor:pointer;animation:tOut .7s 8.3s forwards}
-#titles.out{opacity:0!important;transition:opacity .45s}
-#titles .tdots{position:absolute;top:50%;left:0;right:0;height:0}
-#titles .tdots i{position:absolute;left:-60px;top:-21px;width:42px;height:42px;border-radius:50%;background:#f6f2ea;animation:tDot 1.15s cubic-bezier(.5,0,.5,1) both}
-#titles .tdots i:nth-child(2){animation-delay:.12s}#titles .tdots i:nth-child(3){animation-delay:.24s}
-#titles .tiris{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:#f6f2ea;opacity:0;animation:tIris 1.2s .95s cubic-bezier(.6,0,.3,1) forwards}
-#titles .tgel{position:absolute;inset:0;opacity:0;background:#c9a24d;animation:tGelIn .7s 1.9s forwards,tHue 6.4s 1.9s linear forwards}
-#titles svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:tGelIn 1s 2s forwards}
-#titles .kal{animation:tSpin 26s linear infinite;transform-origin:0 0}
-#titles .kal2{animation:tSpin 34s linear infinite reverse;transform-origin:0 0}
-#titles .rip{fill:none;stroke:#fff;stroke-width:2;opacity:0;transform-origin:0 0;animation:tRip 3s linear infinite}
-#titles .gun{transform-origin:0 0;animation:tGun 4.2s 2.4s cubic-bezier(.3,0,.2,1) both}
-#titles .tc{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#fff;font-family:var(--disp);text-transform:uppercase;opacity:0;padding:0 6vw;text-shadow:0 2px 24px rgba(0,0,0,.35)}
-#titles .c1{font-weight:500;letter-spacing:.42em;font-size:clamp(13px,2vw,20px);animation:tCred 1.7s 2.7s both}
-#titles .c2{font-weight:800;letter-spacing:.14em;font-size:clamp(40px,9vw,112px);line-height:1;animation:tCred 2s 4.5s both}
-#titles .c3{font-weight:500;letter-spacing:.36em;font-size:clamp(12px,1.8vw,18px);animation:tCred 1.6s 6.6s both}
-#titles .skip{position:absolute;right:max(16px,4vw);bottom:calc(20px + var(--safe-b));min-height:44px;padding:0 18px;background:rgba(0,0,0,.35);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:2px;font:600 14px var(--disp);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
-@keyframes tDot{0%{transform:translateX(0)}100%{transform:translateX(calc(50vw + 40px))}}
-@keyframes tIris{0%{opacity:1;transform:scale(1)}30%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(60)}}
-@keyframes tGelIn{to{opacity:1}}
-@keyframes tHue{0%{background:#c9a24d}30%{background:#a3172a}60%{background:#14306e}85%{background:#0d0d0f}100%{background:#000}}
-@keyframes tSpin{to{transform:rotate(360deg)}}
-@keyframes tRip{0%{opacity:.5;transform:scale(.1)}100%{opacity:0;transform:scale(2.2)}}
-@keyframes tGun{0%{transform:translate(-900px,180px) rotate(-14deg) scale(1.1);opacity:0}25%{opacity:1}100%{transform:translate(900px,-140px) rotate(8deg) scale(1.4);opacity:1}}
-@keyframes tCred{0%{opacity:0;letter-spacing:.6em}25%,75%{opacity:1}100%{opacity:0}}
-@keyframes tOut{to{opacity:0;visibility:hidden}}
-.replay{display:inline-flex;margin:12px 0 0;background:none;border:0;padding:6px 0;color:var(--mute);font:600 13px var(--disp);letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
-.replay:hover{color:var(--gold)}
-
 /* posters (TMDB, standalone copy only) */
 .pickbtn,.fname{display:none}
 .pick.hp{aspect-ratio:2/3;min-height:0;flex:none;padding:0;width:min(100%,360px);align-self:center;background:#000}
@@ -744,31 +714,6 @@ async function tmdbRefresh(quiet) {
 }
 document.addEventListener("error", e => { const t = e.target; if (t && t.tagName === "IMG" && t.classList.contains("tp")) { const h = t.closest(".hp"); if (h) h.classList.remove("hp"); t.remove(); } }, true);
 
-/* ---------- opening titles ---------- */
-function titlesHTML() {
-  const petals = Array.from({length:12}, (_, i) => `<ellipse cx="0" cy="-230" rx="70" ry="260" transform="rotate(${i * 30})" fill="#fff" opacity=".13"/>`).join("");
-  const diamonds = Array.from({length:8}, (_, i) => `<path d="M0 -470 L60 -330 L0 -190 L-60 -330Z" transform="rotate(${i * 45 + 22.5})" fill="#000" opacity=".22"/>`).join("");
-  const rips = [0, 1, 2].map(i => `<circle class="rip" r="300" style="animation-delay:${2.2 + i}s"/>`).join("");
-  const gun = '<g class="gun"><path fill="#050505" d="M-150 -38 H140 V-2 H66 L58 18 C52 32 34 34 26 22 L18 8 H-16 L-48 118 H-104 L-76 -2 H-150 Z M18 8 C22 24 8 34 -6 30 L-10 8 Z"/></g>';
-  return `<div class="tdots" aria-hidden="true"><i></i><i></i><i></i></div><div class="tiris" aria-hidden="true"></div><div class="tgel" aria-hidden="true"></div>
-  <svg viewBox="-500 -500 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="kal">${petals}</g><g class="kal2">${diamonds}</g>${rips}</svg>
-  <p class="tc c1">Louis Dorman presents</p><p class="tc c2">Bond Journal</p><p class="tc c3">Twenty-five films · Six Bonds</p>
-  <button class="skip" type="button">Skip</button>`;
-}
-function playTitles(force) {
-  if (!force) {
-    try { if (sessionStorage.getItem("bj-titles")) return; sessionStorage.setItem("bj-titles", "1"); } catch (e) { return; }
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  }
-  const old = $("#titles"); if (old) old.remove();
-  const el = document.createElement("div"); el.id = "titles"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Opening titles. Tap to skip.");
-  el.innerHTML = titlesHTML(); document.body.append(el);
-  let done = false;
-  const end = () => { if (done) return; done = true; el.classList.add("out"); setTimeout(() => { el.remove(); if (route().v === "films") render(true); }, 480); };
-  el.addEventListener("click", end); el.addEventListener("keydown", e => { if (e.key === "Escape" || e.key === "Enter") end(); });
-  setTimeout(end, 9000); $(".skip", el).focus({preventScroll:true});
-}
-
 /* ---------- copy helpers ---------- */
 function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2600); }
 function overlay(title, text, note) {
@@ -910,7 +855,6 @@ function viewFilms() {
     <form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Find a film, actor or year" value="${esc(UI.q)}" aria-label="Search films" autocomplete="off" enterkeyhint="go"></form></div>
    <div class="hero-side"><div class="stat-row"><div class="stat"><b>${watched}</b><span>watched</span></div><div class="stat"><b>${sm.scored}</b><span>fully scored</span></div><div class="stat"><b>${sm.votes}</b><span>matchup votes</span></div></div>
     <div class="progress" aria-label="${watched} of 25 films watched"><div class="track"><i style="width:${watched / 25 * 100}%"></i></div><span>${watched === 25 ? "Every film watched. Time for a rewatch." : `${25 - watched} to go${nx ? ` · next in order is ${esc(nx.t)}` : ""}`}</span></div>
-    <button class="replay" data-act="titles">▶ Play the titles</button><br>
     ${last ? `<a class="continue" href="#film-${last.id}">Back to ${esc(last.t)} →</a>` : `<a class="continue" href="#film-dr-no">Start with Dr. No →</a>`}
     <div class="nextup">${nx && (!last || nx.id !== last.id) && (last || nx.id !== "dr-no") ? `<a class="btn" href="#film-${nx.id}">Up next: ${esc(nx.t)}</a>` : ""}<button class="btn ghost" data-act="random">Surprise me</button></div></div>
   </div></section>
@@ -1201,7 +1145,6 @@ document.addEventListener("click", async ev => {
     case "tmconnect": { const k = $("#tmkey").value.trim(); if (!k) { toast("Paste your TMDB key first"); break; } TM.key = k; saveTM(); await tmdbRefresh(false); if (UI.tm && UI.tm.bad && !Object.keys(TM.data).length) { TM.key = ""; saveTM(); render(true); } break; }
     case "tmrefresh": await tmdbRefresh(false); break;
     case "tmforget": TM = {key:"", data:{}, at:0}; try { localStorage.removeItem(TK); } catch (e) {} UI.tm = {msg:"Key and TMDB data removed from this browser."}; render(true); break;
-    case "titles": playTitles(true); break;
     case "reset": UI.reset = true; render(true); break;
     case "cancelreset": UI.reset = false; render(true); break;
     case "doreset": { const sy = S.sync; S = fresh(); S.sync = sy; UI.reset = false; persist(); render(true); toast("Journal erased"); break; }
@@ -1248,7 +1191,6 @@ addEventListener("hashchange", () => { const r = route(); if (r.v === "film" && 
 addEventListener("storage", ev => { if (ev.key === KEY && ev.newValue) { try { const r2 = normalize(JSON.parse(ev.newValue)); if (r2.ok) { S = r2.state; render(true); } } catch (e) {} } });
 if (TM.key) { const l = document.createElement("link"); l.rel = "preconnect"; l.href = "https://image.tmdb.org"; document.head.append(l); }
 render();
-playTitles(false);
 initSync();
 if (TM.key && Date.now() - TM.at > 7 * 864e5) tmdbRefresh(true);
 if ("serviceWorker" in navigator && location.protocol === "https:" && !window.claude) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));

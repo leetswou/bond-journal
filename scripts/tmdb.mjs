@@ -1,5 +1,5 @@
 // Fetches poster paths and a few facts from TMDB and writes tmdb.json for the site.
-// Runs in GitHub Actions with the TMDB_TOKEN repository secret. The key is never written to the repo.
+// Runs in GitHub Actions with the TMDB_TOKEN repository secret. The key is never written to the repo. Triggered by push, weekly schedule, or manually.
 import { writeFileSync } from "node:fs";
 const FILMS = [["dr-no",646],["from-russia-with-love",657],["goldfinger",658],["thunderball",660],["you-only-live-twice",667],["on-her-majestys-secret-service",668],["diamonds-are-forever",681],["live-and-let-die",253],["the-man-with-the-golden-gun",682],["the-spy-who-loved-me",691],["moonraker",698],["for-your-eyes-only",699],["octopussy",700],["a-view-to-a-kill",707],["the-living-daylights",708],["licence-to-kill",709],["goldeneye",710],["tomorrow-never-dies",714],["the-world-is-not-enough",36643],["die-another-day",36669],["casino-royale",36557],["quantum-of-solace",10764],["skyfall",37724],["spectre",206647],["no-time-to-die",370172]];
 const key = (process.env.TMDB_TOKEN || "").trim();

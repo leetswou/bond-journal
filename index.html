@@ -295,6 +295,23 @@ footer p{margin:4px 0}
  .intro .barrel .dots circle{animation:dot 1.25s cubic-bezier(.5,0,.5,1) both}
  @keyframes dot{0%{opacity:1;transform:translateX(0)}88%{opacity:1}100%{opacity:0;transform:translateX(1400px)}}
  .intro .hero-copy,.intro .hero-side{animation:rise .7s 1.4s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
+/* matchup category picker */
+.catbar{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:22px 0 4px}
+.catbar .sub{font-size:15px;color:var(--mute);font-weight:600}
+.catpick{display:inline-flex;align-items:baseline;gap:12px;background:none;border:0;padding:4px 0;cursor:pointer;color:var(--ink);text-align:left}
+.catpick .cp-l{font-family:var(--disp);font-weight:700;letter-spacing:.02em;text-transform:uppercase;font-size:clamp(24px,3.2vw,32px);line-height:1.05;border-bottom:2px solid var(--gold);padding-bottom:3px}
+.catpick .cp-c{font-size:13px;font-weight:600;color:var(--gold);white-space:nowrap}
+.catpick .cp-c::after{content:" ▾"}
+.catsheet .box{max-height:88vh;overflow:auto;gap:6px}
+.cs-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.cs-g{margin:12px 0 6px;font-size:13px;font-weight:600;color:var(--mute)}
+.cs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cs-i{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:56px;padding:10px 12px;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:2px;cursor:pointer;color:var(--ink);font-weight:700;font-size:15px}
+.cs-i small{font-weight:500;font-size:12px;color:var(--mute)}
+.cs-i.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.cs-i:hover{border-color:#5a5455}
+@media(min-width:700px){.cs-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 /* posters (TMDB, standalone copy only) */
 .pick.hp.ph{aspect-ratio:4/3}
 .pick .who{display:block;margin-top:8px;font-size:15px;font-weight:500;color:#e2dcd2;text-transform:none;letter-spacing:0}
@@ -734,6 +751,16 @@ function actorOf(c) {
   return ch ? ch[2] : "";
 }
 
+/* ---------- matchup category picker ---------- */
+const CAT_GROUPS = [["Films", ["film", "bond", "titles", "opening"]], ["Characters", ["villain", "henchman", "girl", "gname", "ally"]], ["Music", ["song", "score"]], ["Gear, places and action", ["gadget", "car", "stunt", "lair", "location"]]];
+function openCatSheet() {
+  const old = $(".catsheet"); if (old) old.remove();
+  const ov = document.createElement("div"); ov.className = "ov catsheet";
+  ov.innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-label="Choose a category"><div class="cs-h"><b>Choose a category</b><button class="link" data-act="closesheet">Close</button></div>${CAT_GROUPS.map(([g, ks]) => `<p class="cs-g">${g}</p><div class="cs-grid">${ks.filter(k => CATS[k]).map(k => { const n = (S.votes[k] || []).length; return `<button class="cs-i${UI.cat === k ? " on" : ""}" data-act="cat" data-v="${k}"><span>${esc(CATS[k].label.replace(/^Best /, "").replace(/^\w/, m => m.toUpperCase()))}</span><small>${n ? n + (n === 1 ? " vote" : " votes") : "No votes yet"}</small></button>`; }).join("")}</div>`).join("")}</div>`;
+  ov.addEventListener("click", e => { if (e.target === ov) ov.remove(); });
+  document.body.append(ov); const on = $(".cs-i.on", ov); (on || $(".cs-i", ov)).focus({preventScroll:true});
+}
+
 /* ---------- copy helpers ---------- */
 function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2600); }
 function overlay(title, text, note) {
@@ -992,8 +1019,8 @@ function viewMatchups() {
   const dis = (S.votes.film || []).filter(v => v.dis).slice().reverse();
   const opts = sel => CONT[cat].map(c => `<option value="${esc(c.id)}"${c.id === sel ? " selected" : ""}>${esc(c.name)}${CATS[cat].pf ? "" : " — " + esc(FBY[c.fid].t)}</option>`).join("");
   return `<section class="phead"><div class="wrap"><h1 class="disp">Matchups</h1><p>Two contenders, one pick. Each category keeps its own Elo standings.</p></div></section>
-  <div class="wrap"><div class="toolbar"><div class="chips" role="group" aria-label="Category">${Object.entries(CATS).map(([k, c]) => `<button class="chip" data-act="cat" data-v="${k}" aria-pressed="${cat === k}">${c.short}</button>`).join("")}</div></div>
-   <h2 class="sec" style="margin-top:14px">${CATS[cat].label} <span class="sub">${votes.length} ${votes.length === 1 ? "vote" : "votes"} so far</span></h2>
+  <div class="wrap">
+   <div class="catbar"><button class="catpick" data-act="catsheet" aria-haspopup="dialog" aria-label="Change category, current: ${esc(CATS[cat].label)}"><span class="cp-l">${CATS[cat].label}</span><span class="cp-c">Change</span></button><span class="sub">${votes.length} ${votes.length === 1 ? "vote" : "votes"} so far</span></div>
    <div class="arena">${fighter(P[0], "a")}<div class="vs">VS</div>${fighter(P[1], "b")}</div>
    <div class="mctl"><button class="btn" data-act="vote" data-v="t">Tie</button><button class="btn" data-act="skip">New pairing</button><button class="btn ghost" data-act="undo"${last ? "" : " disabled"}>Undo last vote</button></div>
    <p class="keys"><span class="kbd">←</span> <span class="kbd">→</span> pick a side · <span class="kbd">T</span> tie · <span class="kbd">N</span> new pairing · <span class="kbd">U</span> undo</p>
@@ -1134,7 +1161,9 @@ document.addEventListener("click", async ev => {
     case "metric": UI.metric = v; render(true); break;
     case "copyrank": copy(rankText(UI.metric), "Ranking"); break;
     case "copyall": copy(allText() || "No rankings yet.", "All rankings"); break;
-    case "cat": UI.cat = v; UI.lastDis = null; render(true); break;
+    case "cat": { const ov = $(".catsheet"); if (ov) ov.remove(); UI.cat = v; UI.lastDis = null; render(true); break; }
+    case "catsheet": openCatSheet(); break;
+    case "closesheet": { const ov = $(".catsheet"); if (ov) ov.remove(); break; }
     case "vote": { const cat = UI.cat, [a, bb] = UI.pair[cat], vt = {a, b:bb, r:v, t:Date.now()};
       if (cat === "film" && v !== "t") { const w = v === "a" ? a : bb, l = v === "a" ? bb : a, sw = score(S.films[w]), sl = score(S.films[l]); if (sw != null && sl != null && sl > sw) vt.dis = {w, l, sw, sl}; }
       (S.votes[cat] || (S.votes[cat] = [])).push(vt); persist(); UI.lastDis = vt.dis || null;

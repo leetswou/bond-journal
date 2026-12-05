@@ -117,13 +117,6 @@
     "license": "CC BY-SA 4.0",
     "article": "Aston Martin DB5"
    },
-   "Bell rocket belt jetpack": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Gene_shoemaker_with_rocket_belt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "page": "https://commons.wikimedia.org/wiki/File:Gene_shoemaker_with_rocket_belt.jpg",
-    "artist": "Unknown",
-    "license": "Public domain",
-    "article": "Bell Rocket Belt"
-   },
    "Little Nellie autogyro": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Little_Nellie.jpg/960px-Little_Nellie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Little_Nellie.jpg",
@@ -217,13 +210,6 @@
    }
   },
   "location": {
-   "Jamaica": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Dunns_River_Falls_climb.JPG/960px-Dunns_River_Falls_climb.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "page": "https://commons.wikimedia.org/wiki/File:Dunns_River_Falls_climb.JPG",
-    "artist": "Breakyunit at English Wikipedia",
-    "license": "CC BY-SA 3.0",
-    "article": "Dunn's River Falls"
-   },
    "Istanbul": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Hagia_Sophia_%28228968325%29.jpeg/960px-Hagia_Sophia_%28228968325%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_(228968325).jpeg",
@@ -410,26 +396,12 @@
    }
   },
   "stunt": {
-   "Jetpack escape": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Gene_shoemaker_with_rocket_belt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "page": "https://commons.wikimedia.org/wiki/File:Gene_shoemaker_with_rocket_belt.jpg",
-    "artist": "Unknown",
-    "license": "Public domain",
-    "article": "Bell Rocket Belt"
-   },
    "Little Nellie dogfight": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Little_Nellie.jpg/960px-Little_Nellie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page": "https://commons.wikimedia.org/wiki/File:Little_Nellie.jpg",
     "artist": "No machine-readable author provided. Hannibal assumed (based on copyright claims).",
     "license": "Public domain",
     "article": "Wallis WA-116 Agile"
-   },
-   "Bobsled chase": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Two-man_bobsleigh%2C_2014_winter_Olympics%2C_Jamaica.jpg/960px-Two-man_bobsleigh%2C_2014_winter_Olympics%2C_Jamaica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "page": "https://commons.wikimedia.org/wiki/File:Two-man_bobsleigh,_2014_winter_Olympics,_Jamaica.jpg",
-    "artist": "M. Smelter",
-    "license": "CC BY-SA 3.0",
-    "article": "Bobsleigh"
    },
    "Two-wheel Mustang alley escape": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/1965_Ford_Mustang_2D_Hardtop_Front.jpg/960px-1965_Ford_Mustang_2D_Hardtop_Front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",

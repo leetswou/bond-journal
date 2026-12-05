@@ -1,7 +1,7 @@
 {
-  "name": "Bond Journal",
-  "short_name": "Bond Journal",
-  "description": "A private journal for all 25 Eon James Bond films.",
+  "name": "Bond Dossier",
+  "short_name": "Bond Dossier",
+  "description": "A private dossier on all 25 Eon James Bond films.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

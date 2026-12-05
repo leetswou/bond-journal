@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bond Journal</title>
+<title>Bond Dossier</title>
 <meta name="description" content="A private journal for all 25 Eon James Bond films: watch log, scorecards, rankings and head-to-head matchups.">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Bond Journal">
+<meta name="apple-mobile-web-app-title" content="Bond Dossier">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
@@ -374,7 +374,7 @@ footer p{margin:4px 0}
 </head>
 <body>
 <header class="top"><div class="wrap">
- <a class="brand" href="#films"><span class="oo7"><b>007</b></span>Bond Journal</a>
+ <a class="brand" href="#films"><span class="oo7"><b>007</b></span>Bond Dossier</a>
  <nav class="nav" aria-label="Main">
   <a href="#films" data-r="films">Films</a><a href="#rankings" data-r="rankings">Rankings</a><a href="#matchups" data-r="matchups">Matchups</a><a href="#patterns" data-r="patterns">Patterns</a><a href="#backup" data-r="backup">Backup</a>
  </nav>
@@ -393,7 +393,7 @@ footer p{margin:4px 0}
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-// Bond Journal catalog. UK release dates (home market). Runtimes are theatrical.
+// Bond Dossier catalog. UK release dates (home market). Runtimes are theatrical.
 const W = s => "https://en.wikipedia.org/wiki/" + s;
 const FILMS = [
 {id:"dr-no",t:"Dr. No",y:1962,a:"Sean Connery",rd:"1962-10-05",rt:110,d:"Terence Young",c:"Monty Norman",song:"James Bond Theme",by:"Monty Norman Orchestra (arr. John Barry)",voc:"instrumental",tmdb:646,tint:"#1f8a70",
@@ -609,7 +609,7 @@ function entryFrom(e, hids, warn) {
 }
 function normalize(o) {
   const warn = {}, errs = [];
-  if (!o || typeof o !== "object") return {ok:false, errs:["This file isn't JSON data from Bond Journal."]};
+  if (!o || typeof o !== "object") return {ok:false, errs:["This file isn't JSON data from Bond Dossier."]};
   let st = o.app === "bond-journal" && o.state ? o.state : (o.journal && typeof o.journal === "object" && !Array.isArray(o.journal) ? o.journal : o);
   const out = fresh();
   if (Array.isArray(st.hallmarks)) {
@@ -732,7 +732,7 @@ function reviewText(f) {
   if (e.w) L.push(nv > 1 ? `Watched ${nv} times, most recently ${fmtDate(e.w)}` : `Watched ${fmtDate(e.w)}`);
   L.push("");
   const parts = RK.filter(([k]) => e.r[k]).map(([k, l]) => `${l} ${e.r[k]}`).join(" · ");
-  if (sc != null) L.push(`Bond Journal score: ${f1(sc)}/10`, parts);
+  if (sc != null) L.push(`Bond Dossier score: ${f1(sc)}/10`, parts);
   else if (rated(e)) L.push(`Scorecard so far (${rated(e)} of 5): ${parts}`);
   if (c.done) L.push(`How Bond is it? ${c.pct}% (${c.yes} of ${c.n} hallmarks)`);
   else if (c.ans) L.push(`How Bond is it? ${c.ans} of ${c.n} hallmarks checked so far`);
@@ -767,11 +767,11 @@ function standings(cat) {
 const mLabel = m => METRICS.find(x => x[0] === m)[1];
 function rankText(m) {
   const {rows} = ranking(m); if (!rows.length) return "";
-  return [`Bond Journal — ${m === "overall" ? "Overall score" : mLabel(m)}`, ...rows.map((r, i) => `${i + 1}. ${r.f.t} (${r.f.y}) — ${r.lab}`)].join("\n");
+  return [`Bond Dossier — ${m === "overall" ? "Overall score" : mLabel(m)}`, ...rows.map((r, i) => `${i + 1}. ${r.f.t} (${r.f.y}) — ${r.lab}`)].join("\n");
 }
 function eloText(cat) {
   const st = standings(cat).filter(s => s.p); if (!st.length) return "";
-  return [`Bond Journal — ${CATS[cat].label} (head-to-head Elo)`, ...st.map((s, i) => `${i + 1}. ${s.name}${CATS[cat].pf ? "" : " (" + FBY[s.fid].t + ")"} — ${Math.round(s.elo)} · ${s.w} ${s.w === 1 ? "win" : "wins"} in ${s.p}`)].join("\n");
+  return [`Bond Dossier — ${CATS[cat].label} (head-to-head Elo)`, ...st.map((s, i) => `${i + 1}. ${s.name}${CATS[cat].pf ? "" : " (" + FBY[s.fid].t + ")"} — ${Math.round(s.elo)} · ${s.w} ${s.w === 1 ? "win" : "wins"} in ${s.p}`)].join("\n");
 }
 function allText() {
   const parts = [...METRICS.map(([m]) => rankText(m)), ...Object.keys(CATS).map(eloText)].filter(Boolean);
@@ -850,7 +850,7 @@ function viewFilms() {
   let nudgeOff = false; try { nudgeOff = !!sessionStorage.getItem("bj-nudge-off"); } catch (e) {}
   const lb = lastBackup(), nudge = !nudgeOff && sm.films >= 3 && (!lb || Date.now() - lb > 30 * 864e5);
   return `<section class="hero${intro ? " intro" : ""}"><div class="barrel">${barrel()}</div><div class="wrap">
-   <div class="hero-copy"><h1 class="disp">Bond<span>Journal</span></h1>
+   <div class="hero-copy"><h1 class="disp">Bond<span>Dossier</span></h1>
     <p class="lede">All 25 Eon films, Dr. No to No Time to Die. Log every viewing, score them, check them against the formula, and settle the arguments head to head.</p>
     <form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Find a film, actor or year" value="${esc(UI.q)}" aria-label="Search films" autocomplete="off" enterkeyhint="go"></form></div>
    <div class="hero-side"><div class="stat-row"><div class="stat"><b>${watched}</b><span>watched</span></div><div class="stat"><b>${sm.scored}</b><span>fully scored</span></div><div class="stat"><b>${sm.votes}</b><span>matchup votes</span></div></div>
@@ -1040,7 +1040,7 @@ function viewBackup() {
   <div class="wrap">
    <section class="stack-sec"><h2 class="sec">Your journal</h2><p>${sm.films} ${sm.films === 1 ? "film" : "films"} with entries · ${sm.views} ${sm.views === 1 ? "viewing" : "viewings"} logged · ${sm.scored} fully scored · ${sm.notes} with notes · ${sm.votes} matchup votes<br><span class="small mute">${lastBackup() ? `Last backup ${ago(lastBackup())}.` : "No backup made from this browser yet."}</span>${!storageOK ? `<br><b class="warn">This browser isn't letting the page store data. Copy a backup before you close it.</b>` : ""}</p>
     <div class="row"><button class="btn red" data-act="exportcopy">Copy backup</button><button class="btn" data-act="exportdl">Download backup file</button><button class="btn ghost" data-act="exportshow">Show backup text</button></div></section>
-   <section class="stack-sec"><h2 class="sec">Restore</h2><p>Choose a Bond Journal backup file or paste its text. It's checked before anything changes, and older Bond Journal formats are mapped in where the fields match.</p>
+   <section class="stack-sec"><h2 class="sec">Restore</h2><p>Choose a Bond Dossier backup file or paste its text. It's checked before anything changes, and older Bond Dossier formats are mapped in where the fields match.</p>
     <label class="drop">Choose a backup file<input type="file" id="rfile" accept=".json,application/json,text/plain"></label>
     <div class="field" style="margin-top:12px"><label for="rtext">Or paste backup text</label><textarea id="rtext" style="min-height:120px" placeholder='{"app":"bond-journal", ...}'></textarea></div>
     <button class="btn" data-act="checkpaste">Check pasted backup</button>${chkHTML}</section>
@@ -1069,7 +1069,7 @@ function render(keepScroll) {
   $("#main").innerHTML = html;
   const key = r.v + (r.id || "");
   for (const a of $$(".nav a,.tabbar a")) { if (a.dataset.r === (r.v === "film" ? "films" : r.v)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
-  document.title = r.v === "film" ? `${FBY[r.id].t} · Bond Journal` : "Bond Journal";
+  document.title = r.v === "film" ? `${FBY[r.id].t} · Bond Dossier` : "Bond Dossier";
   if (keepScroll || key === curView) scrollTo(0, y); else scrollTo(0, 0);
   curView = key;
 }

@@ -1,7 +1,7 @@
 // Bond Journal service worker: makes the app load instantly and work offline.
 // The page itself is fetched network-first, so new versions show up on the next visit.
 // TMDB API calls are never touched or cached (they carry your key); poster images are cached.
-const VERSION = "bj-v2.2.0";
+const VERSION = "bj-v2.3.0";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {

@@ -1,0 +1,182 @@
+{
+ "source": "TMDB",
+ "note": "This product uses the TMDB API but is not endorsed or certified by TMDB.",
+ "updated": "2026-12-05",
+ "films": {
+  "dr-no": {
+   "p": "/9zCOLJmLNst0sCPZlkW1IRoH65E.jpg",
+   "rt": 110,
+   "ov": "Agent 007 battles mysterious Dr. No, a scientific genius bent on destroying the U.S. space program. As the countdown to disaster begins, Bond must go to Jamaica, where he encounters beautiful Honey Ryder, to confront a megalomaniacal villain in his massive island headquarters.",
+   "gb": "1962-10-07",
+   "us": "1963-05-08"
+  },
+  "from-russia-with-love": {
+   "p": "/zx4V17FP8oclNvOpTgs2iCCtiYk.jpg",
+   "rt": 115,
+   "ov": "Agent 007 is back in the second installment of the James Bond series, this time battling a secret crime organization known as SPECTRE. Russians Rosa Klebb and Kronsteen are out to snatch a decoding device known as the Lektor, using the ravishing Tatiana to lure Bond into helping them. Bond willingly travels to meet Tatiana in Istanbul, where he must rely on his wits to escape with his life in a series of deadly encounters with the enemy.",
+   "gb": "1963-10-11",
+   "us": "1964-04-08"
+  },
+  "goldfinger": {
+   "p": "/aKNFzaqQgPzsGXnsMc4kJH5hFIV.jpg",
+   "rt": 110,
+   "ov": "Special agent 007 comes face to face with one of the most notorious villains of all time, and now he must outwit and outgun the powerful tycoon to prevent him from cashing in on a devious scheme to raid Fort Knox—and obliterate the world's economy.",
+   "gb": "1964-09-20",
+   "us": "1964-12-21"
+  },
+  "thunderball": {
+   "p": "/xqwIF0mOCoXUr5HAGXSOLisrMUj.jpg",
+   "rt": 130,
+   "ov": "A criminal organization has obtained two nuclear bombs and are asking for a 100 million pound ransom in the form of diamonds in seven days or they will use the weapons. The secret service sends James Bond to the Bahamas to once again save the world.",
+   "gb": "1965-12-28",
+   "us": "1965-12-29"
+  },
+  "you-only-live-twice": {
+   "p": "/fdRbvRcEXcf2rC4ghLFZzCWPSmB.jpg",
+   "rt": 117,
+   "ov": "A mysterious spacecraft captures Russian and American space capsules and brings the two superpowers to the brink of war. James Bond investigates the case in Japan and comes face to face with his archenemy Blofeld.",
+   "gb": "1967-06-13",
+   "us": "1967-06-13"
+  },
+  "on-her-majestys-secret-service": {
+   "p": "/yVzJLLhBwuWJBR9BYEMurShu2WT.jpg",
+   "rt": 142,
+   "ov": "With the help of Marc-Ange Draco, head of the Unione Corse crime syndicate, and Draco's troubled daughter Tracy, James Bond tracks his archnemesis, Ernst Stravro Blofeld, to a mountaintop retreat in the Swiss Alps, where he is training an army of beautiful, lethal women.",
+   "gb": "1969-12-18",
+   "us": "1969-12-18"
+  },
+  "diamonds-are-forever": {
+   "p": "/ooDT0eKrWCxJCsn9JehPkD0QYNj.jpg",
+   "rt": 120,
+   "ov": "Diamonds are stolen only to be sold again in the international market. James Bond infiltrates a smuggling mission to find out who's guilty. The mission takes him to Las Vegas where Bond meets his archenemy Blofeld.",
+   "gb": "1971-12-30",
+   "us": "1971-12-17"
+  },
+  "live-and-let-die": {
+   "p": "/39qkrjqMZs6utwNmihVImC3ghas.jpg",
+   "rt": 121,
+   "ov": "James Bond must investigate a mysterious murder case of a British agent in New Orleans. Soon he finds himself up against a gangster boss named Mr. Big.",
+   "gb": "",
+   "us": "1973-06-27"
+  },
+  "the-man-with-the-golden-gun": {
+   "p": "/xVkbKwGnBVNQ122GN5bCTMyPbWz.jpg",
+   "rt": 125,
+   "ov": "Cool government operative James Bond searches for a stolen invention that can turn the sun's heat into a destructive weapon. He soon crosses paths with the menacing Francisco Scaramanga, a hitman so skilled he has a seven-figure working fee. Bond then joins forces with the swimsuit-clad Mary Goodnight, and together they track Scaramanga to a Thai tropical isle hideout where the killer-for-hire lures the slick spy into a deadly maze for a final duel.",
+   "gb": "1974-12-19",
+   "us": "1974-12-20"
+  },
+  "the-spy-who-loved-me": {
+   "p": "/3ZxHKFxMYvAko680DsRgAZKWcLi.jpg",
+   "rt": 125,
+   "ov": "Russian and British submarines with nuclear missiles on board both vanish from sight without a trace. England and Russia both blame each other as James Bond tries to solve the riddle of the disappearing ships. But the KGB also has an agent on the case.",
+   "gb": "1977-07-20",
+   "us": "1977-08-03"
+  },
+  "moonraker": {
+   "p": "/6LrJdXNmu5uHOVALZxVYd44Lva0.jpg",
+   "rt": 126,
+   "ov": "After Drax Industries' Moonraker space shuttle is hijacked, secret agent James Bond is assigned to investigate, traveling to California to meet the company's owner, the mysterious Hugo Drax. With the help of scientist Dr. Holly Goodhead, Bond soon uncovers Drax's nefarious plans for humanity, all the while fending off an old nemesis, Jaws, and venturing to Venice, Rio, the Amazon...and even outer space.",
+   "gb": "1979-06-27",
+   "us": "1979-06-26"
+  },
+  "for-your-eyes-only": {
+   "p": "/xV4Nnr6DjjERlqNikqDQX8LUgua.jpg",
+   "rt": 128,
+   "ov": "A British spy ship has sunk and on board was a hi-tech encryption device. James Bond is sent to find the device that holds British launching instructions before the enemy Soviets get to it first.",
+   "gb": "1981-06-24",
+   "us": "1981-06-26"
+  },
+  "octopussy": {
+   "p": "/yoosZitM9igSk3Sd0sBXIhKlAh1.jpg",
+   "rt": 131,
+   "ov": "James Bond is sent to investigate after a fellow “00” agent is found dead with a priceless Fabergé egg. Bond follows the mystery and uncovers a smuggling scandal and a Russian General who wants to provoke a new World War.",
+   "gb": "1983-06-05",
+   "us": "1983-06-10"
+  },
+  "a-view-to-a-kill": {
+   "p": "/arJF829RP9cYvh0NU70dC5TtXSa.jpg",
+   "rt": 131,
+   "ov": "A newly-developed microchip designed by Zorin Industries for the British Government that can survive the electromagnetic radiation caused by a nuclear explosion has landed in the hands of the KGB. James Bond must find out how and why. His suspicions soon lead him to big industry leader Max Zorin who forms a plan to destroy his only competition in Silicon Valley by triggering a massive earthquake in the San Francisco Bay.",
+   "gb": "1985-06-12",
+   "us": "1985-05-24"
+  },
+  "the-living-daylights": {
+   "p": "/1oRlmWX9hewpn2B44wawBjHd7dx.jpg",
+   "rt": 130,
+   "ov": "After a defecting Russian general reveals a plot to assassinate foreign spies, James Bond is assigned a secret mission to dispatch the new head of the KGB to prevent an escalation of tensions between the Soviet Union and the West.",
+   "gb": "1987-06-29",
+   "us": "1987-06-29"
+  },
+  "licence-to-kill": {
+   "p": "/8nzJve63EXA79HGAyidZwivZrQ2.jpg",
+   "rt": 133,
+   "ov": "After capturing the notorious drug lord Franz Sanchez, Bond's close friend and former CIA agent Felix Leiter is left for dead and his wife is murdered. Bond goes rogue and seeks vengeance on those responsible, as he infiltrates Sanchez's organization from the inside.",
+   "gb": "1989-06-13",
+   "us": "1989-07-14"
+  },
+  "goldeneye": {
+   "p": "/z0ljRnNxIO7CRBhLEO0DvLgAFPR.jpg",
+   "rt": 130,
+   "ov": "When a powerful secret defense system is stolen, James Bond is assigned to stop a Russian crime syndicate from using it.",
+   "gb": "1995-11-23",
+   "us": "1995-11-16"
+  },
+  "tomorrow-never-dies": {
+   "p": "/gZm002w7q9yLOkltxT76TWGfdZX.jpg",
+   "rt": 119,
+   "ov": "A deranged media mogul is staging international incidents to pit the world's superpowers against each other. Now James Bond must take on this evil mastermind in an adrenaline-charged battle to end his reign of terror and prevent global pandemonium.",
+   "gb": "1997-12-11",
+   "us": "1997-12-12"
+  },
+  "the-world-is-not-enough": {
+   "p": "/wCb2msgoZPK01WIqry24M4xsM73.jpg",
+   "rt": 128,
+   "ov": "Greed, revenge, world dominance and high-tech terrorism – it's all in a day's work for Bond, who's on a mission to protect a beautiful oil heiress from a notorious terrorist. In a race against time that culminates in a dramatic submarine showdown, Bond works to defuse the international power struggle that has the world's oil supply hanging in the balance.",
+   "gb": "1999-11-26",
+   "us": "1999-11-19"
+  },
+  "die-another-day": {
+   "p": "/bZmGqOhMhaLn8AoFMvFDct4tbrL.jpg",
+   "rt": 133,
+   "ov": "James Bond is sent to investigate the connection between a North Korean terrorist and a diamond mogul, who is funding the development of an international space weapon.",
+   "gb": "2002-11-17",
+   "us": "2002-11-22"
+  },
+  "casino-royale": {
+   "p": "/lMrxYKKhd4lqRzwUHAy5gcx9PSO.jpg",
+   "rt": 144,
+   "ov": "Le Chiffre, a banker to the world's terrorists, is scheduled to participate in a high-stakes poker game in Montenegro, where he intends to use his winnings to establish his financial grip on the terrorist market. M sends Bond—on his maiden mission as a 00 Agent—to attend this game and prevent Le Chiffre from winning. With the help of Vesper Lynd and Felix Leiter, Bond enters the most important poker game in his already dangerous career.",
+   "gb": "2006-11-15",
+   "us": "2006-11-17"
+  },
+  "quantum-of-solace": {
+   "p": "/e3DXXLJHGqMx9yYpXsql1XNljmM.jpg",
+   "rt": 106,
+   "ov": "Betrayed by Vesper, the woman he loved, 007 fights the urge to make his latest mission personal. Pursuing his determination to uncover the truth, Bond and M interrogate Mr. White, who reveals that the organization that blackmailed Vesper is far more complex and dangerous than anyone had imagined.",
+   "gb": "2008-10-31",
+   "us": "2008-11-14"
+  },
+  "skyfall": {
+   "p": "/d0IVecFQvsGdSbnMAHqiYsNYaJT.jpg",
+   "rt": 143,
+   "ov": "When Bond's latest assignment goes gravely wrong, agents around the world are exposed and MI6 headquarters is attacked. While M faces challenges to her authority and position from Gareth Mallory, the new Chairman of the Intelligence and Security Committee, it's up to Bond, aided only by field agent Eve, to locate the mastermind behind the attack.",
+   "gb": "2012-10-25",
+   "us": "2012-11-09"
+  },
+  "spectre": {
+   "p": "/zj8ongFhtWNsVlfjOGo8pSr7PQg.jpg",
+   "rt": 148,
+   "ov": "A cryptic message from Bond’s past sends him on a trail to uncover a sinister organization. While M battles political forces to keep the secret service alive, Bond peels back the layers of deceit to reveal the terrible truth behind SPECTRE.",
+   "gb": "2015-10-26",
+   "us": "2015-11-06"
+  },
+  "no-time-to-die": {
+   "p": "/iUgygt3fscRoKWCV1d0C7FbM9TP.jpg",
+   "rt": 163,
+   "ov": "Bond has left active service and is enjoying a tranquil life in Jamaica. His peace is short-lived when his old friend Felix Leiter from the CIA turns up asking for help. The mission to rescue a kidnapped scientist turns out to be far more treacherous than expected, leading Bond onto the trail of a mysterious villain armed with dangerous new technology.",
+   "gb": "2021-09-30",
+   "us": "2021-10-08"
+  }
+ }
+}

@@ -982,11 +982,12 @@ function viewMatchups() {
   const votes = S.votes[cat] || [], last = votes[votes.length - 1];
   const fighter = (id, side) => { const c = byId[id], f = FBY[c.fid];
     const w = photoFor(cat, c.name), usePoster = POSTER_CATS.has(cat), pu = usePoster ? poster(f, "w342") : "";
-    const nm = dispName(c.name), who = PEOPLE_CATS.has(cat) && cat !== "bond" ? actorOf(c) : "";
+    const nm = dispName(c.name), bf = cat === "bond" ? FILMS.filter(x => x.a === c.name) : [];
+    const who = bf.length ? `${bf.length} ${bf.length === 1 ? "film" : "films"} · ${bf[0].y}${bf.length > 1 ? "–" + bf[bf.length - 1].y : ""}` : PEOPLE_CATS.has(cat) ? actorOf(c) : "";
     const stats = `<div class="src"><a href="#film-${f.id}">${esc(f.t)} (${f.y})</a><span>${Math.round(c.elo)} · ${c.w}–${c.l}${c.t ? "–" + c.t : ""}</span></div>`;
     const pickBtn = `<button class="btn red pickbtn" data-act="vote" data-v="${side}" aria-label="Pick ${esc(c.name)}">Pick</button>`;
     if (w) return `<div class="fighter" style="--t:${f.tint}"><button class="pick hp ph" data-act="vote" data-v="${side}" aria-label="Pick ${esc(c.name)}"><img class="tp pimg" src="${esc(w.src)}" alt="${esc(nm)}" loading="lazy"><span class="nm ${nm.length > 22 ? "l" : ""}">${esc(nm)}</span><span class="cta">Pick</span></button><b class="fname">${esc(nm)}</b><a class="credit" href="${esc(w.page)}">Photo: ${esc(w.artist)} · ${esc(w.license)} · Wikimedia Commons</a>${pickBtn}${stats}</div>`;
-    return `<div class="fighter" style="--t:${f.tint}"><button class="pick${pu ? " hp" : ""}" data-act="vote" data-v="${side}" aria-label="Pick ${esc(c.name)}">${pu ? `<img class="tp pimg" src="${pu}" alt="" loading="lazy">` : ""}<span class="nm ${nm.length > 22 ? "l" : ""}">${esc(nm)}</span>${who ? `<span class="who">played by ${esc(who)}</span>` : ""}<span class="cta">Pick</span></button>${CATS[cat].pf || !pu ? "" : `<b class="fname">${esc(nm)}</b>`}${pu ? pickBtn : ""}${stats}</div>`; };
+    return `<div class="fighter" style="--t:${f.tint}"><button class="pick${pu ? " hp" : ""}" data-act="vote" data-v="${side}" aria-label="Pick ${esc(c.name)}">${pu ? `<img class="tp pimg" src="${pu}" alt="" loading="lazy">` : ""}<span class="nm ${nm.length > 22 ? "l" : ""}">${esc(nm)}</span>${who ? `<span class="who">${cat === "bond" ? "" : "played by "}${esc(who)}</span>` : ""}<span class="cta">Pick</span></button>${CATS[cat].pf || !pu ? "" : `<b class="fname">${esc(nm)}</b>`}${pu ? pickBtn : ""}${stats}</div>`; };
   const played = st.filter(s => s.p);
   const dis = (S.votes.film || []).filter(v => v.dis).slice().reverse();
   const opts = sel => CONT[cat].map(c => `<option value="${esc(c.id)}"${c.id === sel ? " selected" : ""}>${esc(c.name)}${CATS[cat].pf ? "" : " — " + esc(FBY[c.fid].t)}</option>`).join("");

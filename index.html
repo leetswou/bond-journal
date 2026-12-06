@@ -154,7 +154,7 @@ textarea{width:100%;min-height:190px;padding:14px;line-height:1.55;resize:vertic
 .rate-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .rate-h b{font-size:17px}.rate-h .val{font-family:var(--disp);font-weight:900;font-stretch:72%;font-size:28px;line-height:1}
 .rate p{margin:0 0 10px;font-size:14px;color:var(--mute)}
-.scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .scale button{height:44px;border:1px solid #343031;background:var(--bg2);border-radius:2px;font-weight:700;font-size:15px;cursor:pointer;padding:0}
 .scale button.on{background:var(--ink);color:#000;border-color:var(--ink)}
 .scale button.in{background:#2a2627;border-color:#3e393a}
@@ -554,14 +554,13 @@ Object.assign(CATS, {
 bond:{label:"Best Bond",short:"Bonds",list:[["Sean Connery","dr-no"],["George Lazenby","on-her-majestys-secret-service"],["Roger Moore","live-and-let-die"],["Timothy Dalton","the-living-daylights"],["Pierce Brosnan","goldeneye"],["Daniel Craig","casino-royale"]]},
 score:{label:"Best score",short:"Scores",list:FILMS.map(f=>[f.c,f.id])},
 titles:{label:"Best title sequence",short:"Title sequences",pf:true,list:FILMS.map(f=>[f.t,f.id])},
-opening:{label:"Best cold open",short:"Cold opens",pf:true,list:FILMS.map(f=>[f.t,f.id])},
 car:{label:"Best Bond car",short:"Cars",list:[["Aston Martin DB5","goldfinger"],["Toyota 2000GT","you-only-live-twice"],["Ford Mustang Mach 1","diamonds-are-forever"],["AMC Hornet","the-man-with-the-golden-gun"],["Lotus Esprit S1","the-spy-who-loved-me"],["Citroën 2CV","for-your-eyes-only"],["Aston Martin V8 Vantage","the-living-daylights"],["BMW Z3","goldeneye"],["T-55 tank","goldeneye"],["BMW 750iL","tomorrow-never-dies"],["BMW Z8","the-world-is-not-enough"],["Aston Martin Vanquish","die-another-day"],["Aston Martin DBS V12","casino-royale"],["Aston Martin DB10","spectre"]]},
 stunt:{label:"Best stunt or set piece",short:"Stunts",list:[["Jetpack escape","thunderball"],["Little Nellie dogfight","you-only-live-twice"],["Bobsled chase","on-her-majestys-secret-service"],["Two-wheel Mustang alley escape","diamonds-are-forever"],["Bayou speedboat chase","live-and-let-die"],["Corkscrew car jump","the-man-with-the-golden-gun"],["Union Jack parachute ski jump","the-spy-who-loved-me"],["Cable car fight","moonraker"],["Meteora cliff climb","for-your-eyes-only"],["Acrostar jet through the hangar","octopussy"],["Golden Gate Bridge fight","a-view-to-a-kill"],["Cargo net fight off the plane","the-living-daylights"],["Tanker truck chase","licence-to-kill"],["Dam bungee jump","goldeneye"],["Tank chase through St. Petersburg","goldeneye"],["Thames boat chase","the-world-is-not-enough"],["Iceland ice chase","die-another-day"],["Crane parkour chase","casino-royale"],["Siena rooftop chase","quantum-of-solace"],["Train-top fight","skyfall"],["Mexico City helicopter fight","spectre"],["Matera motorbike jump","no-time-to-die"]]},
 lair:{label:"Best villain lair",short:"Lairs",list:[["Crab Key base","dr-no"],["Volcano rocket base","you-only-live-twice"],["Piz Gloria","on-her-majestys-secret-service"],["Oil rig","diamonds-are-forever"],["Scaramanga's island","the-man-with-the-golden-gun"],["Atlantis","the-spy-who-loved-me"],["Drax's space station","moonraker"],["St. Cyril's monastery","for-your-eyes-only"],["Octopussy's floating palace","octopussy"],["Zorin's mine","a-view-to-a-kill"],["Olimpatec Meditation Institute","licence-to-kill"],["Cuban satellite dish","goldeneye"],["Carver's stealth ship","tomorrow-never-dies"],["Ice palace","die-another-day"],["Silva's dead island","skyfall"],["Desert crater base","spectre"],["Safin's poison garden island","no-time-to-die"]]},
 location:{label:"Best location",short:"Locations",list:[["Jamaica","dr-no"],["Istanbul","from-russia-with-love"],["Japan","you-only-live-twice"],["Swiss Alps","on-her-majestys-secret-service"],["Las Vegas","diamonds-are-forever"],["New Orleans bayou","live-and-let-die"],["Phang Nga Bay","the-man-with-the-golden-gun"],["Egypt","the-spy-who-loved-me"],["Venice","moonraker"],["Meteora","for-your-eyes-only"],["Udaipur","octopussy"],["San Francisco","a-view-to-a-kill"],["Tangier","the-living-daylights"],["Key West","licence-to-kill"],["St. Petersburg","goldeneye"],["Vietnam","tomorrow-never-dies"],["Iceland","die-another-day"],["Montenegro","casino-royale"],["Siena","quantum-of-solace"],["Shanghai","skyfall"],["Mexico City","spectre"],["Matera","no-time-to-die"]]}
 });
 CATS.film.pf = true;
-{ const ORDER = ["film","bond","villain","henchman","girl","gname","ally","gadget","car","song","score","titles","opening","stunt","lair","location"];
+{ const ORDER = ["film","bond","villain","henchman","girl","gname","ally","gadget","car","song","score","titles","stunt","lair","location"];
   const o = {}; for (const k of ORDER) o[k] = CATS[k]; for (const k of Object.keys(CATS)) delete CATS[k]; Object.assign(CATS, o); }
 
 </script>
@@ -576,7 +575,7 @@ const fmtDate = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); 
 const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
 const KEY = "bond-journal";
 const RK = [["bond","Bond as Bond","How well the performance captures James Bond."],["girl","Bond girl appeal","How attractive or magnetic the Bond girl is."],["score","Film score","How good the music is and how well it works in the film."],["villain","Villain","How good the main antagonist is."],["henchman","Henchman","How memorable the villain's right hand is."]];
-const XK = [["cold","Cold open","The pre-title sequence."],["titles","Title sequence","The opening credits design."],["song","Title song","The song itself."],["action","Action","Stunts, chases and set pieces."],["gadgets","Gadgets","Q's kit and the cars."],["places","Locations","Where the film takes you."]];
+const XK = [["cold","Cold open","The pre-title sequence."],["titles","Title sequence","The opening credits design."],["song","Title song","The song itself."],["action","Action","Stunts, chases and set pieces."],["gadgets","Gadgets","Q's kit and the cars."],["places","Locations","Where the film takes you."],["lair","Villain's lair","The villain's base or hideout."],["sets","Set design","Production design and sets."]];
 const FBY = Object.fromEntries(FILMS.map((f, i) => [f.id, Object.assign(f, {i})]));
 const ACTORS = [...new Set(FILMS.map(f => f.a))];
 const VOC = [["female","Female lead vocal"],["male","Male lead vocal"],["mixed","Mixed duet"],["instrumental","Instrumental"]];
@@ -586,7 +585,7 @@ const cById = (cat, id) => CONT[cat].find(c => c.id === id);
 const cLab = (cat, id) => { const c = cById(cat, id); return CATS[cat].pf ? c.name : `${c.name} (${FBY[c.fid].t})`; };
 
 /* ---------- state ---------- */
-const fresh = () => ({app:"bond-journal", v:1, updated:0, films:{}, hallmarks:HALLMARKS.map(([id,label]) => ({id, label, arch:false})), votes:{}, sync:false});
+const fresh = () => ({app:"bond-journal", v:1, updated:0, films:{}, hallmarks:HALLMARKS.map(([id,label]) => ({id, label, arch:false})), votes:{}, sync:false, scale:5});
 let S = fresh(), storageOK = true;
 const blank = () => ({w:"", n:"", r:{}, h:{}, ws:[], q:""});
 const fe = id => S.films[id] || (S.films[id] = blank());
@@ -615,8 +614,8 @@ function resolveFilm(k) {
   const f = FILMS.find(f => String(f.tmdb) === s || slug(f.t) === slug(s) || slug(f.t + " " + f.y) === slug(s) || slug(f.t.replace(/^the /i, "")) === slug(s));
   return f ? f.id : null;
 }
-const RALIAS = {bond:["bond","bondAsBond","bond_as_bond","performance"], girl:["girl","bondGirl","bond_girl","bondGirlAppeal","girlAppeal"], score:["score","filmScore","film_score","music"], villain:["villain","antagonist"], henchman:["henchman","henchmen","sidekick"], cold:["cold","coldOpen","cold_open"], titles:["titles","titleSequence","title_sequence"], song:["song","titleSong","title_song"], action:["action","stunts"], gadgets:["gadgets"], places:["places","locations"]};
-function entryFrom(e, hids, warn) {
+const RALIAS = {bond:["bond","bondAsBond","bond_as_bond","performance"], girl:["girl","bondGirl","bond_girl","bondGirlAppeal","girlAppeal"], score:["score","filmScore","film_score","music"], villain:["villain","antagonist"], henchman:["henchman","henchmen","sidekick"], cold:["cold","coldOpen","cold_open"], titles:["titles","titleSequence","title_sequence"], song:["song","titleSong","title_song"], action:["action","stunts"], gadgets:["gadgets"], places:["places","locations"], lair:["lair","villainLair"], sets:["sets","setDesign","set_design"]};
+function entryFrom(e, hids, warn, ten) {
   const x = blank();
   if (!e || typeof e !== "object") return x;
   const w = e.w ?? e.watched ?? e.watchedDate ?? e.watched_on ?? e.date;
@@ -629,7 +628,7 @@ function entryFrom(e, hids, warn) {
   const q = e.q ?? e.quote ?? e.bestLine;
   if (typeof q === "string") x.q = q.slice(0, 500);
   const r = e.r ?? e.ratings ?? e.scores ?? e;
-  for (const [k, al] of Object.entries(RALIAS)) for (const a of al) { const v = Number(r && r[a]); if (Number.isInteger(v) && v >= 1 && v <= 10) { x.r[k] = v; break; } }
+  for (const [k, al] of Object.entries(RALIAS)) for (const a of al) { const v = Number(r && r[a]); if (Number.isInteger(v) && v >= 1 && v <= (ten ? 10 : 5)) { x.r[k] = ten ? Math.max(1, Math.round(v / 2)) : v; break; } }
   const h = e.h ?? e.checklist ?? e.hallmarks;
   if (h && typeof h === "object") for (const [hk, hv] of Object.entries(h)) {
     const v = hv === "y" || hv === "yes" || hv === true ? "y" : hv === "n" || hv === "no" || hv === false ? "n" : null;
@@ -652,7 +651,7 @@ function normalize(o) {
   if (Array.isArray(films)) entries = films.map(e => [e && (e.id ?? e.slug ?? e.tmdbId ?? e.tmdb ?? e.title), e]);
   else if (films && typeof films === "object") entries = Object.entries(films);
   let skipped = 0;
-  for (const [k, e] of entries) { const id = resolveFilm(k); if (!id) { skipped++; continue; } out.films[id] = entryFrom(e, hids, warn); }
+  for (const [k, e] of entries) { const id = resolveFilm(k); if (!id) { skipped++; continue; } out.films[id] = entryFrom(e, hids, warn, st.scale !== 5); }
   if (skipped) warn.films = skipped;
   if (st.votes && typeof st.votes === "object") {
     let dropped = 0;
@@ -661,11 +660,11 @@ function normalize(o) {
       const ids = new Set(CONT[cat].map(c => c.id));
       const ok = arr.filter(v => v && ids.has(v.a) && ids.has(v.b) && v.a !== v.b && ["a","b","t"].includes(v.r));
       dropped += arr.length - ok.length;
-      out.votes[cat] = ok.map(v => { const x = {a:v.a, b:v.b, r:v.r, t:Number(v.t) || 0}; if (v.dis && FBY[v.dis.w] && FBY[v.dis.l]) x.dis = {w:v.dis.w, l:v.dis.l, sw:+v.dis.sw, sl:+v.dis.sl}; return x; });
+      out.votes[cat] = ok.map(v => { const x = {a:v.a, b:v.b, r:v.r, t:Number(v.t) || 0}; if (v.dis && FBY[v.dis.w] && FBY[v.dis.l]) x.dis = st.scale !== 5 ? {w:v.dis.w, l:v.dis.l, sw:+v.dis.sw / 2, sl:+v.dis.sl / 2} : {w:v.dis.w, l:v.dis.l, sw:+v.dis.sw, sl:+v.dis.sl}; return x; });
     }
     if (dropped) warn.votes = dropped;
   }
-  out.sync = !!st.sync; out.updated = Number(st.updated) || 0;
+  out.sync = !!st.sync; out.updated = Number(st.updated) || 0; out.scale = 5;
   if (!entries.length && !Object.keys(out.votes).length && !Array.isArray(st.hallmarks)) errs.push("No journal entries, votes or hallmarks were found in this file.");
   return errs.length ? {ok:false, errs} : {ok:true, state:out, warn};
 }
@@ -676,7 +675,7 @@ const summary = st => {
     views:Object.values(st.films).reduce((s, e) => s + views(e), 0)};
 };
 
-try { const raw = localStorage.getItem(KEY); if (raw) { const r = normalize(JSON.parse(raw)); if (r.ok) S = r.state; } } catch (e) { storageOK = false; }
+try { const raw = localStorage.getItem(KEY); if (raw) { const o = JSON.parse(raw), was5 = (o.state || o).scale === 5, r = normalize(o); if (r.ok) { S = r.state; if (!was5) { try { localStorage.setItem(KEY + "-pre5-backup", raw); localStorage.setItem(KEY, JSON.stringify(S)); } catch (e2) {} } } } } catch (e) { storageOK = false; }
 
 /* ---------- private sync (opt-in, uses the page's private per-person store when available) ---------- */
 let DB = null, UID = null, syncAvail = false, syncTimer = 0, syncState = "";
@@ -761,7 +760,7 @@ function actorOf(c) {
 }
 
 /* ---------- matchup category picker ---------- */
-const CAT_GROUPS = [["Films", ["film", "bond", "titles", "opening"]], ["Characters", ["villain", "henchman", "girl", "gname", "ally"]], ["Music", ["song", "score"]], ["Gear, places and action", ["gadget", "car", "stunt", "lair", "location"]]];
+const CAT_GROUPS = [["Films", ["film", "bond", "titles"]], ["Characters", ["villain", "henchman", "girl", "gname", "ally"]], ["Music", ["song", "score"]], ["Gear, places and action", ["gadget", "car", "stunt", "lair", "location"]]];
 function openCatSheet() {
   const old = $(".catsheet"); if (old) old.remove();
   const ov = document.createElement("div"); ov.className = "ov catsheet";
@@ -788,7 +787,7 @@ function reviewText(f) {
   if (e.w) L.push(nv > 1 ? `Watched ${nv} times, most recently ${fmtDate(e.w)}` : `Watched ${fmtDate(e.w)}`);
   L.push("");
   const parts = RK.filter(([k]) => e.r[k]).map(([k, l]) => `${l} ${e.r[k]}`).join(" · ");
-  if (sc != null) L.push(`Bond Dossier score: ${f1(sc)}/10`, parts);
+  if (sc != null) L.push(`Bond Dossier score: ${f1(sc)}/5`, parts);
   else if (rated(e)) L.push(`Scorecard so far (${rated(e)} of 5): ${parts}`);
   const xp = XK.filter(([k]) => e.r[k]).map(([k, l]) => `${l} ${e.r[k]}`).join(" · ");
   if (xp) L.push(`Extras: ${xp}`);
@@ -963,7 +962,7 @@ function panelHTML(f) {
    </section></div>`;
 }
 function rateRows(list, e) {
-  return list.map(([k, l, d]) => { const v = e.r[k]; return `<div class="rate"><div class="rate-h"><b id="rl-${k}">${l}</b><span class="val">${v || "–"}</span></div><p>${d}</p><div class="scale" role="group" aria-labelledby="rl-${k}">${Array.from({length:10}, (_, i) => i + 1).map(n => `<button data-act="rate" data-k="${k}" data-v="${n}" class="${v === n ? "on" : v && n < v ? "in" : ""}" aria-pressed="${v === n}" aria-label="${l} ${n}">${n}</button>`).join("")}</div>${v ? `<button class="link" data-act="clearr" data-k="${k}">Clear ${l.toLowerCase()}</button>` : ""}</div>`; }).join("");
+  return list.map(([k, l, d]) => { const v = e.r[k]; return `<div class="rate"><div class="rate-h"><b id="rl-${k}">${l}</b><span class="val">${v || "–"}</span></div><p>${d}</p><div class="scale" role="group" aria-labelledby="rl-${k}">${Array.from({length:5}, (_, i) => i + 1).map(n => `<button data-act="rate" data-k="${k}" data-v="${n}" class="${v === n ? "on" : v && n < v ? "in" : ""}" aria-pressed="${v === n}" aria-label="${l} ${n}">${n}</button>`).join("")}</div>${v ? `<button class="link" data-act="clearr" data-k="${k}">Clear ${l.toLowerCase()}</button>` : ""}</div>`; }).join("");
 }
 function checkHTML(f, e) {
   const c = chk(e), A = activeH(), arch = S.hallmarks.filter(h => h.arch);
@@ -992,7 +991,7 @@ function factsHTML(f) {
 }
 
 function viewRankings() {
-  const m = UI.metric, {rows, pend} = ranking(m), max = m === "bondlike" ? 100 : 10;
+  const m = UI.metric, {rows, pend} = ranking(m), max = m === "bondlike" ? 100 : 5;
   const anyElo = Object.keys(CATS).some(c => (S.votes[c] || []).length);
   return `<section class="phead"><div class="wrap"><h1 class="disp">Rankings</h1><p>Your journal, sorted. Overall needs all five ratings; Most Bond-like needs a finished checklist.</p></div></section>
   <div class="wrap"><div class="toolbar"><label class="rankby"><span>Rank by</span><select class="sel" id="metricsel">${[["Your score", [["overall","Overall score"], ...RK.map(([k, l]) => [k, l])]], ["Extra ratings", XK.map(([k, l]) => [k, l])], ["The formula", [["bondlike","Most Bond-like"]]]].map(([g, opts]) => `<optgroup label="${g}">${opts.map(([k, l]) => `<option value="${k}"${m === k ? " selected" : ""}>${l}</option>`).join("")}</optgroup>`).join("")}</select></label>
@@ -1004,11 +1003,11 @@ function viewRankings() {
    <p class="small mute" style="margin:28px 0 48px">Head-to-head standings are on <a href="#matchups">Matchups</a>. Copy all includes them.</p></div>`;
 }
 
-const TIERS = [["S", 9, "#c9a24d", "#0a0a0b", "9 and up"], ["A", 8, "#e9e3d8", "#0a0a0b", "8 to 8.9"], ["B", 7, "#a49d95", "#0a0a0b", "7 to 7.9"], ["C", 6, "#5c5651", "#f3efe8", "6 to 6.9"], ["D", -Infinity, "#2c292a", "#f3efe8", "Under 6"]];
+const TIERS = [["S", 9, "#c9a24d", "#0a0a0b", "4.5 and up"], ["A", 8, "#e9e3d8", "#0a0a0b", "4 to 4.4"], ["B", 7, "#a49d95", "#0a0a0b", "3.5 to 3.9"], ["C", 6, "#5c5651", "#f3efe8", "3 to 3.4"], ["D", -Infinity, "#2c292a", "#f3efe8", "Under 3"]];
 function tiersHTML(rows, max) {
   const groups = TIERS.map(t => ({t, items:[]}));
   for (const r of rows) { const v = r.v / max * 10; groups.find(g => v >= g.t[1] - 1e-9).items.push(r); }
-  return `<div class="tiers">${groups.map(({t:[k, , bg, fg, lab], items}) => `<div class="tier" style="--tc:${bg}"><b style="color:${fg}">${k}<small>${max === 100 ? lab.replace(/(\d+(\.\d)?)/g, n => Math.round(n * 10) + "%") : lab}</small></b><div class="row">${items.length ? items.map(r => { const pu = poster(r.f, "w185"); return `<a href="#film-${r.f.id}" style="--t:${r.f.tint}" title="${esc(r.f.t)} · ${r.lab}">${pu ? `<img src="${pu}" alt="" loading="lazy" decoding="async">` : ""}<span>${esc(r.f.t)}</span></a>`; }).join("") : `<em>Nothing here yet</em>`}</div></div>`).join("")}</div>`;
+  return `<div class="tiers">${groups.map(({t:[k, , bg, fg, lab], items}) => `<div class="tier" style="--tc:${bg}"><b style="color:${fg}">${k}<small>${max === 100 ? lab.replace(/(\d+(\.\d)?)/g, n => Math.round(n * 20) + "%") : lab}</small></b><div class="row">${items.length ? items.map(r => { const pu = poster(r.f, "w185"); return `<a href="#film-${r.f.id}" style="--t:${r.f.tint}" title="${esc(r.f.t)} · ${r.lab}">${pu ? `<img src="${pu}" alt="" loading="lazy" decoding="async">` : ""}<span>${esc(r.f.t)}</span></a>`; }).join("") : `<em>Nothing here yet</em>`}</div></div>`).join("")}</div>`;
 }
 function newPair(cat, avoid) {
   const st = standings(cat), byId = Object.fromEntries(st.map(s => [s.id, s]));
@@ -1052,7 +1051,7 @@ const disCallout = d => `<div class="callout" role="status"><p><b>Your gut disag
 
 function avg(a) { return a.length ? a.reduce((s, x) => s + x, 0) / a.length : null; }
 function grpRows(groups) {
-  const mx = 10;
+  const mx = 5;
   return groups.map(g => { const a = avg(g.v); return `<div class="grp"><span class="lb">${esc(g.l)}<small>${g.v.length} ${g.v.length === 1 ? "film" : "films"}${g.of != null ? " of " + g.of : ""}</small></span><span class="bar ${a == null ? "none" : ""}">${a != null ? `<i style="width:${a / mx * 100}%"></i>` : ""}</span><span class="v ${a == null ? "na" : ""}">${a != null ? f1(a) : "—"}</span></div>`; }).join("");
 }
 function compare(a, b, la, lb, need = 3) {
@@ -1061,7 +1060,7 @@ function compare(a, b, la, lb, need = 3) {
     return `<p class="verdict wait">Needs at least ${need} films on each side to compare. ${[ma ? `${ma} more ${la}` : "", mb ? `${mb} more ${lb}` : ""].filter(Boolean).join(" and ")}.</p>`;
   }
   const d = avg(a.v) - avg(b.v);
-  if (Math.abs(d) < .3) return `<p class="verdict">No real difference yet: ${la} and ${lb} land within ${f1(Math.abs(d))} of each other.</p>`;
+  if (Math.abs(d) < .2) return `<p class="verdict">No real difference yet: ${la} and ${lb} land within ${f1(Math.abs(d))} of each other.</p>`;
   return `<p class="verdict">You score ${d > 0 ? la : lb} ${f1(Math.abs(d))} points higher on average.</p>`;
 }
 function progressCard() {
@@ -1260,7 +1259,7 @@ document.addEventListener("keydown", ev => {
   if (ev.key === "Enter" && ev.target.id === "q") { ev.preventDefault(); const L = filmList(); if (L.length === 1) location.hash = "film-" + L[0].id; }
 });
 document.addEventListener("toggle", ev => { if (ev.target.classList && ev.target.classList.contains("manage")) UI.manageOpen = ev.target.open; }, true);
-addEventListener("hashchange", () => { const r = route(); if (r.v === "film" && r.id !== UI.lastFilm) { UI.tab = "journal"; UI.manageOpen = false; } render(); });
+addEventListener("hashchange", () => { $$(".ov").forEach(o => o.remove()); const r = route(); if (r.v === "film" && r.id !== UI.lastFilm) { UI.tab = "journal"; UI.manageOpen = false; } render(); });
 addEventListener("storage", ev => { if (ev.key === KEY && ev.newValue) { try { const r2 = normalize(JSON.parse(ev.newValue)); if (r2.ok) { S = r2.state; render(true); } } catch (e) {} } });
 if (TM.key) { const l = document.createElement("link"); l.rel = "preconnect"; l.href = "https://image.tmdb.org"; document.head.append(l); }
 render();

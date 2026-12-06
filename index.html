@@ -312,6 +312,14 @@ footer p{margin:4px 0}
 .cs-i:hover{border-color:#5a5455}
 @media(min-width:700px){.cs-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
+/* extra ratings + rank picker */
+details.extras{margin-top:18px;border-top:1px solid var(--line)}
+details.extras summary{cursor:pointer;padding:14px 0;font-weight:700;font-size:17px;min-height:48px}
+details.extras summary span{font-weight:500;font-size:13px;color:var(--mute);margin-left:8px}
+.rankby{display:flex;align-items:center;gap:10px;flex:1 1 100%}
+.rankby span{font-weight:600;color:var(--mute);font-size:14px}
+.rankby .sel{height:46px;min-width:min(100%,260px);font-weight:600}
+
 /* posters (TMDB, standalone copy only) */
 .pick.hp.ph{aspect-ratio:4/3}
 .pick .who{display:block;margin-top:8px;font-size:15px;font-weight:500;color:#e2dcd2;text-transform:none;letter-spacing:0}
@@ -546,7 +554,7 @@ Object.assign(CATS, {
 bond:{label:"Best Bond",short:"Bonds",list:[["Sean Connery","dr-no"],["George Lazenby","on-her-majestys-secret-service"],["Roger Moore","live-and-let-die"],["Timothy Dalton","the-living-daylights"],["Pierce Brosnan","goldeneye"],["Daniel Craig","casino-royale"]]},
 score:{label:"Best score",short:"Scores",list:FILMS.map(f=>[f.c,f.id])},
 titles:{label:"Best title sequence",short:"Title sequences",pf:true,list:FILMS.map(f=>[f.t,f.id])},
-opening:{label:"Best opening sequence",short:"Openings",pf:true,list:FILMS.map(f=>[f.t,f.id])},
+opening:{label:"Best cold open",short:"Cold opens",pf:true,list:FILMS.map(f=>[f.t,f.id])},
 car:{label:"Best Bond car",short:"Cars",list:[["Aston Martin DB5","goldfinger"],["Toyota 2000GT","you-only-live-twice"],["Ford Mustang Mach 1","diamonds-are-forever"],["AMC Hornet","the-man-with-the-golden-gun"],["Lotus Esprit S1","the-spy-who-loved-me"],["Citroën 2CV","for-your-eyes-only"],["Aston Martin V8 Vantage","the-living-daylights"],["BMW Z3","goldeneye"],["T-55 tank","goldeneye"],["BMW 750iL","tomorrow-never-dies"],["BMW Z8","the-world-is-not-enough"],["Aston Martin Vanquish","die-another-day"],["Aston Martin DBS V12","casino-royale"],["Aston Martin DB10","spectre"]]},
 stunt:{label:"Best stunt or set piece",short:"Stunts",list:[["Jetpack escape","thunderball"],["Little Nellie dogfight","you-only-live-twice"],["Bobsled chase","on-her-majestys-secret-service"],["Two-wheel Mustang alley escape","diamonds-are-forever"],["Bayou speedboat chase","live-and-let-die"],["Corkscrew car jump","the-man-with-the-golden-gun"],["Union Jack parachute ski jump","the-spy-who-loved-me"],["Cable car fight","moonraker"],["Meteora cliff climb","for-your-eyes-only"],["Acrostar jet through the hangar","octopussy"],["Golden Gate Bridge fight","a-view-to-a-kill"],["Cargo net fight off the plane","the-living-daylights"],["Tanker truck chase","licence-to-kill"],["Dam bungee jump","goldeneye"],["Tank chase through St. Petersburg","goldeneye"],["Thames boat chase","the-world-is-not-enough"],["Iceland ice chase","die-another-day"],["Crane parkour chase","casino-royale"],["Siena rooftop chase","quantum-of-solace"],["Train-top fight","skyfall"],["Mexico City helicopter fight","spectre"],["Matera motorbike jump","no-time-to-die"]]},
 lair:{label:"Best villain lair",short:"Lairs",list:[["Crab Key base","dr-no"],["Volcano rocket base","you-only-live-twice"],["Piz Gloria","on-her-majestys-secret-service"],["Oil rig","diamonds-are-forever"],["Scaramanga's island","the-man-with-the-golden-gun"],["Atlantis","the-spy-who-loved-me"],["Drax's space station","moonraker"],["St. Cyril's monastery","for-your-eyes-only"],["Octopussy's floating palace","octopussy"],["Zorin's mine","a-view-to-a-kill"],["Olimpatec Meditation Institute","licence-to-kill"],["Cuban satellite dish","goldeneye"],["Carver's stealth ship","tomorrow-never-dies"],["Ice palace","die-another-day"],["Silva's dead island","skyfall"],["Desert crater base","spectre"],["Safin's poison garden island","no-time-to-die"]]},
@@ -568,6 +576,7 @@ const fmtDate = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); 
 const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
 const KEY = "bond-journal";
 const RK = [["bond","Bond as Bond","How well the performance captures James Bond."],["girl","Bond girl appeal","How attractive or magnetic the Bond girl is."],["score","Film score","How good the music is and how well it works in the film."],["villain","Villain","How good the main antagonist is."],["henchman","Henchman","How memorable the villain's right hand is."]];
+const XK = [["cold","Cold open","The pre-title sequence."],["titles","Title sequence","The opening credits design."],["song","Title song","The song itself."],["action","Action","Stunts, chases and set pieces."],["gadgets","Gadgets","Q's kit and the cars."],["places","Locations","Where the film takes you."]];
 const FBY = Object.fromEntries(FILMS.map((f, i) => [f.id, Object.assign(f, {i})]));
 const ACTORS = [...new Set(FILMS.map(f => f.a))];
 const VOC = [["female","Female lead vocal"],["male","Male lead vocal"],["mixed","Mixed duet"],["instrumental","Instrumental"]];
@@ -606,7 +615,7 @@ function resolveFilm(k) {
   const f = FILMS.find(f => String(f.tmdb) === s || slug(f.t) === slug(s) || slug(f.t + " " + f.y) === slug(s) || slug(f.t.replace(/^the /i, "")) === slug(s));
   return f ? f.id : null;
 }
-const RALIAS = {bond:["bond","bondAsBond","bond_as_bond","performance"], girl:["girl","bondGirl","bond_girl","bondGirlAppeal","girlAppeal"], score:["score","filmScore","film_score","music"], villain:["villain","antagonist"], henchman:["henchman","henchmen","sidekick"]};
+const RALIAS = {bond:["bond","bondAsBond","bond_as_bond","performance"], girl:["girl","bondGirl","bond_girl","bondGirlAppeal","girlAppeal"], score:["score","filmScore","film_score","music"], villain:["villain","antagonist"], henchman:["henchman","henchmen","sidekick"], cold:["cold","coldOpen","cold_open"], titles:["titles","titleSequence","title_sequence"], song:["song","titleSong","title_song"], action:["action","stunts"], gadgets:["gadgets"], places:["places","locations"]};
 function entryFrom(e, hids, warn) {
   const x = blank();
   if (!e || typeof e !== "object") return x;
@@ -781,6 +790,8 @@ function reviewText(f) {
   const parts = RK.filter(([k]) => e.r[k]).map(([k, l]) => `${l} ${e.r[k]}`).join(" · ");
   if (sc != null) L.push(`Bond Dossier score: ${f1(sc)}/10`, parts);
   else if (rated(e)) L.push(`Scorecard so far (${rated(e)} of 5): ${parts}`);
+  const xp = XK.filter(([k]) => e.r[k]).map(([k, l]) => `${l} ${e.r[k]}`).join(" · ");
+  if (xp) L.push(`Extras: ${xp}`);
   if (c.done) L.push(`How Bond is it? ${c.pct}% (${c.yes} of ${c.n} hallmarks)`);
   else if (c.ans) L.push(`How Bond is it? ${c.ans} of ${c.n} hallmarks checked so far`);
   if (e.q && e.q.trim()) L.push("", `Best line: “${e.q.trim().replace(/^["“”]+|["“”]+$/g, "")}”`);
@@ -789,7 +800,7 @@ function reviewText(f) {
 }
 
 /* ---------- rankings ---------- */
-const METRICS = [["overall","Overall"], ...RK.map(([k, l]) => [k, l]), ["bondlike","Most Bond-like"]];
+const METRICS = [["overall","Overall"], ...RK.map(([k, l]) => [k, l]), ...XK.map(([k, l]) => [k, l]), ["bondlike","Most Bond-like"]];
 function ranking(m) {
   const rows = [], pend = [];
   for (const f of FILMS) {
@@ -878,13 +889,14 @@ function gridHTML() {
   if (c) c.textContent = countText(L.length);
   if (!L.length) return `<div class="empty" style="grid-column:1/-1"><b>No films match.</b>Try another title or clear the filters.<br><br><button class="btn" data-act="clearf">Clear filters</button></div>`;
   if (UI.sort !== "release" || UI.actor) return L.map(tileHTML).join("");
-  // Release order: split into eras, one band per unbroken run of the same Bond.
+  // Release order: split into decade bands (strict year order, no repeated Bond bands).
+  const dec = y => (y >= 2020 ? 2010 : Math.floor(y / 10) * 10), lab = d => d === 2010 ? "2010s & 2020s" : d + "s";
   let out = "", i = 0;
   while (i < L.length) {
-    let j = i; while (j + 1 < L.length && L[j + 1].a === L[i].a) j++;
+    let j = i; while (j + 1 < L.length && dec(L[j + 1].y) === dec(L[i].y)) j++;
     const run = L.slice(i, j + 1), w = run.filter(f => S.films[f.id] && S.films[f.id].w).length;
-    const yrs = run[0].y === run[run.length - 1].y ? run[0].y : `${run[0].y}–${String(run[run.length - 1].y)}`;
-    out += `<div class="era" role="presentation"><b>${esc(L[i].a)}</b><span>${yrs}</span><em>${w} of ${run.length} watched</em></div>` + run.map(tileHTML).join("");
+    const bonds = [...new Set(run.map(f => f.a.split(" ").pop()))].join(" · ");
+    out += `<div class="era" role="presentation"><b>${lab(dec(L[i].y))}</b><span>${esc(bonds)}</span><em>${w} of ${run.length} watched</em></div>` + run.map(tileHTML).join("");
     i = j + 1;
   }
   return out;
@@ -946,8 +958,12 @@ function panelHTML(f) {
    </section><section>
     <h2 class="sec">Scorecard <span class="sub">Five ratings, equally weighted</span></h2>
     <div class="scorebox"><div class="num ${s == null ? "pend" : ""}">${s != null ? f1(s) : "–"}</div><div style="flex:1"><b>${s != null ? "Personal score" : r ? `${r} of 5 rated` : "Not rated yet"}</b><div class="small mute">${s != null ? "Counts in your overall ranking." : `Joins the overall ranking once all five are in.`}</div><div class="meter"><i style="width:${r * 20}%"></i></div></div></div>
-    ${RK.map(([k, l, d]) => { const v = e.r[k]; return `<div class="rate"><div class="rate-h"><b id="rl-${k}">${l}</b><span class="val">${v || "–"}</span></div><p>${d}</p><div class="scale" role="group" aria-labelledby="rl-${k}">${Array.from({length:10}, (_, i) => i + 1).map(n => `<button data-act="rate" data-k="${k}" data-v="${n}" class="${v === n ? "on" : v && n < v ? "in" : ""}" aria-pressed="${v === n}" aria-label="${l} ${n}">${n}</button>`).join("")}</div>${v ? `<button class="link" data-act="clearr" data-k="${k}">Clear ${l.toLowerCase()}</button>` : ""}</div>`; }).join("")}
+    ${rateRows(RK, e)}
+    <details class="extras"${XK.some(([k]) => e.r[k]) ? " open" : ""}><summary>Extra ratings <span>${XK.filter(([k]) => e.r[k]).length} of ${XK.length} · don't change your score</span></summary>${rateRows(XK, e)}</details>
    </section></div>`;
+}
+function rateRows(list, e) {
+  return list.map(([k, l, d]) => { const v = e.r[k]; return `<div class="rate"><div class="rate-h"><b id="rl-${k}">${l}</b><span class="val">${v || "–"}</span></div><p>${d}</p><div class="scale" role="group" aria-labelledby="rl-${k}">${Array.from({length:10}, (_, i) => i + 1).map(n => `<button data-act="rate" data-k="${k}" data-v="${n}" class="${v === n ? "on" : v && n < v ? "in" : ""}" aria-pressed="${v === n}" aria-label="${l} ${n}">${n}</button>`).join("")}</div>${v ? `<button class="link" data-act="clearr" data-k="${k}">Clear ${l.toLowerCase()}</button>` : ""}</div>`; }).join("");
 }
 function checkHTML(f, e) {
   const c = chk(e), A = activeH(), arch = S.hallmarks.filter(h => h.arch);
@@ -979,7 +995,7 @@ function viewRankings() {
   const m = UI.metric, {rows, pend} = ranking(m), max = m === "bondlike" ? 100 : 10;
   const anyElo = Object.keys(CATS).some(c => (S.votes[c] || []).length);
   return `<section class="phead"><div class="wrap"><h1 class="disp">Rankings</h1><p>Your journal, sorted. Overall needs all five ratings; Most Bond-like needs a finished checklist.</p></div></section>
-  <div class="wrap"><div class="toolbar"><div class="chips" role="group" aria-label="Rank by">${METRICS.map(([k, l]) => `<button class="chip" data-act="metric" data-v="${k}" aria-pressed="${m === k}">${l}</button>`).join("")}</div>
+  <div class="wrap"><div class="toolbar"><label class="rankby"><span>Rank by</span><select class="sel" id="metricsel">${[["Your score", [["overall","Overall score"], ...RK.map(([k, l]) => [k, l])]], ["Extra ratings", XK.map(([k, l]) => [k, l])], ["The formula", [["bondlike","Most Bond-like"]]]].map(([g, opts]) => `<optgroup label="${g}">${opts.map(([k, l]) => `<option value="${k}"${m === k ? " selected" : ""}>${l}</option>`).join("")}</optgroup>`).join("")}</select></label>
    <div class="viewtog" role="group" aria-label="Layout"><button data-act="rview" data-v="list" aria-pressed="${UI.rview === "list"}">List</button><button data-act="rview" data-v="tiers" aria-pressed="${UI.rview === "tiers"}">Tiers</button></div>
    <button class="btn" data-act="copyrank"${rows.length ? "" : " disabled"}>Copy this ranking</button><button class="btn ghost" data-act="copyall"${rows.length || anyElo || ranking("overall").rows.length ? "" : " disabled"}>Copy all rankings</button></div>
    ${rows.length && UI.rview === "tiers" ? tiersHTML(rows, max) : rows.length ? `<ol class="rank">${rows.map((r, i) => `<li style="--t:${r.f.tint}"><span class="n">${i + 1}</span><a href="#film-${r.f.id}">${esc(r.f.t)}<small>${r.f.y} · ${esc(r.f.a)}</small></a><span class="bar"><i style="width:${r.v / max * 100}%"></i></span><span class="v">${r.lab}</span></li>`).join("")}</ol>`
@@ -1224,6 +1240,7 @@ document.addEventListener("input", ev => {
 });
 document.addEventListener("change", ev => {
   const t = ev.target;
+  if (t.id === "metricsel") { UI.metric = t.value; render(true); return; }
   if (t.id === "stf") { UI.st = t.value; $("#grid").innerHTML = gridHTML(); }
   if (t.id === "wd") { const e = fe(route().id); if (e.ws.length) { tidyW(e); persist(); } rerenderPanel(); setSave("saved", savedMsg()); }
   if (t.id === "sortf") { UI.sort = t.value; savePref(); $("#grid").innerHTML = gridHTML(); }

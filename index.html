@@ -575,7 +575,7 @@ const fmtDate = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); 
 const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
 const KEY = "bond-journal";
 const RK = [["bond","Bond as Bond","How well the performance captures James Bond."],["girl","Bond girl appeal","How attractive or magnetic the Bond girl is."],["score","Film score","How good the music is and how well it works in the film."],["villain","Villain","How good the main antagonist is."],["henchman","Henchman","How memorable the villain's right hand is."]];
-const XK = [["cold","Cold open","The pre-title sequence."],["titles","Title sequence","The opening credits design."],["song","Title song","The song itself."],["action","Action","Stunts, chases and set pieces."],["gadgets","Gadgets","Q's kit and the cars."],["places","Locations","Where the film takes you."],["lair","Villain's lair","The villain's base or hideout."],["sets","Set design","Production design and sets."]];
+const XK = [["cold","Cold open","The pre-title sequence."],["titles","Title sequence","The opening credits design."],["song","Title song","The song itself."],["action","Action","Stunts, chases and set pieces."],["gadgets","Gadgets","Q's kit and the cars."],["places","Locations","Where the film takes you."],["lair","Villain's lair","The villain's base or hideout."],["sets","Set design","Production design and sets."],["penny","Moneypenny chemistry","The spark between Bond and Moneypenny."]];
 const FBY = Object.fromEntries(FILMS.map((f, i) => [f.id, Object.assign(f, {i})]));
 const ACTORS = [...new Set(FILMS.map(f => f.a))];
 const VOC = [["female","Female lead vocal"],["male","Male lead vocal"],["mixed","Mixed duet"],["instrumental","Instrumental"]];
@@ -614,7 +614,7 @@ function resolveFilm(k) {
   const f = FILMS.find(f => String(f.tmdb) === s || slug(f.t) === slug(s) || slug(f.t + " " + f.y) === slug(s) || slug(f.t.replace(/^the /i, "")) === slug(s));
   return f ? f.id : null;
 }
-const RALIAS = {bond:["bond","bondAsBond","bond_as_bond","performance"], girl:["girl","bondGirl","bond_girl","bondGirlAppeal","girlAppeal"], score:["score","filmScore","film_score","music"], villain:["villain","antagonist"], henchman:["henchman","henchmen","sidekick"], cold:["cold","coldOpen","cold_open"], titles:["titles","titleSequence","title_sequence"], song:["song","titleSong","title_song"], action:["action","stunts"], gadgets:["gadgets"], places:["places","locations"], lair:["lair","villainLair"], sets:["sets","setDesign","set_design"]};
+const RALIAS = {bond:["bond","bondAsBond","bond_as_bond","performance"], girl:["girl","bondGirl","bond_girl","bondGirlAppeal","girlAppeal"], score:["score","filmScore","film_score","music"], villain:["villain","antagonist"], henchman:["henchman","henchmen","sidekick"], cold:["cold","coldOpen","cold_open"], titles:["titles","titleSequence","title_sequence"], song:["song","titleSong","title_song"], action:["action","stunts"], gadgets:["gadgets"], places:["places","locations"], lair:["lair","villainLair"], sets:["sets","setDesign","set_design"], penny:["penny","moneypenny","moneypennyChemistry"]};
 function entryFrom(e, hids, warn, ten) {
   const x = blank();
   if (!e || typeof e !== "object") return x;

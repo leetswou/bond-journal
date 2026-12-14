@@ -1,7 +1,7 @@
 {
  "source": "TMDB",
  "note": "This product uses the TMDB API but is not endorsed or certified by TMDB.",
- "updated": "2026-12-07",
+ "updated": "2026-12-14",
  "films": {
   "dr-no": {
    "p": "/9zCOLJmLNst0sCPZlkW1IRoH65E.jpg",
@@ -112,7 +112,7 @@
    "p": "/8nzJve63EXA79HGAyidZwivZrQ2.jpg",
    "rt": 133,
    "ov": "After capturing the notorious drug lord Franz Sanchez, Bond's close friend and former CIA agent Felix Leiter is left for dead and his wife is murdered. Bond goes rogue and seeks vengeance on those responsible, as he infiltrates Sanchez's organization from the inside.",
-   "gb": "1989-06-13",
+   "gb": "",
    "us": "1989-07-14"
   },
   "goldeneye": {
